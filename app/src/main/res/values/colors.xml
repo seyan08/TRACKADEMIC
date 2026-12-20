@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="brandPink">#C2255C</color>
+    <color name="brandPinkDark">#A81C4E</color>
+    <color name="brandPinkLight">#D9487E</color>
+    <color name="brandGreen">#1E7A4F</color>
+    <color name="brandGreenDeep">#14532D</color>
+    <color name="mintBright">#6FE3A0</color>
+    <color name="mintPale">#BFF3D5</color>
+    <color name="switchOff">#B9C7BE</color>
+
+    <color name="bg">#FFF4F7</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#1B2A22</color>
+    <color name="muted">#4F6157</color>
+    <color name="pinkSoft">#FFE3EC</color>
+    <color name="mint">#D9F5E5</color>
+    <color name="onPink">#8F1240</color>
+    <color name="onMint">#0F3D2A</color>
+    <color name="pinkText">#C2255C</color>
+    <color name="fixedPinkSoft">#FFE3EC</color>
+    <color name="fixedDarkGreen">#0F3D2A</color>
+    <color name="brandGreenDeepDarker">#0B3A20</color>
+</resources>

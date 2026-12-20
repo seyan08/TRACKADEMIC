@@ -1,0 +1,230 @@
+package com.trackademic.app.ui;
+
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.GridLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.RadioGroup;
+import android.widget.TextView;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatDelegate;
+
+import com.google.android.material.materialswitch.MaterialSwitch;
+
+import java.io.IOException;
+import java.util.Locale;
+
+import com.trackademic.app.R;
+import com.trackademic.app.data.PhotoStore;
+import com.trackademic.app.data.SettingsStore;
+import com.trackademic.app.logic.DefaultFormula;
+import com.trackademic.app.logic.FormulaFactory;
+import com.trackademic.app.logic.FormulaType;
+import com.trackademic.app.logic.LinearFormula;
+import com.trackademic.app.model.User;
+
+/** Profile picture, transmutation formula, dark mode, guest options and sign out. */
+public class SettingsFragment extends BaseFragment {
+    private ImageView ivProfile;
+    private TextView tvName, tvEmail, tvPhotoError, tvPreview, tvFormulaError;
+    private GridLayout glAvatars;
+    private View btnRemovePhoto, cardGuest, llCustom;
+    private RadioGroup rgFormula;
+    private EditText etBase, etMult;
+    private MaterialSwitch swDark;
+    private View btnPick;
+    private boolean binding = false;
+
+    private final ActivityResultLauncher<String> picker =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
+                if (uri == null || user() == null) return;
+                try {
+                    User u = user();
+                    PhotoStore.save(requireContext(), u.getId(), uri);
+                    app().getSession().saveAvatar(u, "");
+                    tvPhotoError.setVisibility(View.GONE);
+                    glAvatars.setVisibility(View.GONE);
+                    refresh();
+                } catch (IOException e) {
+                    tvPhotoError.setText("Could not use that photo. Try another one.");
+                    tvPhotoError.setVisibility(View.VISIBLE);
+                }
+            });
+
+    @Override
+    protected int layoutRes() { return R.layout.fragment_settings; }
+
+    @Override
+    protected void onBind(@NonNull View root) {
+        ivProfile = root.findViewById(R.id.ivProfileAvatar);
+        tvName = root.findViewById(R.id.tvProfileName);
+        tvEmail = root.findViewById(R.id.tvProfileEmail);
+        tvPhotoError = root.findViewById(R.id.tvPhotoError);
+        tvPreview = root.findViewById(R.id.tvFormulaPreview);
+        tvFormulaError = root.findViewById(R.id.tvFormulaError);
+        glAvatars = root.findViewById(R.id.glAvatars);
+        btnRemovePhoto = root.findViewById(R.id.btnRemovePhoto);
+        cardGuest = root.findViewById(R.id.cardGuest);
+        llCustom = root.findViewById(R.id.llCustom);
+        rgFormula = root.findViewById(R.id.rgFormula);
+        etBase = root.findViewById(R.id.etBase);
+        etMult = root.findViewById(R.id.etMult);
+        swDark = root.findViewById(R.id.swDark);
+        btnPick = root.findViewById(R.id.btnPickAvatar);
+
+        // the avatar choices stay hidden until the student asks for them
+        btnPick.setOnClickListener(v -> {
+            boolean show = glAvatars.getVisibility() != View.VISIBLE;
+            glAvatars.setVisibility(show ? View.VISIBLE : View.GONE);
+            updatePickLabel();
+        });
+        buildAvatarGrid();
+        root.findViewById(R.id.btnGallery).setOnClickListener(v -> picker.launch("image/*"));
+        btnRemovePhoto.setOnClickListener(v -> {
+            User u = user();
+            PhotoStore.delete(requireContext(), u.getId());
+            app().getSession().saveAvatar(u, "");
+            refresh();
+        });
+
+        rgFormula.setOnCheckedChangeListener((g, id) -> {
+            if (binding) return;
+            FormulaType t = id == R.id.rbCustom ? FormulaType.CUSTOM : id == R.id.rbRaw ? FormulaType.RAW : FormulaType.DEFAULT;
+            app().getSettings().setFormulaType(t);
+            updateFormulaUi();
+        });
+        etBase.addTextChangedListener(new Watcher(s -> {
+            if (!binding) { app().getSettings().setCustomBase(s); updateFormulaUi(); }
+        }));
+        etMult.addTextChangedListener(new Watcher(s -> {
+            if (!binding) { app().getSettings().setCustomMultiplier(s); updateFormulaUi(); }
+        }));
+
+        root.findViewById(R.id.btnSaveGuest).setOnClickListener(v -> {
+            app().getSession().signOut(); // the guest's courses stay so they can move to the new account
+            Intent i = new Intent(requireContext(), AuthActivity.class);
+            i.putExtra(AuthActivity.EXTRA_CARRY, true);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(i);
+        });
+        root.findViewById(R.id.btnSignOut).setOnClickListener(v -> signOut());
+    }
+
+    @Override
+    protected void refresh() {
+        Context ctx = requireContext();
+        User u = user();
+        tvName.setText(u.getName());
+        tvEmail.setText(u.isGuest() ? "Guest mode · not saved" : u.getEmail());
+        ivProfile.setImageBitmap(AvatarRenderer.render(ctx, u, UiUtils.dp(ctx, 76)));
+        boolean hasPicture = PhotoStore.exists(ctx, u.getId()) || !u.getAvatarId().isEmpty();
+        btnRemovePhoto.setVisibility(hasPicture ? View.VISIBLE : View.GONE);
+        cardGuest.setVisibility(u.isGuest() ? View.VISIBLE : View.GONE);
+        updatePickLabel();
+        buildAvatarGrid();
+
+        SettingsStore s = app().getSettings();
+        binding = true;
+        FormulaType t = s.getFormulaType();
+        rgFormula.check(t == FormulaType.CUSTOM ? R.id.rbCustom : t == FormulaType.RAW ? R.id.rbRaw : R.id.rbDefault);
+        etBase.setText(s.getCustomBase());
+        etMult.setText(s.getCustomMultiplier());
+        swDark.setOnCheckedChangeListener(null);
+        swDark.setChecked(s.isDarkMode());
+        swDark.setOnCheckedChangeListener((b, on) -> {
+            s.setDarkMode(on);
+            AppCompatDelegate.setDefaultNightMode(on ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
+        });
+        binding = false;
+        updateFormulaUi();
+    }
+
+    private void updatePickLabel() {
+        User u = user();
+        boolean open = glAvatars.getVisibility() == View.VISIBLE;
+        boolean has = u != null && (!u.getAvatarId().isEmpty() || PhotoStore.exists(requireContext(), u.getId()));
+        ((android.widget.TextView) btnPick).setText(open ? "Hide avatars" : has ? "Pick a new avatar" : "Pick an avatar");
+    }
+
+    private void buildAvatarGrid() {
+        Context ctx = requireContext();
+        User u = user();
+        glAvatars.removeAllViews();
+        int size = UiUtils.dp(ctx, 56), margin = UiUtils.dp(ctx, 6);
+        boolean photo = u != null && PhotoStore.exists(ctx, u.getId());
+        for (AvatarType type : AvatarType.values()) {
+            ImageView iv = new ImageView(ctx);
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = size;
+            lp.height = size;
+            lp.setMargins(margin, margin, margin, margin);
+            iv.setLayoutParams(lp);
+            iv.setImageBitmap(AvatarRenderer.renderType(type, size));
+            iv.setContentDescription(type.label + " avatar");
+            iv.setPadding(UiUtils.dp(ctx, 2), UiUtils.dp(ctx, 2), UiUtils.dp(ctx, 2), UiUtils.dp(ctx, 2));
+            if (u != null && !photo && type.id.equals(u.getAvatarId())) {
+                GradientDrawable ring = new GradientDrawable();
+                ring.setShape(GradientDrawable.OVAL);
+                ring.setColor(0x00000000);
+                ring.setStroke(UiUtils.dp(ctx, 3), UiUtils.color(ctx, R.color.brandGreen));
+                iv.setBackground(ring);
+            }
+            iv.setOnClickListener(v -> {
+                User cur = user();
+                PhotoStore.delete(requireContext(), cur.getId());
+                app().getSession().saveAvatar(cur, type.id);
+                glAvatars.setVisibility(View.GONE);
+                refresh();
+            });
+            glAvatars.addView(iv);
+        }
+    }
+
+    private void updateFormulaUi() {
+        SettingsStore s = app().getSettings();
+        boolean custom = s.getFormulaType() == FormulaType.CUSTOM;
+        llCustom.setVisibility(custom ? View.VISIBLE : View.GONE);
+        boolean valid = FormulaFactory.isCustomValid(s.getCustomBase(), s.getCustomMultiplier());
+        tvFormulaError.setVisibility(custom && !valid ? View.VISIBLE : View.GONE);
+        if (custom && valid) {
+            LinearFormula f = new LinearFormula(Double.parseDouble(s.getCustomBase().trim()), Double.parseDouble(s.getCustomMultiplier().trim()));
+            tvPreview.setText(String.format(Locale.US, "%s. Example: a raw grade of 80%% becomes %.2f%%.", f.describe(), f.apply(80)));
+        } else {
+            tvPreview.setText(String.format(Locale.US, "Default: %s. A raw grade of 80%% becomes %.2f%%.",
+                    new DefaultFormula().describe(), new DefaultFormula().apply(80)));
+        }
+        tvPreview.setVisibility(custom ? View.VISIBLE : View.GONE);
+    }
+
+    private void signOut() {
+        User u = user();
+        if (u != null && u.isGuest()) {
+            app().getCourses().clearUser(User.GUEST_ID);
+            PhotoStore.delete(requireContext(), User.GUEST_ID);
+            app().getSettings().setGuestAvatar("");
+        }
+        app().getSession().signOut();
+        Intent i = new Intent(requireContext(), AuthActivity.class);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(i);
+    }
+
+    private interface TextAction { void run(String text); }
+
+    private static class Watcher implements TextWatcher {
+        private final TextAction action;
+        Watcher(TextAction action) { this.action = action; }
+        @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+        @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+        @Override public void afterTextChanged(Editable s) { action.run(s.toString()); }
+    }
+}

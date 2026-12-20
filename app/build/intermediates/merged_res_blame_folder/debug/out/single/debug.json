@@ -1,0 +1,118 @@
+[
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_pill.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_pill.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_home.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_tier.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_tier.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_scale_row.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_scale_row.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_activity_auth.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/activity_auth.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/color_nav_item.xml.flat",
+        "source": "com.trackademic.app-main-33:/color/nav_item.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_input_mint.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_input_mint.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_fragment_project.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/fragment_project.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_image.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_image.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_fragment_home.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_input.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_input.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_fragment_settings.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/fragment_settings.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_launcher.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_component_row.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_component_row.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_course.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_course.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_settings.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_person.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_person.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_trash.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_trash.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/menu_bottom_nav.xml.flat",
+        "source": "com.trackademic.app-main-33:/menu/bottom_nav.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_grades.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_grades.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_fragment_honors.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/fragment_honors.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_trash.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_trash.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_fragment_grades.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/fragment_grades.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_honors.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_honors.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_requirement.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_requirement.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_calc.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_calc.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_close.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_close.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_activity_main.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_scale_hit.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_scale_hit.xml"
+    }
+]
