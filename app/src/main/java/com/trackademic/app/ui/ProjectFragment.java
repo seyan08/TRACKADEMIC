@@ -100,7 +100,6 @@ public class ProjectFragment extends BaseFragment {
         TransmutationFormula formula = FormulaFactory.create(type, s.getCustomBase(), s.getCustomMultiplier());
         List<ScoreComponent> rows = app().getProjectRows();
         Double raw = ProjectCalculator.rawPercent(rows);
-        double used = ProjectCalculator.weightUsed(rows);
 
         llTrans.setVisibility(formula.transmutes() ? View.VISIBLE : View.GONE);
         lastResult = null;
@@ -121,17 +120,14 @@ public class ProjectFragment extends BaseFragment {
         }
         UiUtils.pill(tvPredLabel, UiUtils.color(ctx, R.color.brandGreenDeepDarker), UiUtils.color(ctx, R.color.mintPale));
 
-        String note = formula.transmutes()
-                ? "Transmuted = " + formula.describe() + ". The equivalent grade is read from the transmuted grade."
-                : "Showing the raw grade only. The equivalent grade is read from the raw percentage.";
-        if (type == FormulaType.CUSTOM && !FormulaFactory.isCustomValid(s.getCustomBase(), s.getCustomMultiplier())) {
-            note += " (Your school formula is incomplete, so the default is used.)";
+        // only the formula, nothing else
+        if (formula.transmutes()) {
+            tvNote.setText(formula.describe());
+            tvNote.setVisibility(View.VISIBLE);
+        } else {
+            tvNote.setText("");
+            tvNote.setVisibility(View.GONE);
         }
-        note += used > 0 ? " " + trim(used) + "% of the total weight is counted." : " Enter scores below to see a prediction.";
-        if (lastResult != null && lastResult.isRemedial()) {
-            note += " Your computed grade is 70 to 74, so a remedial activity decides between 3.00 and 5.00.";
-        }
-        tvNote.setText(note);
 
         renderTable(ctx);
     }
@@ -182,10 +178,6 @@ public class ProjectFragment extends BaseFragment {
             a.setTextColor(white); b.setTextColor(white); c.setTextColor(white);
         }
         llTable.addView(row);
-    }
-
-    private static String trim(double v) {
-        return v == Math.floor(v) ? String.valueOf((long) v) : String.format(Locale.US, "%.1f", v);
     }
 
     private interface TextAction { void run(String text); }

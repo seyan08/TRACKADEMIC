@@ -2108,6 +2108,8 @@ color secondary_text_disabled_material_dark
 color secondary_text_disabled_material_light
 color seg_bg
 color seg_text
+color status_bg
+color status_text
 color switchOff
 color switch_thumb_disabled_material_dark
 color switch_thumb_disabled_material_light
@@ -3273,8 +3275,6 @@ id centerCrop
 id centerInside
 id center_horizontal
 id center_vertical
-id cgGrades
-id cgStatus
 id chain
 id chain2
 id chains
@@ -3383,6 +3383,7 @@ id fullscreen_header
 id ghost_view
 id ghost_view_holder
 id glAvatars
+id glGrades
 id gone
 id graph
 id graph_wrap
@@ -3432,6 +3433,7 @@ id llName
 id llRecent
 id llReqs
 id llRows
+id llStatus
 id llTable
 id llTiers
 id llTrans
@@ -3889,6 +3891,7 @@ layout fragment_project
 layout fragment_settings
 layout item_component_row
 layout item_course
+layout item_grade_option
 layout item_requirement
 layout item_scale_row
 layout item_tier

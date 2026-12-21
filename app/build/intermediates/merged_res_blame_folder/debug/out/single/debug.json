@@ -1,266 +1,262 @@
 [
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_item_tier.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\item_tier.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_nav.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_nav.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\font_dm_sans_bold.ttf.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\font\\dm_sans_bold.ttf"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_home.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_home.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_round_mint.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_round_mint.xml"
+        "merged": "com.trackademic.app-merged_res-31:/color_seg_bg.xml.flat",
+        "source": "com.trackademic.app-main-33:/color/seg_bg.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_circ_pink_dark.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\circ_pink_dark.xml"
+        "merged": "com.trackademic.app-merged_res-31:/layout_activity_auth.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/activity_auth.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_logo_big.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_logo_big.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_auth_header.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_auth_header.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_format_card.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_format_card.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_plus.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_plus.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_honors.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_honors.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_input_mint.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_input_mint.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_pill.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_pill.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_minus.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_minus.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_cap.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_cap.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_image.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_image.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_seg_wrap.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_seg_wrap.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_card22.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_card22.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_item_scale_row.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\item_scale_row.xml"
+        "merged": "com.trackademic.app-merged_res-31:/layout_fragment_home.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/fragment_home.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_alert_mint.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_alert_mint.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_input.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_input.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_fragment_settings.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\fragment_settings.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_launcher.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_launcher.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_nav.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_nav.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_format_card.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_format_card.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_grades.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_grades.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_round_pinksoft.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_round_pinksoft.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_fragment_home.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\fragment_home.xml"
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_component_row.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_component_row.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_course.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_course.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_nav_item.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_nav_item.xml"
     },
     {
         "merged": "com.trackademic.app-merged_res-31:/drawable_radio_dot.xml.flat",
         "source": "com.trackademic.app-main-33:/drawable/radio_dot.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_person.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_person.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_seg_wrap.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_seg_wrap.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_close.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_close.xml"
+        "merged": "com.trackademic.app-merged_res-31:/menu_bottom_nav.xml.flat",
+        "source": "com.trackademic.app-main-33:/menu/bottom_nav.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_logo.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_logo.xml"
+        "merged": "com.trackademic.app-merged_res-31:/layout_fragment_honors.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/fragment_honors.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\font_bricolage_grotesque_extrabold.ttf.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\font\\bricolage_grotesque_extrabold.ttf"
+        "merged": "com.trackademic.app-merged_res-31:/color_status_text.xml.flat",
+        "source": "com.trackademic.app-main-33:/color/status_text.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_trash.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_trash.xml"
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_trash.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_trash.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_settings.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_settings.xml"
+        "merged": "com.trackademic.app-merged_res-31:/color_status_bg.xml.flat",
+        "source": "com.trackademic.app-main-33:/color/status_bg.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\color_switch_track.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\color\\switch_track.xml"
+        "merged": "com.trackademic.app-merged_res-31:/layout_fragment_grades.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/fragment_grades.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_launcher.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_launcher.xml"
+        "merged": "com.trackademic.app-merged_res-31:/font_dm_sans_regular.ttf.flat",
+        "source": "com.trackademic.app-main-33:/font/dm_sans_regular.ttf"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_scale_hit.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_scale_hit.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_calc.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_calc.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\color_seg_text.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\color\\seg_text.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_cap.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_cap.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_home.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_home.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_scale_row.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_scale_row.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_item_component_row.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\item_component_row.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_scale_hit.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_scale_hit.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_scale_row.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_scale_row.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_nav_active.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_nav_active.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_pill.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_pill.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_alert_mint.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_alert_mint.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/font_dm_sans.xml.flat",
+        "source": "com.trackademic.app-main-33:/font/dm_sans.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/color_chip_text.xml.flat",
+        "source": "com.trackademic.app-main-33:/color/chip_text.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_tier.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_tier.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_scale_row.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_scale_row.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_circ_green_light.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/circ_green_light.xml"
     },
     {
         "merged": "com.trackademic.app-merged_res-31:/color_nav_item.xml.flat",
         "source": "com.trackademic.app-main-33:/color/nav_item.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_nav_active.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_nav_active.xml"
+        "merged": "com.trackademic.app-merged_res-31:/color_chip_bg.xml.flat",
+        "source": "com.trackademic.app-main-33:/color/chip_bg.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_item_course.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\item_course.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_circ_pink_dark.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/circ_pink_dark.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_image.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_image.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_logo_big.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_logo_big.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_calc.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_calc.xml"
+        "merged": "com.trackademic.app-merged_res-31:/layout_fragment_project.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/fragment_project.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_radio_dot.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\radio_dot.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_alert_pink.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_alert_pink.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\font_dm_sans.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\font\\dm_sans.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_round_mint.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_round_mint.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_input_mint.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_input_mint.xml"
+        "merged": "com.trackademic.app-merged_res-31:/layout_fragment_settings.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/fragment_settings.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_item_trash.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\item_trash.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_logo.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_logo.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_fragment_grades.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\fragment_grades.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_circ_pink_light.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/circ_pink_light.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_activity_auth.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\activity_auth.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_settings.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_settings.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\color_nav_item.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\color\\nav_item.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_plus.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_plus.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_fragment_honors.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\fragment_honors.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_activity_main.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\activity_main.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\font_dm_sans_regular.ttf.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\font\\dm_sans_regular.ttf"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_round_green.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_round_green.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\color_chip_bg.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\color\\chip_bg.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_circ_green_light.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\circ_green_light.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_item_requirement.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\item_requirement.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_nav_item.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_nav_item.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_auth_header.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_auth_header.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_card22.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_card22.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\color_chip_text.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\color\\chip_text.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_person.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_person.xml"
     },
     {
         "merged": "com.trackademic.app-merged_res-31:/drawable_bg_nav_btn.xml.flat",
         "source": "com.trackademic.app-main-33:/drawable/bg_nav_btn.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_round_pinksoft.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_round_pinksoft.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_trash.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_trash.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\color_seg_bg.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\color\\seg_bg.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_grades.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_grades.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_honors.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_honors.xml"
     },
     {
         "merged": "com.trackademic.app-merged_res-31:/font_bricolage_heading.xml.flat",
         "source": "com.trackademic.app-main-33:/font/bricolage_heading.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\font_bricolage_heading.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\font\\bricolage_heading.xml"
+        "merged": "com.trackademic.app-merged_res-31:/font_dm_sans_bold.ttf.flat",
+        "source": "com.trackademic.app-main-33:/font/dm_sans_bold.ttf"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_circ_pink_light.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\circ_pink_light.xml"
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_requirement.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_requirement.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\menu_bottom_nav.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\menu\\bottom_nav.xml"
-    },
-    {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_alert_pink.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_alert_pink.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_ic_close.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/ic_close.xml"
     },
     {
         "merged": "com.trackademic.app-merged_res-31:/layout_activity_main.xml.flat",
         "source": "com.trackademic.app-main-33:/layout/activity_main.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_ic_minus.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\ic_minus.xml"
+        "merged": "com.trackademic.app-merged_res-31:/font_bricolage_grotesque_extrabold.ttf.flat",
+        "source": "com.trackademic.app-main-33:/font/bricolage_grotesque_extrabold.ttf"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\drawable_bg_input.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\drawable\\bg_input.xml"
+        "merged": "com.trackademic.app-merged_res-31:/drawable_bg_round_green.xml.flat",
+        "source": "com.trackademic.app-main-33:/drawable/bg_round_green.xml"
     },
     {
-        "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-31:\\layout_fragment_project.xml.flat",
-        "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-33:\\layout\\fragment_project.xml"
+        "merged": "com.trackademic.app-merged_res-31:/color_switch_track.xml.flat",
+        "source": "com.trackademic.app-main-33:/color/switch_track.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/color_seg_text.xml.flat",
+        "source": "com.trackademic.app-main-33:/color/seg_text.xml"
+    },
+    {
+        "merged": "com.trackademic.app-merged_res-31:/layout_item_grade_option.xml.flat",
+        "source": "com.trackademic.app-main-33:/layout/item_grade_option.xml"
     }
 ]

@@ -27,6 +27,8 @@ color pinkSoft
 color pinkText
 color seg_bg
 color seg_text
+color status_bg
+color status_text
 color switchOff
 color switch_track
 color white
@@ -100,8 +102,6 @@ id btnUnitsMinus
 id btnUnitsPlus
 id cardCourse
 id cardGuest
-id cgGrades
-id cgStatus
 id chipDropped
 id chipGraded
 id chipInc
@@ -119,6 +119,7 @@ id etRowScore
 id etRowTotal
 id etRowWeight
 id glAvatars
+id glGrades
 id ivAvatar
 id ivProfileAvatar
 id llBin
@@ -130,6 +131,7 @@ id llName
 id llRecent
 id llReqs
 id llRows
+id llStatus
 id llTable
 id llTiers
 id llTrans
@@ -201,6 +203,7 @@ layout fragment_project
 layout fragment_settings
 layout item_component_row
 layout item_course
+layout item_grade_option
 layout item_requirement
 layout item_scale_row
 layout item_tier

@@ -39,6 +39,7 @@ public abstract class BaseFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle state) {
         View root = inflater.inflate(layoutRes(), container, false);
         onBind(root);
+        Fonts.applyHeadings(root);
         return root;
     }
 

@@ -5,14 +5,13 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.GridLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.chip.Chip;
-import com.google.android.material.chip.ChipGroup;
 
 import java.util.List;
 
@@ -28,9 +27,11 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
 
     private TextView tvFormTitle, tvUnits, tvError, tvOk, tvCoursesEmpty, tvBinMsg, tvBinEmpty;
     private EditText etCourse, etGrade;
-    private ChipGroup cgStatus, cgGrades;
-    private LinearLayout llGradeSection, llCourses, llBin, llTrash;
+    private GridLayout glGrades;
+    private LinearLayout llStatus, llGradeSection, llCourses, llBin, llTrash;
     private MaterialButton btnSave, btnCancelEdit, btnBin;
+
+    private static final int[] STATUS_IDS = {R.id.chipGraded, R.id.chipInc, R.id.chipDropped};
 
     private long editId = 0;
     private int units = 3;
@@ -52,8 +53,8 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
         tvBinEmpty = root.findViewById(R.id.tvBinEmpty);
         etCourse = root.findViewById(R.id.etCourse);
         etGrade = root.findViewById(R.id.etGrade);
-        cgStatus = root.findViewById(R.id.cgStatus);
-        cgGrades = root.findViewById(R.id.cgGrades);
+        llStatus = root.findViewById(R.id.llStatus);
+        glGrades = root.findViewById(R.id.glGrades);
         llGradeSection = root.findViewById(R.id.llGradeSection);
         llCourses = root.findViewById(R.id.llCourses);
         llBin = root.findViewById(R.id.llBin);
@@ -62,24 +63,18 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
         btnCancelEdit = root.findViewById(R.id.btnCancelEdit);
         btnBin = root.findViewById(R.id.btnBin);
 
-        // quick grade chips, from the grading system
-        for (double g : GradeScale.VALID_GRADES) {
-            String text = String.format(java.util.Locale.US, "%.2f", g);
-            Chip chip = new Chip(requireContext());
-            chip.setText(text);
-            chip.setChipBackgroundColorResource(R.color.mint);
-            chip.setTextColor(UiUtils.color(requireContext(), R.color.onMint));
-            chip.setChipStrokeWidth(0f);
-            chip.setChipMinHeight(UiUtils.dp(requireContext(), 44));
-            chip.setChipCornerRadius(UiUtils.dp(requireContext(), 14));
-            chip.setTypeface(chip.getTypeface(), android.graphics.Typeface.BOLD);
-            chip.setCheckable(false);
-            chip.setOnClickListener(v -> {
+        // quick grade buttons, from the grading system: a grid of 4 columns, so 3 rows
+        LayoutInflater gradeInflater = LayoutInflater.from(requireContext());
+        for (double gr : GradeScale.VALID_GRADES) {
+            String text = String.format(java.util.Locale.US, "%.2f", gr);
+            MaterialButton option = (MaterialButton) gradeInflater.inflate(R.layout.item_grade_option, glGrades, false);
+            option.setText(text);
+            option.setOnClickListener(v -> {
                 etGrade.setText(text);
                 error = "";
                 updateError();
             });
-            cgGrades.addView(chip);
+            glGrades.addView(option);
         }
 
         etCourse.addTextChangedListener(new SimpleWatcher(() -> {
@@ -94,15 +89,10 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
 
         root.findViewById(R.id.btnUnitsMinus).setOnClickListener(v -> setUnits(units - 1));
         root.findViewById(R.id.btnUnitsPlus).setOnClickListener(v -> setUnits(units + 1));
-        cgStatus.setOnCheckedStateChangeListener((group, ids) -> {
-            if (ids.isEmpty()) return;
-            int id = ids.get(0);
-            status = id == R.id.chipInc ? CourseStatus.INC : id == R.id.chipDropped ? CourseStatus.DROPPED : CourseStatus.GRADED;
-            llGradeSection.setVisibility(status == CourseStatus.GRADED ? View.VISIBLE : View.GONE);
-            error = "";
-            updateError();
-        });
-        cgStatus.check(R.id.chipGraded);
+        for (int statusId : STATUS_IDS) {
+            root.findViewById(statusId).setOnClickListener(v -> setStatus(statusId));
+        }
+        setStatus(R.id.chipGraded);
 
         btnSave.setOnClickListener(v -> save());
         btnCancelEdit.setOnClickListener(v -> resetForm());
@@ -177,6 +167,18 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
         tvError.setVisibility(message.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
+    /** Highlights one status button and shows the grade box only for graded courses. */
+    private void setStatus(int id) {
+        for (int statusId : STATUS_IDS) {
+            llStatus.findViewById(statusId).setSelected(statusId == id);
+        }
+        status = id == R.id.chipInc ? CourseStatus.INC
+                : id == R.id.chipDropped ? CourseStatus.DROPPED : CourseStatus.GRADED;
+        llGradeSection.setVisibility(status == CourseStatus.GRADED ? View.VISIBLE : View.GONE);
+        error = "";
+        updateError();
+    }
+
     private void setUnits(int value) {
         units = Math.max(1, Math.min(9, value));
         tvUnits.setText(String.valueOf(units));
@@ -186,8 +188,7 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
         editId = 0;
         etCourse.setText("");
         etGrade.setText("");
-        status = CourseStatus.GRADED;
-        cgStatus.check(R.id.chipGraded);
+        setStatus(R.id.chipGraded);
         setUnits(3);
         error = "";
         tvFormTitle.setText("Add grades");
@@ -205,7 +206,7 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
         etCourse.setText(c.getName());
         setUnits(c.getUnits());
         etGrade.setText(c.isGraded() ? c.getGradeText() : "");
-        cgStatus.check(c.getStatus() == CourseStatus.INC ? R.id.chipInc
+        setStatus(c.getStatus() == CourseStatus.INC ? R.id.chipInc
                 : c.getStatus() == CourseStatus.DROPPED ? R.id.chipDropped : R.id.chipGraded);
         tvFormTitle.setText("Update grade");
         btnSave.setText("Update grade");

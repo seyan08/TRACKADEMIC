@@ -43,6 +43,7 @@ public class AuthActivity extends AppCompatActivity {
             return;
         }
         setContentView(R.layout.activity_auth);
+        Fonts.applyHeadings(findViewById(android.R.id.content));
 
         toggle = findViewById(R.id.toggleMode);
         llName = findViewById(R.id.llName);
