@@ -104,6 +104,27 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
+                    android:text="TERM" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTerm"
+                    style="@style/Widget.Trackademic.Button.Mint"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:gravity="start|center_vertical"
+                    android:paddingStart="16dp"
+                    android:text="1st Year · 1st Sem"
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/ic_chevron_down"
+                    app:iconGravity="end"
+                    app:iconPadding="0dp" />
+
+                <TextView
+                    style="@style/Text.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
                     android:text="STATUS" />
 
                 <LinearLayout
@@ -237,6 +258,18 @@
                     android:visibility="gone" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTerms"
+            style="@style/Widget.Trackademic.Button.Green"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:text="Terms and GWA trend"
+            app:icon="@drawable/ic_chart"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@color/white" />
 
         <LinearLayout
             android:layout_width="match_parent"

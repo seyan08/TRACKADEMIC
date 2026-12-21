@@ -46,6 +46,13 @@ public class CourseRepository {
                 new String[]{String.valueOf(course.getId())});
     }
 
+    /** Moves one course to another term (0 = no term). */
+    public void setTerm(long courseId, int term) {
+        ContentValues v = new ContentValues();
+        v.put("term", term);
+        helper.getWritableDatabase().update("courses", v, "id = ?", new String[]{String.valueOf(courseId)});
+    }
+
     public void softDelete(long courseId, long whenMs) {
         ContentValues v = new ContentValues();
         v.put("deleted_at", whenMs);
@@ -92,7 +99,8 @@ public class CourseRepository {
                         c.getInt(c.getColumnIndexOrThrow("units")),
                         grade,
                         CourseStatus.fromName(c.getString(c.getColumnIndexOrThrow("status"))),
-                        c.getLong(c.getColumnIndexOrThrow("deleted_at"))));
+                        c.getLong(c.getColumnIndexOrThrow("deleted_at")),
+                        c.getInt(c.getColumnIndexOrThrow("term"))));
             }
         }
         return list;
@@ -106,6 +114,7 @@ public class CourseRepository {
         if (c.getGrade() == null) v.putNull("grade"); else v.put("grade", c.getGrade());
         v.put("status", c.getStatus().name());
         v.put("deleted_at", c.getDeletedAt());
+        v.put("term", c.getTerm());
         return v;
     }
 }

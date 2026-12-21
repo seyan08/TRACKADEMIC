@@ -13,9 +13,16 @@ public class Course {
     private Double grade; // null unless status == GRADED
     private CourseStatus status;
     private long deletedAt; // 0 = active
+    private int term; // see Term; 0 = no term yet
 
     public Course(long id, long userId, String name, int units, Double grade,
                   CourseStatus status, long deletedAt) {
+        this(id, userId, name, units, grade, status, deletedAt, 0);
+    }
+
+    public Course(long id, long userId, String name, int units, Double grade,
+                  CourseStatus status, long deletedAt, int term) {
+        this.term = term;
         this.id = id;
         this.userId = userId;
         this.name = name;
@@ -61,4 +68,6 @@ public class Course {
     public void setStatus(CourseStatus status) { this.status = status; }
     public long getDeletedAt() { return deletedAt; }
     public void setDeletedAt(long deletedAt) { this.deletedAt = deletedAt; }
+    public int getTerm() { return term; }
+    public void setTerm(int term) { this.term = term; }
 }

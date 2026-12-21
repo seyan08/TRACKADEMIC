@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Creates the SQLite database: one table for students, one for courses. */
 public class DbHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "trackademic.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
 
     public DbHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
@@ -29,12 +29,16 @@ public class DbHelper extends SQLiteOpenHelper {
                 + "units INTEGER NOT NULL,"
                 + "grade REAL,"
                 + "status TEXT NOT NULL,"
-                + "deleted_at INTEGER NOT NULL DEFAULT 0)");
+                + "deleted_at INTEGER NOT NULL DEFAULT 0,"
+                + "term INTEGER NOT NULL DEFAULT 0)");
         db.execSQL("CREATE INDEX idx_courses_user ON courses(user_id)");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Version 1 only. Add migrations here when the schema changes.
+        // Version 2 added the term of each course. Existing courses start with no term (0).
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE courses ADD COLUMN term INTEGER NOT NULL DEFAULT 0");
+        }
     }
 }

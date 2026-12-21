@@ -18,8 +18,10 @@ import java.util.List;
 import com.trackademic.app.R;
 import com.trackademic.app.data.CourseRepository;
 import com.trackademic.app.logic.GradeScale;
+import com.trackademic.app.logic.TermAnalyzer;
 import com.trackademic.app.model.Course;
 import com.trackademic.app.model.CourseStatus;
+import com.trackademic.app.model.Term;
 
 /** Add, edit and delete grades. Deleted grades can be restored for 30 days. */
 public class GradesFragment extends BaseFragment implements CourseListRenderer.Listener {
@@ -29,12 +31,13 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
     private EditText etCourse, etGrade;
     private GridLayout glGrades;
     private LinearLayout llStatus, llGradeSection, llCourses, llBin, llTrash;
-    private MaterialButton btnSave, btnCancelEdit, btnBin;
+    private MaterialButton btnSave, btnCancelEdit, btnBin, btnTerm, btnTerms;
 
     private static final int[] STATUS_IDS = {R.id.chipGraded, R.id.chipInc, R.id.chipDropped};
 
     private long editId = 0;
     private int units = 3;
+    private int term = -1; // -1 = not chosen yet; refresh() picks the latest term in use
     private CourseStatus status = CourseStatus.GRADED;
     private String error = "";
     private boolean binOpen = false;
@@ -62,6 +65,18 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
         btnSave = root.findViewById(R.id.btnSave);
         btnCancelEdit = root.findViewById(R.id.btnCancelEdit);
         btnBin = root.findViewById(R.id.btnBin);
+        btnTerm = root.findViewById(R.id.btnTerm);
+        btnTerms = root.findViewById(R.id.btnTerms);
+
+        btnTerm.setOnClickListener(v -> TermPicker.show(requireContext(), term, picked -> {
+            term = picked;
+            updateTermButton();
+        }));
+        btnTerms.setOnClickListener(v -> {
+            int containerId = ((View) requireView().getParent()).getId();
+            getParentFragmentManager().beginTransaction()
+                    .replace(containerId, new TermsFragment()).commit();
+        });
 
         // quick grade buttons, from the grading system: a grid of 4 columns, so 3 rows
         LayoutInflater gradeInflater = LayoutInflater.from(requireContext());
@@ -107,6 +122,8 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
     protected void refresh() {
         long uid = user().getId();
         List<Course> active = app().getCourses().getActive(uid);
+        if (term < 0) term = TermAnalyzer.latestTerm(active);
+        updateTermButton();
         CourseListRenderer.render(llCourses, active, true, editId, this);
         tvCoursesEmpty.setVisibility(active.isEmpty() ? View.VISIBLE : View.GONE);
         tvUnits.setText(String.valueOf(units));
@@ -136,7 +153,7 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
             }
         }
         boolean updating = editId != 0;
-        Course course = new Course(editId, uid, name, units, grade, status, 0);
+        Course course = new Course(editId, uid, name, units, grade, status, 0, term < 0 ? Term.DEFAULT : term);
         if (updating) repo.update(course); else repo.add(course);
         resetForm();
         tvOk.setText((updating ? "Updated " : "Saved ") + name);
@@ -179,6 +196,10 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
         updateError();
     }
 
+    private void updateTermButton() {
+        btnTerm.setText(Term.label(term < 0 ? Term.DEFAULT : term));
+    }
+
     private void setUnits(int value) {
         units = Math.max(1, Math.min(9, value));
         tvUnits.setText(String.valueOf(units));
@@ -190,6 +211,7 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
         etGrade.setText("");
         setStatus(R.id.chipGraded);
         setUnits(3);
+        term = -1; // refresh() below picks the latest term in use again
         error = "";
         tvFormTitle.setText("Add grades");
         btnSave.setText("Save grade");
@@ -205,6 +227,8 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
         editId = c.getId();
         etCourse.setText(c.getName());
         setUnits(c.getUnits());
+        term = c.getTerm();
+        updateTermButton();
         etGrade.setText(c.isGraded() ? c.getGradeText() : "");
         setStatus(c.getStatus() == CourseStatus.INC ? R.id.chipInc
                 : c.getStatus() == CourseStatus.DROPPED ? R.id.chipDropped : R.id.chipGraded);
