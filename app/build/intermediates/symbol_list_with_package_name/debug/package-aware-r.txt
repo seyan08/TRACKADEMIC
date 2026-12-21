@@ -3007,6 +3007,8 @@ drawable bg_logo
 drawable bg_logo_big
 drawable bg_nav
 drawable bg_nav_active
+drawable bg_nav_btn
+drawable bg_nav_item
 drawable bg_pill
 drawable bg_round_green
 drawable bg_round_mint
@@ -3131,6 +3133,7 @@ drawable test_level_drawable
 drawable tooltip_frame_dark
 drawable tooltip_frame_light
 font bricolage_grotesque_extrabold
+font bricolage_heading
 font dm_sans
 font dm_sans_bold
 font dm_sans_regular
@@ -4638,6 +4641,9 @@ style TextAppearance_MaterialComponents_Subtitle1
 style TextAppearance_MaterialComponents_Subtitle2
 style TextAppearance_MaterialComponents_TimePicker_Title
 style TextAppearance_MaterialComponents_Tooltip
+style TextAppearance_Trackademic_Body
+style TextAppearance_Trackademic_Label
+style TextAppearance_Trackademic_Nav
 style TextAppearance_Widget_AppCompat_ExpandedMenu_Item
 style TextAppearance_Widget_AppCompat_Toolbar_Subtitle
 style TextAppearance_Widget_AppCompat_Toolbar_Title

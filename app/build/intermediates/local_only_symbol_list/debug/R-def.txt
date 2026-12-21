@@ -41,6 +41,8 @@ drawable bg_logo
 drawable bg_logo_big
 drawable bg_nav
 drawable bg_nav_active
+drawable bg_nav_btn
+drawable bg_nav_item
 drawable bg_pill
 drawable bg_round_green
 drawable bg_round_mint
@@ -66,6 +68,7 @@ drawable ic_settings
 drawable ic_trash
 drawable radio_dot
 font bricolage_grotesque_extrabold
+font bricolage_heading
 font dm_sans
 font dm_sans_bold
 font dm_sans_regular
@@ -205,6 +208,9 @@ layout item_trash
 menu bottom_nav
 string app_name
 string tagline
+style TextAppearance.Trackademic.Body
+style TextAppearance.Trackademic.Label
+style TextAppearance.Trackademic.Nav
 style Text.Body
 style Text.Label
 style Text.Section

@@ -6,14 +6,15 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-
 import com.trackademic.app.R;
 import com.trackademic.app.TrackademicApp;
 
 /** Hosts the four tabs; Settings opens from the avatar on Home. */
 public class MainActivity extends AppCompatActivity {
-    private BottomNavigationView nav;
+    private static final String KEY_TAB = "tab";
+
+    private final int[] tabs = {R.id.nav_home, R.id.nav_grades, R.id.nav_honors, R.id.nav_project};
+    private int current = R.id.nav_home;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,21 +26,41 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         setContentView(R.layout.activity_main);
-        nav = findViewById(R.id.bottomNav);
-        nav.setOnItemSelectedListener(item -> {
-            show(item.getItemId());
-            return true;
-        });
-        nav.setOnItemReselectedListener(item -> show(item.getItemId()));
-        if (savedInstanceState == null) nav.setSelectedItemId(R.id.nav_home);
+        for (int id : tabs) {
+            findViewById(id).setOnClickListener(v -> select(id));
+        }
+        if (savedInstanceState == null) {
+            select(R.id.nav_home);
+        } else {
+            highlight(savedInstanceState.getInt(KEY_TAB, R.id.nav_home));
+        }
     }
 
-    /** Lets a fragment jump to another tab. */
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(KEY_TAB, current);
+    }
+
+    /** Lets a fragment jump to another tab (or to Settings). */
     public void navigateTo(int menuId) {
         if (menuId == R.id.nav_settings) {
-            show(menuId); // Settings has no tab; it opens from the avatar on Home
+            highlight(0); // Settings has no tab, so none is highlighted
+            show(menuId);
         } else {
-            nav.setSelectedItemId(menuId);
+            select(menuId);
+        }
+    }
+
+    private void select(int id) {
+        highlight(id);
+        show(id);
+    }
+
+    private void highlight(int id) {
+        current = id;
+        for (int tab : tabs) {
+            findViewById(tab).setSelected(tab == id);
         }
     }
 

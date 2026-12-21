@@ -12,6 +12,12 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:fontFamily">@font/dm_sans</item>
         <item name="fontFamily">@font/dm_sans</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Trackademic.Label</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Trackademic.Label</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Trackademic.Label</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Trackademic.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Trackademic.Body</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Trackademic.Body</item>
     </style>
 
     <!-- text -->
@@ -19,13 +25,13 @@
         <item name="android:textColor">@color/pinkText</item>
         <item name="android:textSize">30sp</item>
         <item name="android:letterSpacing">-0.015</item>
-        <item name="android:fontFamily">@font/bricolage_grotesque_extrabold</item>
+        <item name="android:fontFamily">@font/bricolage_heading</item>
     </style>
 
     <style name="Text.Section" parent="">
         <item name="android:textColor">@color/ink</item>
         <item name="android:textSize">18sp</item>
-        <item name="android:fontFamily">@font/bricolage_grotesque_extrabold</item>
+        <item name="android:fontFamily">@font/bricolage_heading</item>
     </style>
 
     <style name="Text.Label" parent="">
@@ -153,19 +159,39 @@
 
     <style name="Widget.Trackademic.Format" parent="">
         <item name="android:background">@drawable/bg_format_card</item>
-        <item name="android:button">@drawable/radio_dot</item>
-        <item name="android:minHeight">60dp</item>
-        <item name="android:paddingStart">12dp</item>
-        <item name="android:paddingEnd">14dp</item>
-        <item name="android:paddingTop">10dp</item>
-        <item name="android:paddingBottom">10dp</item>
+        <item name="android:button">@null</item>
+        <item name="android:drawableStart">@drawable/radio_dot</item>
+        <item name="android:drawablePadding">14dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
         <item name="android:textColor">@color/ink</item>
         <item name="android:textSize">15sp</item>
+        <item name="buttonTint">@null</item>
     </style>
 
     <style name="Widget.Trackademic.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/pinkSoft</item>
+        <item name="android:color">@android:color/transparent</item>
         <item name="android:width">64dp</item>
         <item name="android:height">32dp</item>
+    </style>
+
+    <style name="TextAppearance.Trackademic.Nav" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+    </style>
+
+    <style name="TextAppearance.Trackademic.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="fontFamily">@font/dm_sans</item>
+    </style>
+
+    <style name="TextAppearance.Trackademic.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="fontFamily">@font/dm_sans</item>
     </style>
 </resources>

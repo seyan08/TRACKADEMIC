@@ -3006,6 +3006,8 @@ int drawable bg_logo 0x7f0700ef
 int drawable bg_logo_big 0x7f0700f0
 int drawable bg_nav 0x7f0700f1
 int drawable bg_nav_active 0x7f0700f2
+int drawable bg_nav_btn 0x7f070100
+int drawable bg_nav_item 0x7f0700ff
 int drawable bg_pill 0x7f07007b
 int drawable bg_round_green 0x7f0700f3
 int drawable bg_round_mint 0x7f0700f4
@@ -3130,6 +3132,7 @@ int drawable test_level_drawable 0x7f0700e7
 int drawable tooltip_frame_dark 0x7f0700e8
 int drawable tooltip_frame_light 0x7f0700e9
 int font bricolage_grotesque_extrabold 0x7f080000
+int font bricolage_heading 0x7f080004
 int font dm_sans 0x7f080001
 int font dm_sans_bold 0x7f080002
 int font dm_sans_regular 0x7f080003
@@ -4637,6 +4640,9 @@ int style TextAppearance_MaterialComponents_Subtitle1 0x7f110208
 int style TextAppearance_MaterialComponents_Subtitle2 0x7f110209
 int style TextAppearance_MaterialComponents_TimePicker_Title 0x7f11020a
 int style TextAppearance_MaterialComponents_Tooltip 0x7f11020b
+int style TextAppearance_Trackademic_Body 0x7f110470
+int style TextAppearance_Trackademic_Label 0x7f110471
+int style TextAppearance_Trackademic_Nav 0x7f110472
 int style TextAppearance_Widget_AppCompat_ExpandedMenu_Item 0x7f11020c
 int style TextAppearance_Widget_AppCompat_Toolbar_Subtitle 0x7f11020d
 int style TextAppearance_Widget_AppCompat_Toolbar_Title 0x7f11020e
