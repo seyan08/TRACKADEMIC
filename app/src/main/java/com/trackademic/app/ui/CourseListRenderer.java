@@ -55,11 +55,11 @@ public final class CourseListRenderer {
     private static void colorGrade(TextView tv, Course c) {
         Context ctx = tv.getContext();
         if (!c.isGraded() || c.getGrade() > 1.5 && c.getGrade() <= 2.5) {
-            UiUtils.pill(tv, UiUtils.color(ctx, R.color.pinkSoft), UiUtils.color(ctx, R.color.onPink));
+            UiUtils.tag(tv, UiUtils.color(ctx, R.color.pinkSoft), UiUtils.color(ctx, R.color.onPink), 12);
         } else if (c.getGrade() <= 1.5) {
-            UiUtils.pill(tv, UiUtils.color(ctx, R.color.mint), UiUtils.color(ctx, R.color.onMint));
+            UiUtils.tag(tv, UiUtils.color(ctx, R.color.mint), UiUtils.color(ctx, R.color.onMint), 12);
         } else {
-            UiUtils.pill(tv, UiUtils.color(ctx, R.color.brandPink), UiUtils.color(ctx, R.color.white));
+            UiUtils.tag(tv, UiUtils.color(ctx, R.color.brandPink), UiUtils.color(ctx, R.color.white), 12);
         }
     }
 }

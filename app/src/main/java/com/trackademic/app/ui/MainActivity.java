@@ -11,7 +11,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.trackademic.app.R;
 import com.trackademic.app.TrackademicApp;
 
-/** Hosts the five tabs. */
+/** Hosts the four tabs; Settings opens from the avatar on Home. */
 public class MainActivity extends AppCompatActivity {
     private BottomNavigationView nav;
 
@@ -30,12 +30,17 @@ public class MainActivity extends AppCompatActivity {
             show(item.getItemId());
             return true;
         });
+        nav.setOnItemReselectedListener(item -> show(item.getItemId()));
         if (savedInstanceState == null) nav.setSelectedItemId(R.id.nav_home);
     }
 
     /** Lets a fragment jump to another tab. */
     public void navigateTo(int menuId) {
-        nav.setSelectedItemId(menuId);
+        if (menuId == R.id.nav_settings) {
+            show(menuId); // Settings has no tab; it opens from the avatar on Home
+        } else {
+            nav.setSelectedItemId(menuId);
+        }
     }
 
     private void show(int id) {

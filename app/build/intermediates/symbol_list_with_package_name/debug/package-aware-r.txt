@@ -1374,6 +1374,8 @@ color cardview_dark_background
 color cardview_light_background
 color cardview_shadow_end_color
 color cardview_shadow_start_color
+color chip_bg
+color chip_text
 color design_bottom_navigation_shadow_color
 color design_box_stroke_color
 color design_dark_default_color_background
@@ -1418,10 +1420,13 @@ color dim_foreground_material_dark
 color dim_foreground_material_light
 color error_color_material_dark
 color error_color_material_light
+color fixedBrandGreen
 color fixedDarkGreen
+color fixedMint
 color fixedPinkSoft
 color foreground_material_dark
 color foreground_material_light
+color greenCircle
 color highlighted_text_material_dark
 color highlighted_text_material_light
 color ink
@@ -2101,6 +2106,8 @@ color secondary_text_default_material_dark
 color secondary_text_default_material_light
 color secondary_text_disabled_material_dark
 color secondary_text_disabled_material_light
+color seg_bg
+color seg_text
 color switchOff
 color switch_thumb_disabled_material_dark
 color switch_thumb_disabled_material_light
@@ -2108,6 +2115,7 @@ color switch_thumb_material_dark
 color switch_thumb_material_light
 color switch_thumb_normal_material_dark
 color switch_thumb_normal_material_light
+color switch_track
 color tooltip_background_dark
 color tooltip_background_light
 color white
@@ -2988,10 +2996,24 @@ drawable abc_textfield_search_material
 drawable abc_vector_test
 drawable avd_hide_password
 drawable avd_show_password
+drawable bg_alert_mint
+drawable bg_alert_pink
+drawable bg_auth_header
+drawable bg_card22
+drawable bg_format_card
 drawable bg_input
 drawable bg_input_mint
+drawable bg_logo
+drawable bg_logo_big
+drawable bg_nav
+drawable bg_nav_active
 drawable bg_pill
+drawable bg_round_green
+drawable bg_round_mint
+drawable bg_round_pinksoft
 drawable bg_scale_hit
+drawable bg_scale_row
+drawable bg_seg_wrap
 drawable btn_checkbox_checked_mtrl
 drawable btn_checkbox_checked_to_unchecked_mtrl_animation
 drawable btn_checkbox_unchecked_mtrl
@@ -3000,6 +3022,9 @@ drawable btn_radio_off_mtrl
 drawable btn_radio_off_to_on_mtrl_animation
 drawable btn_radio_on_mtrl
 drawable btn_radio_on_to_off_mtrl_animation
+drawable circ_green_light
+drawable circ_pink_dark
+drawable circ_pink_light
 drawable design_fab_background
 drawable design_ic_visibility
 drawable design_ic_visibility_off
@@ -3007,6 +3032,7 @@ drawable design_password_eye
 drawable design_snackbar_background
 drawable ic_arrow_back_black_24
 drawable ic_calc
+drawable ic_cap
 drawable ic_clear_black_24
 drawable ic_clock_black_24dp
 drawable ic_close
@@ -3019,11 +3045,13 @@ drawable ic_launcher
 drawable ic_m3_chip_check
 drawable ic_m3_chip_checked_circle
 drawable ic_m3_chip_close
+drawable ic_minus
 drawable ic_mtrl_checked_circle
 drawable ic_mtrl_chip_checked_black
 drawable ic_mtrl_chip_checked_circle
 drawable ic_mtrl_chip_close_circle
 drawable ic_person
+drawable ic_plus
 drawable ic_search_black_24
 drawable ic_settings
 drawable ic_trash
@@ -3098,9 +3126,14 @@ drawable notification_template_icon_bg
 drawable notification_template_icon_low_bg
 drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
+drawable radio_dot
 drawable test_level_drawable
 drawable tooltip_frame_dark
 drawable tooltip_frame_light
+font bricolage_grotesque_extrabold
+font dm_sans
+font dm_sans_bold
+font dm_sans_regular
 id ALT
 id BOTTOM_END
 id BOTTOM_START
@@ -3653,6 +3686,7 @@ id tvAuthTitle
 id tvBinEmpty
 id tvBinMsg
 id tvCarry
+id tvCourseCount
 id tvCourseGrade
 id tvCourseMeta
 id tvCourseName
@@ -3681,6 +3715,7 @@ id tvReqTag
 id tvScaleGrade
 id tvScaleLabel
 id tvScaleRange
+id tvStatGwa
 id tvTierName
 id tvTierRange
 id tvTierTag
@@ -5201,9 +5236,20 @@ style Widget_MaterialComponents_Toolbar_Surface
 style Widget_MaterialComponents_Tooltip
 style Widget_Support_CoordinatorLayout
 style Widget_Trackademic_Button
+style Widget_Trackademic_Button_Green
+style Widget_Trackademic_Button_Mint
+style Widget_Trackademic_Button_PinkSoft
+style Widget_Trackademic_Button_Round
+style Widget_Trackademic_Button_Text
+style Widget_Trackademic_Button_TextMuted
 style Widget_Trackademic_Card
+style Widget_Trackademic_Chip
+style Widget_Trackademic_Format
 style Widget_Trackademic_Input
 style Widget_Trackademic_InputMint
+style Widget_Trackademic_NavIndicator
+style Widget_Trackademic_Seg
+style Widget_Trackademic_Switch
 styleable ActionBar background backgroundSplit backgroundStacked contentInsetEnd contentInsetEndWithActions contentInsetLeft contentInsetRight contentInsetStart contentInsetStartWithNavigation customNavigationLayout displayOptions divider elevation height hideOnContentScroll homeAsUpIndicator homeLayout icon indeterminateProgressStyle itemPadding logo navigationMode popupTheme progressBarPadding progressBarStyle subtitle subtitleTextStyle title titleTextStyle
 styleable ActionBarLayout android_layout_gravity
 styleable ActionMenuItemView android_minWidth

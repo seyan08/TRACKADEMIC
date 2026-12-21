@@ -67,6 +67,13 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
             String text = String.format(java.util.Locale.US, "%.2f", g);
             Chip chip = new Chip(requireContext());
             chip.setText(text);
+            chip.setChipBackgroundColorResource(R.color.mint);
+            chip.setTextColor(UiUtils.color(requireContext(), R.color.onMint));
+            chip.setChipStrokeWidth(0f);
+            chip.setChipMinHeight(UiUtils.dp(requireContext(), 44));
+            chip.setChipCornerRadius(UiUtils.dp(requireContext(), 14));
+            chip.setTypeface(chip.getTypeface(), android.graphics.Typeface.BOLD);
+            chip.setCheckable(false);
             chip.setOnClickListener(v -> {
                 etGrade.setText(text);
                 error = "";

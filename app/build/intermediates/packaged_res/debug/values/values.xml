@@ -8,8 +8,11 @@
     <color name="brandPinkDark">#A81C4E</color>
     <color name="brandPinkLight">#D9487E</color>
     <color name="card">#FFFFFF</color>
+    <color name="fixedBrandGreen">#1E7A4F</color>
     <color name="fixedDarkGreen">#0F3D2A</color>
+    <color name="fixedMint">#D9F5E5</color>
     <color name="fixedPinkSoft">#FFE3EC</color>
+    <color name="greenCircle">#2A8F5E</color>
     <color name="ink">#1B2A22</color>
     <color name="mint">#D9F5E5</color>
     <color name="mintBright">#6FE3A0</color>
@@ -21,6 +24,7 @@
     <color name="pinkText">#C2255C</color>
     <color name="switchOff">#B9C7BE</color>
     <color name="white">#FFFFFFFF</color>
+    <item name="nav_settings" type="id"/>
     <string name="app_name">Trackademic</string>
     <string name="tagline">Know your standing. Plan your success.</string>
     <style name="Text.Body" parent="">
@@ -37,13 +41,13 @@
     <style name="Text.Section" parent="">
         <item name="android:textColor">@color/ink</item>
         <item name="android:textSize">18sp</item>
-        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/bricolage_grotesque_extrabold</item>
     </style>
     <style name="Text.Title" parent="">
         <item name="android:textColor">@color/pinkText</item>
         <item name="android:textSize">30sp</item>
-        <item name="android:textStyle">bold</item>
-        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="android:fontFamily">@font/bricolage_grotesque_extrabold</item>
     </style>
     <style name="Theme.Trackademic" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brandPink</item>
@@ -56,18 +60,85 @@
         <item name="android:statusBarColor">@color/bg</item>
         <item name="android:navigationBarColor">@color/card</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">@font/dm_sans</item>
+        <item name="fontFamily">@font/dm_sans</item>
     </style>
     <style name="Widget.Trackademic.Button" parent="Widget.Material3.Button">
         <item name="android:minHeight">52dp</item>
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="backgroundTint">@color/brandPink</item>
         <item name="cornerRadius">16dp</item>
+        <item name="elevation">0dp</item>
+    </style>
+    <style name="Widget.Trackademic.Button.Green" parent="Widget.Trackademic.Button">
+        <item name="backgroundTint">@color/fixedBrandGreen</item>
+    </style>
+    <style name="Widget.Trackademic.Button.Mint" parent="Widget.Trackademic.Button">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/onMint</item>
+        <item name="backgroundTint">@color/mint</item>
+        <item name="iconTint">@color/onMint</item>
+    </style>
+    <style name="Widget.Trackademic.Button.PinkSoft" parent="Widget.Trackademic.Button">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/onPink</item>
+        <item name="backgroundTint">@color/pinkSoft</item>
+        <item name="iconTint">@color/onPink</item>
+    </style>
+    <style name="Widget.Trackademic.Button.Round" parent="Widget.Trackademic.Button">
+        <item name="android:minWidth">44dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="cornerRadius">22dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">20dp</item>
+    </style>
+    <style name="Widget.Trackademic.Button.Text" parent="Widget.Trackademic.Button">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/pinkText</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
+    <style name="Widget.Trackademic.Button.TextMuted" parent="Widget.Trackademic.Button.Text">
+        <item name="android:textColor">@color/muted</item>
     </style>
     <style name="Widget.Trackademic.Card" parent="Widget.Material3.CardView.Filled">
         <item name="cardBackgroundColor">@color/card</item>
         <item name="cardCornerRadius">24dp</item>
         <item name="cardElevation">0dp</item>
+    </style>
+    <style name="Widget.Trackademic.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="chipBackgroundColor">@color/chip_bg</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipMinHeight">44dp</item>
+        <item name="chipCornerRadius">14dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipIconVisible">false</item>
+    </style>
+    <style name="Widget.Trackademic.Format" parent="">
+        <item name="android:background">@drawable/bg_format_card</item>
+        <item name="android:button">@drawable/radio_dot</item>
+        <item name="android:minHeight">60dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">15sp</item>
     </style>
     <style name="Widget.Trackademic.Input" parent="">
         <item name="android:background">@drawable/bg_input</item>
@@ -82,5 +153,24 @@
     <style name="Widget.Trackademic.InputMint" parent="Widget.Trackademic.Input">
         <item name="android:background">@drawable/bg_input_mint</item>
         <item name="android:gravity">center</item>
+    </style>
+    <style name="Widget.Trackademic.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/pinkSoft</item>
+        <item name="android:width">64dp</item>
+        <item name="android:height">32dp</item>
+    </style>
+    <style name="Widget.Trackademic.Seg" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/seg_text</item>
+        <item name="backgroundTint">@color/seg_bg</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="Widget.Trackademic.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/switch_track</item>
+        <item name="thumbTint">@color/white</item>
+        <item name="trackDecorationTint">@android:color/transparent</item>
     </style>
 </resources>

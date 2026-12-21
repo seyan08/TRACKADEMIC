@@ -81,6 +81,10 @@ public class SettingsFragment extends BaseFragment {
         swDark = root.findViewById(R.id.swDark);
         btnPick = root.findViewById(R.id.btnPickAvatar);
 
+        twoLine(root.findViewById(R.id.rbDefault));
+        twoLine(root.findViewById(R.id.rbCustom));
+        twoLine(root.findViewById(R.id.rbRaw));
+
         // the avatar choices stay hidden until the student asks for them
         btnPick.setOnClickListener(v -> {
             boolean show = glAvatars.getVisibility() != View.VISIBLE;
@@ -132,6 +136,11 @@ public class SettingsFragment extends BaseFragment {
         updatePickLabel();
         buildAvatarGrid();
 
+        java.util.List<com.trackademic.app.model.Course> active = app().getCourses().getActive(u.getId());
+        ((TextView) getView().findViewById(R.id.tvCourseCount)).setText(String.valueOf(active.size()));
+        double g = com.trackademic.app.logic.GwaCalculator.gwa(active);
+        ((TextView) getView().findViewById(R.id.tvStatGwa)).setText(g == 0 ? "—" : String.format(Locale.US, "%.3f", g));
+
         SettingsStore s = app().getSettings();
         binding = true;
         FormulaType t = s.getFormulaType();
@@ -148,11 +157,23 @@ public class SettingsFragment extends BaseFragment {
         updateFormulaUi();
     }
 
+    /** Styles "Title\nSubtitle" radio text: bold title, small muted subtitle. */
+    private void twoLine(TextView tv) {
+        String full = tv.getText().toString();
+        int nl = full.indexOf('\n');
+        if (nl < 0) return;
+        android.text.SpannableString sp = new android.text.SpannableString(full);
+        sp.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, nl, 0);
+        sp.setSpan(new android.text.style.AbsoluteSizeSpan(13, true), nl + 1, full.length(), 0);
+        sp.setSpan(new android.text.style.ForegroundColorSpan(UiUtils.color(requireContext(), R.color.muted)), nl + 1, full.length(), 0);
+        tv.setText(sp);
+    }
+
     private void updatePickLabel() {
         User u = user();
         boolean open = glAvatars.getVisibility() == View.VISIBLE;
         boolean has = u != null && (!u.getAvatarId().isEmpty() || PhotoStore.exists(requireContext(), u.getId()));
-        ((android.widget.TextView) btnPick).setText(open ? "Hide avatars" : has ? "Pick a new avatar" : "Pick an avatar");
+        ((TextView) btnPick).setText(open ? "Hide avatars" : has ? "Pick a new avatar" : "Pick an avatar");
     }
 
     private void buildAvatarGrid() {

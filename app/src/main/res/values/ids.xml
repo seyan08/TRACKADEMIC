@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings is opened from the avatar, not from a tab -->
+    <item name="nav_settings" type="id" />
+</resources>

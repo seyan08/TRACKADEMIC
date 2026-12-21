@@ -138,9 +138,12 @@ public class ProjectFragment extends BaseFragment {
 
     private void renderTable(Context ctx) {
         llTable.setVisibility(tableOpen ? View.VISIBLE : View.GONE);
+        ((TextView) getView().findViewById(R.id.btnTable)).setText(tableOpen ? "Hide grading table" : "Show grading table");
         if (!tableOpen) return;
         llTable.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(ctx);
+        addScaleRow(inflater, "RATING", "GRADE", "PERCENT", false);
+        styleHeader(llTable.getChildAt(0));
         for (GradeScale.Band b : GradeScale.getBands()) {
             boolean hit = lastResult != null && !lastResult.isRemedial() && lastResult.getGrade() == b.grade;
             addScaleRow(inflater, b.label, b.getGradeText(), b.range, hit);
@@ -149,6 +152,21 @@ public class ProjectFragment extends BaseFragment {
         addScaleRow(inflater, "Failure", "5.00", "Below 70",
                 lastResult != null && !lastResult.isRemedial() && lastResult.getGrade() == 5.0);
         addScaleRow(inflater, "Incomplete", "INC", "—", false);
+        TextView note = new TextView(ctx);
+        note.setText("A computed grade of 70 to 74 gets a remedial activity: the final grade is either passing (3.00) or failure (5.00).");
+        note.setTextSize(12);
+        note.setTextColor(UiUtils.color(ctx, R.color.muted));
+        note.setPadding(0, UiUtils.dp(ctx, 10), 0, 0);
+        llTable.addView(note);
+    }
+
+    private void styleHeader(View row) {
+        for (int id : new int[]{R.id.tvScaleLabel, R.id.tvScaleGrade, R.id.tvScaleRange}) {
+            TextView t = row.findViewById(id);
+            t.setTextSize(11);
+            t.setLetterSpacing(0.08f);
+            t.setTextColor(UiUtils.color(requireContext(), R.color.muted));
+        }
     }
 
     private void addScaleRow(LayoutInflater inflater, String label, String grade, String range, boolean highlight) {

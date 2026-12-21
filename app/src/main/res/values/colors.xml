@@ -22,4 +22,7 @@
     <color name="fixedPinkSoft">#FFE3EC</color>
     <color name="fixedDarkGreen">#0F3D2A</color>
     <color name="brandGreenDeepDarker">#0B3A20</color>
+    <color name="fixedMint">#D9F5E5</color>
+    <color name="greenCircle">#2A8F5E</color>
+    <color name="fixedBrandGreen">#1E7A4F</color>
 </resources>

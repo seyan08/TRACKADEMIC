@@ -3,105 +3,107 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg"
-    android:fillViewport="true">
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingStart="20dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:id="@+id/tvFormTitle"
+            style="@style/Text.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add grades" />
 
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.Trackademic.Card"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="24dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
-
-                <TextView
-                    android:id="@+id/tvFormTitle"
-                    style="@style/Text.Section"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Add a grade" />
+                android:padding="18dp">
 
                 <TextView
                     style="@style/Text.Label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="COURSE" />
+                    android:text="COURSE NAME" />
 
                 <EditText
                     android:id="@+id/etCourse"
                     style="@style/Widget.Trackademic.Input"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="48dp"
                     android:layout_marginTop="6dp"
-                    android:hint="e.g. Calculus 1"
+                    android:hint="e.g. MATH 101"
                     android:importantForAutofill="no"
                     android:inputType="textCapWords" />
 
-                <TextView
-                    style="@style/Text.Label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="UNITS" />
-
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="14dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
+                    <TextView
+                        style="@style/Text.Label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="UNITS" />
+
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnUnitsMinus"
-                        style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
-                        android:insetLeft="0dp"
-                        android:insetTop="0dp"
-                        android:insetRight="0dp"
-                        android:insetBottom="0dp"
-                        android:padding="0dp"
-                        android:text="−"
-                        android:textSize="20sp" />
+                        style="@style/Widget.Trackademic.Button.Round"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:contentDescription="Fewer units"
+                        android:textColor="@color/onMint"
+                        app:backgroundTint="@color/mint"
+                        app:icon="@drawable/ic_minus"
+                        app:iconTint="@color/onMint" />
 
                     <TextView
                         android:id="@+id/tvUnits"
-                        android:layout_width="56dp"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+                        android:fontFamily="@font/bricolage_grotesque_extrabold"
                         android:gravity="center"
+                        android:minWidth="30dp"
                         android:text="3"
                         android:textColor="@color/ink"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
+                        android:textSize="28sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnUnitsPlus"
-                        style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
-                        android:insetLeft="0dp"
-                        android:insetTop="0dp"
-                        android:insetRight="0dp"
-                        android:insetBottom="0dp"
-                        android:padding="0dp"
-                        android:text="+"
-                        android:textSize="20sp" />
+                        style="@style/Widget.Trackademic.Button.Round"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:contentDescription="More units"
+                        app:backgroundTint="@color/fixedBrandGreen"
+                        app:icon="@drawable/ic_plus"
+                        app:iconTint="@color/white" />
                 </LinearLayout>
 
                 <TextView
                     style="@style/Text.Label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:text="STATUS" />
 
                 <com.google.android.material.chip.ChipGroup
@@ -109,12 +111,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
+                    app:chipSpacingHorizontal="6dp"
                     app:selectionRequired="true"
                     app:singleSelection="true">
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipGraded"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.Trackademic.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:checked="true"
@@ -122,14 +125,14 @@
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipInc"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.Trackademic.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="INC" />
+                        android:text="Incomplete" />
 
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipDropped"
-                        style="@style/Widget.Material3.Chip.Filter"
+                        style="@style/Widget.Trackademic.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Dropped" />
@@ -139,22 +142,22 @@
                     android:id="@+id/llGradeSection"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
                     android:orientation="vertical">
 
                     <TextView
                         style="@style/Text.Label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
                         android:text="GRADE" />
 
                     <EditText
                         android:id="@+id/etGrade"
-                        style="@style/Widget.Trackademic.InputMint"
+                        style="@style/Widget.Trackademic.Input"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:hint="1.00 to 3.00 or 5.00"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:hint="e.g. 1.25"
                         android:importantForAutofill="no"
                         android:inputType="numberDecimal" />
 
@@ -162,16 +165,17 @@
                         android:id="@+id/cgGrades"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp" />
+                        android:layout_marginTop="8dp"
+                        app:chipSpacingHorizontal="8dp"
+                        app:chipSpacingVertical="0dp" />
                 </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvError"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_pill"
-                    android:backgroundTint="@color/pinkSoft"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_alert_pink"
                     android:padding="12dp"
                     android:textColor="@color/onPink"
                     android:textSize="14sp"
@@ -181,9 +185,8 @@
                     android:id="@+id/tvOk"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_pill"
-                    android:backgroundTint="@color/mint"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_alert_mint"
                     android:padding="12dp"
                     android:textColor="@color/onMint"
                     android:textSize="14sp"
@@ -193,16 +196,15 @@
                     android:id="@+id/btnSave"
                     style="@style/Widget.Trackademic.Button"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="Save grade"
-                    app:backgroundTint="@color/brandPink" />
+                    android:layout_height="52dp"
+                    android:layout_marginTop="14dp"
+                    android:text="Save grade" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCancelEdit"
-                    style="@style/Widget.Material3.Button.TextButton"
+                    style="@style/Widget.Trackademic.Button.Text"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="44dp"
                     android:text="Cancel editing"
                     android:visibility="gone" />
             </LinearLayout>
@@ -211,8 +213,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:gravity="center_vertical"
+            android:layout_marginTop="16dp"
+            android:gravity="bottom"
             android:orientation="horizontal">
 
             <TextView
@@ -222,37 +224,83 @@
                 android:layout_weight="1"
                 android:text="Your courses" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnBin"
-                style="@style/Widget.Material3.Button.TonalButton"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Recently deleted"
-                android:textAllCaps="false" />
+                android:text="Tap a course to edit"
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvCoursesEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_alert_mint"
+            android:backgroundTint="@color/card"
+            android:gravity="center"
+            android:padding="22dp"
+            android:text="No grades recorded yet."
+            android:textColor="@color/muted"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/llCourses"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBin"
+            style="@style/Widget.Trackademic.Button.Mint"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:text="Recently deleted"
+            app:icon="@drawable/ic_trash"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp" />
 
         <LinearLayout
             android:id="@+id/llBin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="16dp"
             android:orientation="vertical"
             android:visibility="gone">
 
             <TextView
-                android:id="@+id/tvBinMsg"
                 style="@style/Text.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Deleted grades stay here for 30 days." />
+                android:text="Deleted grades stay here for 30 days. After that they are removed for good." />
+
+            <TextView
+                android:id="@+id/tvBinMsg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_alert_mint"
+                android:padding="12dp"
+                android:textColor="@color/onMint"
+                android:textSize="14sp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/tvBinEmpty"
-                style="@style/Text.Body"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Nothing here."
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_alert_mint"
+                android:backgroundTint="@color/card"
+                android:gravity="center"
+                android:padding="18dp"
+                android:text="Nothing deleted recently."
+                android:textColor="@color/muted"
+                android:textSize="14sp"
                 android:visibility="gone" />
 
             <LinearLayout
@@ -262,21 +310,5 @@
                 android:layout_marginTop="8dp"
                 android:orientation="vertical" />
         </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/llCourses"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="vertical" />
-
-        <TextView
-            android:id="@+id/tvCoursesEmpty"
-            style="@style/Text.Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="No courses yet."
-            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>
