@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "910324985318",
+    "project_id": "trackademic-7150b",
+    "storage_bucket": "trackademic-7150b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:910324985318:android:40443eac8f994c4d1d7a27",
+        "android_client_info": {
+          "package_name": "com.trackademic.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "910324985318-c07nr040o5j094854ful9s3ri59hdngo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.trackademic.app",
+            "certificate_hash": "33240ddd8e661c20332a59199399dc6604b3c811"
+          }
+        },
+        {
+          "client_id": "910324985318-152aivs60h33croe3d5uckthkoe5uvbj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTI9xtah5iTE8npqvkt56cmbpJxUWe_GI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "910324985318-152aivs60h33croe3d5uckthkoe5uvbj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

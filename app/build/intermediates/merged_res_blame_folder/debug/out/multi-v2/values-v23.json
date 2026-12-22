@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.trackademic.app-mergeDebugResources-29:/values-v23/values-v23.xml",
+            "outputFile": "com.trackademic.app-mergeDebugResources-36:/values-v23/values-v23.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\caches\\transforms-3\\99dc24b8086e9e02f60cbc0643cdc897\\transformed\\material-1.11.0\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\caches\\transforms-3\\821931d43800f1f504fa65336325cdb6\\transformed\\material-1.11.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,5,9,13,16,19,22,25,28,32",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4",
@@ -23,7 +23,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\caches\\transforms-3\\ab620463462e0f419f905989207689fa\\transformed\\cardview-1.0.0\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\caches\\transforms-3\\9522867f7a6207d66a1de85c7c406d29\\transformed\\cardview-1.0.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -42,7 +42,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\caches\\transforms-3\\60f9bab79c5ba5b4c82ae8c6a17130c1\\transformed\\appcompat-1.6.1\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\caches\\transforms-3\\52be1060474fba522bdb7a17d270e6aa\\transformed\\appcompat-1.6.1\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,20,34,35,36,39,43,44,45,46",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4",

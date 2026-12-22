@@ -26,6 +26,13 @@
     <color name="white">#FFFFFFFF</color>
     <item name="nav_settings" type="id"/>
     <string name="app_name">Trackademic</string>
+    <string name="default_web_client_id" translatable="false">910324985318-152aivs60h33croe3d5uckthkoe5uvbj.apps.googleusercontent.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">910324985318</string>
+    <string name="google_api_key" translatable="false">AIzaSyBTI9xtah5iTE8npqvkt56cmbpJxUWe_GI</string>
+    <string name="google_app_id" translatable="false">1:910324985318:android:40443eac8f994c4d1d7a27</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBTI9xtah5iTE8npqvkt56cmbpJxUWe_GI</string>
+    <string name="google_storage_bucket" translatable="false">trackademic-7150b.firebasestorage.app</string>
+    <string name="project_id" translatable="false">trackademic-7150b</string>
     <string name="tagline">Know your standing. Plan your success.</string>
     <style name="Text.Body" parent="">
         <item name="android:textColor">@color/muted</item>

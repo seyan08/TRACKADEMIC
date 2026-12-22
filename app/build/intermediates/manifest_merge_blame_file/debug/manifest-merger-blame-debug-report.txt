@@ -8,131 +8,334 @@
 8        android:minSdkVersion="24"
 9        android:targetSdkVersion="34" />
 10
-11    <permission
-11-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
-12        android:name="com.trackademic.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-12-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
-13        android:protectionLevel="signature" />
-13-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:25:5-67
+11-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:25:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:26:5-79
+12-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:26:22-76
+13    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+13-->[com.google.android.recaptcha:recaptcha:18.4.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0aa83a4d5498a12d3fc8b4de9859b354\transformed\recaptcha-18.4.0\AndroidManifest.xml:9:5-98
+13-->[com.google.android.recaptcha:recaptcha:18.4.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0aa83a4d5498a12d3fc8b4de9859b354\transformed\recaptcha-18.4.0\AndroidManifest.xml:9:22-95
 14
-15    <uses-permission android:name="com.trackademic.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-15-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
-15-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
-16
-17    <application
-17-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:4:5-27:19
-18        android:name="com.trackademic.app.TrackademicApp"
-18-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:5:9-39
-19        android:allowBackup="true"
-19-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:6:9-35
-20        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-20-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\a309491863f1cad1388d82071cb60f8c\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
-21        android:debuggable="true"
-22        android:extractNativeLibs="false"
-23        android:icon="@drawable/ic_launcher"
-23-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:7:9-45
-24        android:label="@string/app_name"
-24-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:9:9-41
-25        android:roundIcon="@drawable/ic_launcher"
-25-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:8:9-50
-26        android:supportsRtl="true"
-26-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:10:9-35
-27        android:testOnly="true"
-28        android:theme="@style/Theme.Trackademic" >
-28-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:11:9-49
-29        <activity
-29-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:13:9-21:20
-30            android:name="com.trackademic.app.ui.AuthActivity"
-30-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:14:13-44
-31            android:exported="true"
-31-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:15:13-36
-32            android:windowSoftInputMode="adjustResize" >
-32-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:16:13-55
-33            <intent-filter>
-33-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:17:13-20:29
-34                <action android:name="android.intent.action.MAIN" />
-34-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:18:17-69
-34-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:18:25-66
-35
-36                <category android:name="android.intent.category.LAUNCHER" />
-36-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:19:17-77
-36-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:19:27-74
-37            </intent-filter>
-38        </activity>
-39        <activity
-39-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:23:9-26:58
-40            android:name="com.trackademic.app.ui.MainActivity"
-40-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:24:13-44
-41            android:exported="false"
-41-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:25:13-37
-42            android:windowSoftInputMode="adjustResize" />
-42-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:26:13-55
-43
-44        <provider
-44-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
-45            android:name="androidx.startup.InitializationProvider"
-45-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
-46            android:authorities="com.trackademic.app.androidx-startup"
-46-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
-47            android:exported="false" >
-47-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
-48            <meta-data
-48-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
-49                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-49-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
-50                android:value="androidx.startup" />
-50-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\70145bbbde0c2efc56f871bf5a5b1060\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
-51            <meta-data
-51-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\8c09915ed6a0dc01715a9483156714de\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
-52                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-52-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\8c09915ed6a0dc01715a9483156714de\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
-53                android:value="androidx.startup" />
-53-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\8c09915ed6a0dc01715a9483156714de\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
-54            <meta-data
-54-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
-55                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-55-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
-56                android:value="androidx.startup" />
-56-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
-57        </provider>
+15    <permission
+15-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b048d5996bdadec1dae278c8e4f4cdb8\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+16        android:name="com.trackademic.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+16-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b048d5996bdadec1dae278c8e4f4cdb8\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+17        android:protectionLevel="signature" />
+17-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b048d5996bdadec1dae278c8e4f4cdb8\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+18
+19    <uses-permission android:name="com.trackademic.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+19-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b048d5996bdadec1dae278c8e4f4cdb8\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+19-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b048d5996bdadec1dae278c8e4f4cdb8\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+20
+21    <application
+21-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:4:5-27:19
+22        android:name="com.trackademic.app.TrackademicApp"
+22-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:5:9-39
+23        android:allowBackup="true"
+23-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:6:9-35
+24        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+24-->[androidx.core:core:1.9.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b048d5996bdadec1dae278c8e4f4cdb8\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+25        android:debuggable="true"
+26        android:extractNativeLibs="false"
+27        android:icon="@drawable/ic_launcher"
+27-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:7:9-45
+28        android:label="@string/app_name"
+28-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:9:9-41
+29        android:roundIcon="@drawable/ic_launcher"
+29-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:8:9-50
+30        android:supportsRtl="true"
+30-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:10:9-35
+31        android:testOnly="true"
+32        android:theme="@style/Theme.Trackademic" >
+32-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:11:9-49
+33        <activity
+33-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:13:9-21:20
+34            android:name="com.trackademic.app.ui.AuthActivity"
+34-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:14:13-44
+35            android:exported="true"
+35-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:15:13-36
+36            android:windowSoftInputMode="adjustResize" >
+36-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:16:13-55
+37            <intent-filter>
+37-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:17:13-20:29
+38                <action android:name="android.intent.action.MAIN" />
+38-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:18:17-69
+38-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:18:25-66
+39
+40                <category android:name="android.intent.category.LAUNCHER" />
+40-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:19:17-77
+40-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:19:27-74
+41            </intent-filter>
+42        </activity>
+43        <activity
+43-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:23:9-26:58
+44            android:name="com.trackademic.app.ui.MainActivity"
+44-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:24:13-44
+45            android:exported="false"
+45-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:25:13-37
+46            android:windowSoftInputMode="adjustResize" />
+46-->C:\Users\Sean Jersey Albo\Downloads\Trackademic_Android\TrackademicAndroid\app\src\main\AndroidManifest.xml:26:13-55
+47        <activity
+47-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:29:9-46:20
+48            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
+48-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:30:13-80
+49            android:excludeFromRecents="true"
+49-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:31:13-46
+50            android:exported="true"
+50-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:32:13-36
+51            android:launchMode="singleTask"
+51-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:33:13-44
+52            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+52-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:34:13-72
+53            <intent-filter>
+53-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:35:13-45:29
+54                <action android:name="android.intent.action.VIEW" />
+54-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:36:17-69
+54-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:36:25-66
+55
+56                <category android:name="android.intent.category.DEFAULT" />
+56-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:38:17-76
+56-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:38:27-73
+57                <category android:name="android.intent.category.BROWSABLE" />
+57-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:39:17-78
+57-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:39:27-75
 58
-59        <receiver
-59-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
-60            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-60-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
-61            android:directBootAware="false"
-61-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
-62            android:enabled="true"
-62-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
-63            android:exported="true"
-63-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
-64            android:permission="android.permission.DUMP" >
-64-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
-65            <intent-filter>
-65-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
-66                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-66-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
-66-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
-67            </intent-filter>
-68            <intent-filter>
-68-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
-69                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-69-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
-69-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
-70            </intent-filter>
+59                <data
+59-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:41:17-44:51
+60                    android:host="firebase.auth"
+60-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:42:21-49
+61                    android:path="/"
+61-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:43:21-37
+62                    android:scheme="genericidp" />
+62-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:44:21-48
+63            </intent-filter>
+64        </activity>
+65        <activity
+65-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:47:9-64:20
+66            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
+66-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:48:13-79
+67            android:excludeFromRecents="true"
+67-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:49:13-46
+68            android:exported="true"
+68-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:50:13-36
+69            android:launchMode="singleTask"
+69-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:51:13-44
+70            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+70-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:52:13-72
 71            <intent-filter>
-71-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
-72                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-72-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
-72-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
-73            </intent-filter>
-74            <intent-filter>
-74-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
-75                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-75-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
-75-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\0e99719c1721f1142b26db9093362a76\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
-76            </intent-filter>
-77        </receiver>
-78    </application>
-79
-80</manifest>
+71-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:53:13-63:29
+72                <action android:name="android.intent.action.VIEW" />
+72-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:36:17-69
+72-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:36:25-66
+73
+74                <category android:name="android.intent.category.DEFAULT" />
+74-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:38:17-76
+74-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:38:27-73
+75                <category android:name="android.intent.category.BROWSABLE" />
+75-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:39:17-78
+75-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:39:27-75
+76
+77                <data
+77-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:41:17-44:51
+78                    android:host="firebase.auth"
+78-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:42:21-49
+79                    android:path="/"
+79-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:43:21-37
+80                    android:scheme="recaptcha" />
+80-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:44:21-48
+81            </intent-filter>
+82        </activity>
+83
+84        <service
+84-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:66:9-72:19
+85            android:name="com.google.firebase.components.ComponentDiscoveryService"
+85-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:67:13-84
+86            android:directBootAware="true"
+86-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\64953dcb251abced15002e79726885b0\transformed\firebase-common-21.0.0\AndroidManifest.xml:32:13-43
+87            android:exported="false" >
+87-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:68:13-37
+88            <meta-data
+88-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:69:13-71:85
+89                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
+89-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:70:17-109
+90                android:value="com.google.firebase.components.ComponentRegistrar" />
+90-->[com.google.firebase:firebase-auth:23.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\e2d95478fa0989f936b490743a7aa273\transformed\firebase-auth-23.0.0\AndroidManifest.xml:71:17-82
+91            <meta-data
+91-->[com.google.firebase:firebase-firestore:25.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b1f29929e467b934d7bbe241b5546e37\transformed\firebase-firestore-25.0.0\AndroidManifest.xml:17:13-19:85
+92                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
+92-->[com.google.firebase:firebase-firestore:25.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b1f29929e467b934d7bbe241b5546e37\transformed\firebase-firestore-25.0.0\AndroidManifest.xml:18:17-122
+93                android:value="com.google.firebase.components.ComponentRegistrar" />
+93-->[com.google.firebase:firebase-firestore:25.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b1f29929e467b934d7bbe241b5546e37\transformed\firebase-firestore-25.0.0\AndroidManifest.xml:19:17-82
+94            <meta-data
+94-->[com.google.firebase:firebase-firestore:25.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b1f29929e467b934d7bbe241b5546e37\transformed\firebase-firestore-25.0.0\AndroidManifest.xml:20:13-22:85
+95                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
+95-->[com.google.firebase:firebase-firestore:25.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b1f29929e467b934d7bbe241b5546e37\transformed\firebase-firestore-25.0.0\AndroidManifest.xml:21:17-111
+96                android:value="com.google.firebase.components.ComponentRegistrar" />
+96-->[com.google.firebase:firebase-firestore:25.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\b1f29929e467b934d7bbe241b5546e37\transformed\firebase-firestore-25.0.0\AndroidManifest.xml:22:17-82
+97            <meta-data
+97-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\fd695099fe4705144a89fa3646acf725\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:12:13-14:85
+98                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+98-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\fd695099fe4705144a89fa3646acf725\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:13:17-116
+99                android:value="com.google.firebase.components.ComponentRegistrar" />
+99-->[com.google.firebase:firebase-common-ktx:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\fd695099fe4705144a89fa3646acf725\transformed\firebase-common-ktx-21.0.0\AndroidManifest.xml:14:17-82
+100            <meta-data
+100-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\64953dcb251abced15002e79726885b0\transformed\firebase-common-21.0.0\AndroidManifest.xml:35:13-37:85
+101                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+101-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\64953dcb251abced15002e79726885b0\transformed\firebase-common-21.0.0\AndroidManifest.xml:36:17-109
+102                android:value="com.google.firebase.components.ComponentRegistrar" />
+102-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\64953dcb251abced15002e79726885b0\transformed\firebase-common-21.0.0\AndroidManifest.xml:37:17-82
+103        </service>
+104        <service
+104-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:24:9-32:19
+105            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
+105-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:25:13-94
+106            android:enabled="true"
+106-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:26:13-35
+107            android:exported="false" >
+107-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:27:13-37
+108            <meta-data
+108-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:29:13-31:104
+109                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
+109-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:30:17-76
+110                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
+110-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:31:17-101
+111        </service>
+112
+113        <activity
+113-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:34:9-41:20
+114            android:name="androidx.credentials.playservices.HiddenActivity"
+114-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:35:13-76
+115            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+115-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:36:13-87
+116            android:enabled="true"
+116-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:37:13-35
+117            android:exported="false"
+117-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:38:13-37
+118            android:fitsSystemWindows="true"
+118-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:39:13-45
+119            android:theme="@style/Theme.Hidden" >
+119-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\5dbdefa3296bb93d48d75dae4e38736d\transformed\credentials-play-services-auth-1.2.0-rc01\AndroidManifest.xml:40:13-48
+120        </activity>
+121        <activity
+121-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\7cbda463473de14fd2ce1123031b5955\transformed\play-services-auth-21.2.0\AndroidManifest.xml:23:9-27:75
+122            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+122-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\7cbda463473de14fd2ce1123031b5955\transformed\play-services-auth-21.2.0\AndroidManifest.xml:24:13-93
+123            android:excludeFromRecents="true"
+123-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\7cbda463473de14fd2ce1123031b5955\transformed\play-services-auth-21.2.0\AndroidManifest.xml:25:13-46
+124            android:exported="false"
+124-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\7cbda463473de14fd2ce1123031b5955\transformed\play-services-auth-21.2.0\AndroidManifest.xml:26:13-37
+125            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+125-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\7cbda463473de14fd2ce1123031b5955\transformed\play-services-auth-21.2.0\AndroidManifest.xml:27:13-72
+126        <!--
+127            Service handling Google Sign-In user revocation. For apps that do not integrate with
+128            Google Sign-In, this service will never be started.
+129        -->
+130        <service
+130-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\7cbda463473de14fd2ce1123031b5955\transformed\play-services-auth-21.2.0\AndroidManifest.xml:33:9-37:51
+131            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+131-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\7cbda463473de14fd2ce1123031b5955\transformed\play-services-auth-21.2.0\AndroidManifest.xml:34:13-89
+132            android:exported="true"
+132-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\7cbda463473de14fd2ce1123031b5955\transformed\play-services-auth-21.2.0\AndroidManifest.xml:35:13-36
+133            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+133-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\7cbda463473de14fd2ce1123031b5955\transformed\play-services-auth-21.2.0\AndroidManifest.xml:36:13-107
+134            android:visibleToInstantApps="true" />
+134-->[com.google.android.gms:play-services-auth:21.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\7cbda463473de14fd2ce1123031b5955\transformed\play-services-auth-21.2.0\AndroidManifest.xml:37:13-48
+135
+136        <activity
+136-->[com.google.android.gms:play-services-base:18.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\127a9b5319b52fc2663532a1beedf45f\transformed\play-services-base-18.3.0\AndroidManifest.xml:20:9-22:45
+137            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+137-->[com.google.android.gms:play-services-base:18.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\127a9b5319b52fc2663532a1beedf45f\transformed\play-services-base-18.3.0\AndroidManifest.xml:20:19-85
+138            android:exported="false"
+138-->[com.google.android.gms:play-services-base:18.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\127a9b5319b52fc2663532a1beedf45f\transformed\play-services-base-18.3.0\AndroidManifest.xml:22:19-43
+139            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+139-->[com.google.android.gms:play-services-base:18.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\127a9b5319b52fc2663532a1beedf45f\transformed\play-services-base-18.3.0\AndroidManifest.xml:21:19-78
+140
+141        <provider
+141-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\64953dcb251abced15002e79726885b0\transformed\firebase-common-21.0.0\AndroidManifest.xml:23:9-28:39
+142            android:name="com.google.firebase.provider.FirebaseInitProvider"
+142-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\64953dcb251abced15002e79726885b0\transformed\firebase-common-21.0.0\AndroidManifest.xml:24:13-77
+143            android:authorities="com.trackademic.app.firebaseinitprovider"
+143-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\64953dcb251abced15002e79726885b0\transformed\firebase-common-21.0.0\AndroidManifest.xml:25:13-72
+144            android:directBootAware="true"
+144-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\64953dcb251abced15002e79726885b0\transformed\firebase-common-21.0.0\AndroidManifest.xml:26:13-43
+145            android:exported="false"
+145-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\64953dcb251abced15002e79726885b0\transformed\firebase-common-21.0.0\AndroidManifest.xml:27:13-37
+146            android:initOrder="100" />
+146-->[com.google.firebase:firebase-common:21.0.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\64953dcb251abced15002e79726885b0\transformed\firebase-common-21.0.0\AndroidManifest.xml:28:13-36
+147        <provider
+147-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\d0ce00c091a02cd01f67313db16f4fd3\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+148            android:name="androidx.startup.InitializationProvider"
+148-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\d0ce00c091a02cd01f67313db16f4fd3\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+149            android:authorities="com.trackademic.app.androidx-startup"
+149-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\d0ce00c091a02cd01f67313db16f4fd3\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+150            android:exported="false" >
+150-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\d0ce00c091a02cd01f67313db16f4fd3\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+151            <meta-data
+151-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\d0ce00c091a02cd01f67313db16f4fd3\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+152                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+152-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\d0ce00c091a02cd01f67313db16f4fd3\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+153                android:value="androidx.startup" />
+153-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\d0ce00c091a02cd01f67313db16f4fd3\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+154            <meta-data
+154-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\76ce6dacecd09724fe7c6672dced6e1b\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
+155                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+155-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\76ce6dacecd09724fe7c6672dced6e1b\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
+156                android:value="androidx.startup" />
+156-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\76ce6dacecd09724fe7c6672dced6e1b\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
+157            <meta-data
+157-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+158                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+158-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+159                android:value="androidx.startup" />
+159-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+160        </provider>
+161
+162        <meta-data
+162-->[com.google.android.gms:play-services-basement:18.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\02258feee4cf22b86319833ee5f8b006\transformed\play-services-basement-18.3.0\AndroidManifest.xml:21:9-23:69
+163            android:name="com.google.android.gms.version"
+163-->[com.google.android.gms:play-services-basement:18.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\02258feee4cf22b86319833ee5f8b006\transformed\play-services-basement-18.3.0\AndroidManifest.xml:22:13-58
+164            android:value="@integer/google_play_services_version" />
+164-->[com.google.android.gms:play-services-basement:18.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\02258feee4cf22b86319833ee5f8b006\transformed\play-services-basement-18.3.0\AndroidManifest.xml:23:13-66
+165
+166        <receiver
+166-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+167            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+167-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+168            android:directBootAware="false"
+168-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+169            android:enabled="true"
+169-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+170            android:exported="true"
+170-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+171            android:permission="android.permission.DUMP" >
+171-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+172            <intent-filter>
+172-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+173                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+173-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+173-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+174            </intent-filter>
+175            <intent-filter>
+175-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+176                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+176-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+176-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+177            </intent-filter>
+178            <intent-filter>
+178-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+179                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+179-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+179-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+180            </intent-filter>
+181            <intent-filter>
+181-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+182                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+182-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+182-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sean Jersey Albo\.gradle\caches\transforms-3\921316b6fe47d6abd54669a5ae9ad175\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+183            </intent-filter>
+184        </receiver>
+185    </application>
+186
+187</manifest>
