@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trackademic</title>
+<meta name="theme-color" content="#C2255C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23C2255C'/><text x='50' y='68' font-size='56' text-anchor='middle'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF4F7; --card:#FFFFFF; --ink:#1B2A22; --muted:#4F6157;
+  --pink:#C2255C; --pinkDark:#A81C4E; --pinkLight:#D9487E; --pinkSoft:#FFE3EC; --onPink:#8F1240; --pinkText:#C2255C;
+  --green:#1E7A4F; --greenDeep:#14532D; --mint:#D9F5E5; --mintBright:#6FE3A0; --mintPale:#BFF3D5; --onMint:#0F3D2A;
+  --line:#F0DCE3; --shadow:0 6px 24px rgba(194,37,92,.08);
+}
+html[data-theme="dark"]{
+  --bg:#111815; --card:#1B2520; --ink:#EAF5EE; --muted:#A9BCB0;
+  --pinkSoft:#3B1B28; --mint:#1F3A2D; --onPink:#FFB8D0; --onMint:#BFF3D5; --pinkText:#FF8FB5;
+  --line:#2A3830; --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;font-weight:800;letter-spacing:-.015em;margin:0}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+input,select{font:inherit;color:var(--ink)}
+.hidden{display:none!important}
+
+/* layout */
+#app{min-height:100vh}
+.shell{display:flex;min-height:100vh}
+.side{display:none}
+main{flex:1;min-width:0;padding:28px 20px 110px;max-width:980px;margin:0 auto;width:100%}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--card);box-shadow:0 -6px 24px rgba(0,0,0,.08);display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20;border-radius:22px 22px 0 0}
+.nav{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;padding:8px 2px;border-radius:16px;color:var(--muted);font-size:11px;font-weight:700}
+.nav svg{width:22px;height:22px}
+.nav.on{background:var(--pinkSoft);color:var(--onPink)}
+@media(min-width:900px){
+  main{padding:36px 40px 60px}
+  .bottom{display:none}
+  .side{display:flex;flex-direction:column;gap:6px;width:240px;flex-shrink:0;background:var(--card);padding:28px 16px;position:sticky;top:0;height:100vh;box-shadow:var(--shadow)}
+  .side .brand{display:flex;align-items:center;gap:12px;margin:0 8px 22px}
+  .side .nav{flex:none;flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;justify-content:flex-start}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+}
+
+/* pieces */
+.row{display:flex;align-items:center;gap:12px}
+.spread{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--pinkLight),var(--pink));display:grid;place-items:center;flex-shrink:0}
+.logo svg{width:22px;height:22px;color:#fff}
+.brandname{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:26px;color:var(--pinkText);letter-spacing:-.02em}
+.tag{color:var(--muted);font-size:13px;margin-top:2px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;overflow:hidden;flex-shrink:0;background:var(--pink);color:#fff;font-weight:700;border:0;padding:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.big{width:72px;height:72px;font-size:36px}
+.title{font-size:30px;color:var(--pinkText);margin:0}
+.section{font-size:18px;color:var(--ink);margin:0}
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.body{color:var(--muted);font-size:14px;line-height:1.45}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+.card.pad0{padding:0}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.hero{position:relative;overflow:hidden;background:var(--pink);color:#fff;border-radius:28px;padding:22px}
+.hero:before{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:var(--pinkLight);opacity:.6}
+.hero:after{content:"";position:absolute;left:-30px;bottom:-60px;width:130px;height:130px;border-radius:50%;background:var(--pinkDark);opacity:.7}
+.hero>*{position:relative;z-index:1}
+.hero .label{color:#FFE3EC;letter-spacing:.1em}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:54px;line-height:1;letter-spacing:-.02em;margin-top:6px}
+.pill{display:inline-block;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.alert{border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.4}
+.alert.mint{background:var(--mint);color:var(--onMint)}
+.alert.pink{background:var(--pinkSoft);color:var(--onPink)}
+.alert.plain{background:var(--card);color:var(--muted);text-align:center;padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;min-height:48px;padding:0 20px;font-weight:700;font-size:16px;background:var(--pink);color:#fff;width:100%}
+.btn:hover{filter:brightness(1.06)}
+.btn.green{background:var(--green)}
+.btn.mint{background:var(--mint);color:var(--onMint)}
+.btn.soft{background:var(--pinkSoft);color:var(--onPink)}
+.btn.text{background:none;color:var(--pinkText);min-height:44px;font-size:14px}
+.btn.auto{width:auto}
+.btn svg{width:20px;height:20px}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--onMint);flex-shrink:0}
+.round.green{background:var(--green);color:#fff}
+.round svg{width:20px;height:20px}
+.input{width:100%;height:48px;border-radius:14px;border:2px solid transparent;background:var(--mint);padding:0 14px;outline:none;color:var(--onMint)}
+html[data-theme="dark"] .input{color:var(--ink)}
+.input::placeholder{color:var(--muted);opacity:.7}
+.input:focus{border-color:var(--green)}
+select.input{appearance:none;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%234F6157' stroke-width='2.5' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:40px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;height:44px;border-radius:14px;background:var(--mint);color:var(--onMint);font-weight:700;font-size:14px}
+.seg button.on{background:var(--green);color:#fff}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chips button{height:44px;border-radius:14px;background:var(--mint);color:var(--onMint);font-weight:700;font-size:14px}
+.chips button:hover{filter:brightness(.97)}
+.units{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:28px;min-width:30px;text-align:center}
+.course{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:10px 6px 10px 14px;margin-bottom:8px;cursor:pointer;box-shadow:var(--shadow);border:2px solid transparent;min-height:56px}
+.course.editing{background:var(--mint);border-color:var(--green)}
+.course .name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course .meta{color:var(--muted);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gtag{padding:6px 12px;border-radius:12px;font-weight:700;font-size:15px;flex-shrink:0}
+.g-top{background:var(--mint);color:var(--onMint)}
+.g-mid{background:var(--pinkSoft);color:var(--onPink)}
+.g-low{background:var(--pink);color:#fff}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:none;color:var(--pinkText);display:grid;place-items:center;flex-shrink:0}
+.iconbtn:hover{background:var(--pinkSoft)}
+.iconbtn svg{width:20px;height:20px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border-radius:20px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;font-size:13px;box-shadow:var(--shadow);color:var(--ink)}
+.tile .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.tile .ic svg{width:22px;height:22px}
+.ic.p{background:var(--pinkSoft);color:var(--pinkText)}
+.ic.g{background:var(--mint);color:var(--green)}
+.tier{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:14px;margin-bottom:8px;border:2px solid transparent}
+.tier.here{background:var(--mint);border-color:var(--green)}
+.req{padding:14px 0;border-top:1px solid var(--line)}
+.req:first-child{border-top:0}
+.switch{position:relative;width:52px;height:30px;border-radius:99px;background:#B9C7BE;flex-shrink:0;transition:.15s}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.15s}
+.switch.on{background:var(--green)}
+.switch.on:after{left:25px}
+.scale{position:relative;height:16px;border-radius:99px;overflow:hidden;display:flex;margin-top:30px}
+.scale div{height:100%}
+.marker{position:absolute;top:-26px;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.marker:after{content:"";position:absolute;left:50%;top:100%;margin-top:3px;width:3px;height:22px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.scalelabels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:6px}
+.tablerow{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;padding:9px 12px;border-radius:12px;font-size:14px}
+.tablerow.head{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.tablerow.hit{background:var(--green);color:#fff;font-weight:700}
+.comp{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr 44px;gap:6px;align-items:center;margin-bottom:8px}
+.comp .input{height:44px;padding:0 10px;text-align:center}
+.comp .input:first-child{text-align:left}
+.comp-head{display:grid;grid-template-columns:1.4fr .8fr .8fr .8fr 44px;gap:6px;margin-bottom:6px}
+.radio{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--card);margin-bottom:8px;cursor:pointer;border:2px solid transparent;width:100%;text-align:left}
+.radio.on{border-color:var(--green);background:var(--mint)}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;display:grid;place-items:center}
+.radio.on .dot{border-color:var(--green)}
+.radio.on .dot:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--green)}
+.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.avgrid button{aspect-ratio:1;border-radius:20px;font-size:34px;display:grid;place-items:center;border:3px solid transparent}
+.avgrid button.on{border-color:var(--green)}
+.avgrid .none{font-size:12px;font-weight:700;background:var(--mint);color:var(--onMint)}
+
+/* auth */
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg)}
+.authcard{width:100%;max-width:420px;text-align:center}
+.authhead{background:linear-gradient(160deg,var(--pinkLight),var(--pink) 60%,var(--pinkDark));color:#fff;border-radius:32px 32px 0 0;padding:36px 24px 30px;position:relative;overflow:hidden}
+.authhead .logo{margin:0 auto 14px;width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.2)}
+.authhead .logo svg{width:32px;height:32px}
+.authhead h1{font-size:34px}
+.authhead p{margin:8px 0 0;color:#FFE3EC;font-size:14px}
+.authbody{background:var(--card);border-radius:0 0 32px 32px;padding:24px;box-shadow:var(--shadow)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:52px;border-radius:16px;background:#fff;color:#1B2A22;font-weight:700;border:2px solid #E5D5DB}
+.gbtn:hover{background:#faf7f8}
+.gbtn svg{width:22px;height:22px}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:16px 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;z-index:50;max-width:90vw}
+.spinner{width:36px;height:36px;border-radius:50%;border:4px solid var(--mint);border-top-color:var(--pink);animation:sp 1s linear infinite;margin:40vh auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+svg text{font-family:"DM Sans",sans-serif}
+</style>
+</head>
+<body>
+<div id="app"><div class="spinner"></div></div>
+
+<script type="module">
+/* ======================================================================
+   Trackademic web. Same rules as the Android app, same data in Firebase.
+   Sections: 1 Firebase config  2 Logic (grades, honors, terms)  3 Stores
+             4 UI helpers  5 Views  6 App (routing, events)
+   ====================================================================== */
+
+/* 1. Firebase ---------------------------------------------------------- */
+const firebaseConfig = {
+  apiKey: "AIzaSyAkeLCiNunMqfpT8ptejetT293JiR6xZY8",
+  authDomain: "trackademic-7150b.firebaseapp.com",
+  projectId: "trackademic-7150b",
+  storageBucket: "trackademic-7150b.firebasestorage.app",
+  messagingSenderId: "910324985318",
+  appId: "1:910324985318:web:f8e7861b75d5e8c91d7a27",
+  measurementId: "G-YJYHY1YMMP"
+};
+const FB_VERSION = "10.12.0";
+
+/* 2. Logic ------------------------------------------------------------- */
+const BANDS = [
+  { label: "Excellent", grade: 1.00, min: 98, range: "98 – 100" },
+  { label: "Superior", grade: 1.25, min: 94, range: "94 – 97" },
+  { label: "Very Good", grade: 1.50, min: 90, range: "90 – 93" },
+  { label: "Good", grade: 1.75, min: 88, range: "88 – 89" },
+  { label: "Meritorious", grade: 2.00, min: 85, range: "85 – 87" },
+  { label: "Very Satisfactory", grade: 2.25, min: 83, range: "83 – 84" },
+  { label: "Satisfactory", grade: 2.50, min: 80, range: "80 – 82" },
+  { label: "Fairly Satisfactory", grade: 2.75, min: 78, range: "78 – 79" },
+  { label: "Passing", grade: 3.00, min: 75, range: "75 – 77" }
+];
+const VALID_GRADES = [1.00, 1.25, 1.50, 1.75, 2.00, 2.25, 2.50, 2.75, 3.00, 5.00];
+const f2 = n => Number(n).toFixed(2);
+const f3 = n => Number(n).toFixed(3);
+
+const GradeScale = {
+  isValid: g => VALID_GRADES.some(v => Math.abs(v - g) < 0.0001),
+  describe(g) {
+    const b = BANDS.find(b => Math.abs(b.grade - g) < 0.0001);
+    return b ? b.label : (g >= 5 ? "Failure" : "");
+  },
+  /** Reads a percentage. 70 to 74 is remedial, below 70 is failure. */
+  evaluate(pct) {
+    for (const b of BANDS) if (pct >= b.min) return { grade: b.grade, label: b.label, remedial: false, text: f2(b.grade) };
+    if (pct >= 70) return { grade: null, label: "Remedial", remedial: true, text: "3.00 or 5.00" };
+    return { grade: 5, label: "Failure", remedial: false, text: "5.00" };
+  }
+};
+
+/** A term is stored as year x 10 + semester: 11 = 1st Year, 1st Sem. 0 = no term. */
+const Term = {
+  YEARS: ["", "1st Year", "2nd Year", "3rd Year", "4th Year", "5th Year", "6th Year"],
+  SEMS: ["", "1st Sem", "2nd Sem", "Midyear"],
+  SHORT: ["", "S1", "S2", "Mid"],
+  DEFAULT: 11,
+  isValid: c => { const y = Math.floor(c / 10), s = c % 10; return y >= 1 && y <= 6 && s >= 1 && s <= 3; },
+  label(c) { return this.isValid(c) ? `${this.YEARS[Math.floor(c / 10)]} · ${this.SEMS[c % 10]}` : "No term"; },
+  short(c) { return this.isValid(c) ? `Y${Math.floor(c / 10)} ${this.SHORT[c % 10]}` : "—"; },
+  all() { const l = []; for (let y = 1; y <= 6; y++) for (let s = 1; s <= 3; s++) l.push(y * 10 + s); return l; }
+};
+
+const isGraded = c => c.status === "GRADED" && c.grade != null;
+const normalizeName = s => (s || "").trim().toUpperCase().replace(/\s+/g, " ");
+
+const Gwa = {
+  gwa(courses) {
+    let units = 0, w = 0;
+    for (const c of courses) if (isGraded(c)) { units += c.units; w += c.units * c.grade; }
+    return units === 0 ? 0 : Math.round(w / units * 1000) / 1000;
+  },
+  gradedUnits: courses => courses.reduce((a, c) => a + (isGraded(c) ? c.units : 0), 0),
+  lowest: courses => courses.reduce((a, c) => (isGraded(c) && c.grade > a ? c.grade : a), 0)
+};
+
+const TIERS = [
+  { id: "SUMMA", title: "Summa cum laude", range: "1.00 – 1.25", maxGwa: 1.25, maxLow: 1.75 },
+  { id: "MAGNA", title: "Magna cum laude", range: "1.26 – 1.50", maxGwa: 1.50, maxLow: 2.00 },
+  { id: "CUM", title: "Cum laude", range: "1.51 – 1.75", maxGwa: 1.75, maxLow: 2.50 }
+];
+
+const Honors = {
+  evaluate(courses, residencyOk, loadOk) {
+    const gwa = Gwa.gwa(courses), worst = Gwa.lowest(courses);
+    let hasData = false;
+    const failing = [], inc = [], dropped = [];
+    for (const c of courses) {
+      if (isGraded(c)) { hasData = true; if (c.grade >= 5) failing.push(c); }
+      else if (c.status === "INC") inc.push(c);
+      else if (c.status === "DROPPED") dropped.push(c);
+    }
+    const clean = !failing.length && !inc.length && !dropped.length;
+    let tier = null;
+    if (hasData) tier = TIERS.find(t => gwa <= t.maxGwa && worst <= t.maxLow) || null;
+    const effective = clean ? tier : null;
+    const confirmed = residencyOk && loadOk;
+    const gwaText = f3(gwa), worstText = f2(worst);
+    const plural = (n, a, b) => n + (n > 1 ? a : b);
+    let headline, subline;
+    if (!hasData) { headline = "No data yet"; subline = "Add your graded courses to check."; }
+    else if (!clean) {
+      const reasons = [];
+      if (failing.length) reasons.push(plural(failing.length, " failing grades", " failing grade"));
+      if (inc.length) reasons.push(inc.length + " incomplete");
+      if (dropped.length) reasons.push(dropped.length + " dropped");
+      headline = "Not eligible for Latin honors"; subline = "You have " + reasons.join(", ") + ".";
+    } else if (!effective) {
+      headline = "Not eligible for Latin honors";
+      subline = `GWA ${gwaText}, lowest grade ${worstText}. The limits are not met yet.`;
+    } else {
+      headline = (confirmed ? "Eligible for " : "On track for ") + effective.title;
+      subline = confirmed ? `GWA ${gwaText}, lowest grade ${worstText}.` : "Confirm residency and load below to finalize.";
+    }
+    let nextLine;
+    if (!courses.length) nextLine = "Add a course to start tracking your standing.";
+    else if (!hasData) nextLine = "Add a graded course to see where you stand.";
+    else if (!clean) nextLine = "A failing, incomplete or dropped subject makes you ineligible for Latin honors.";
+    else if (effective && effective.id === "SUMMA") nextLine = "You meet the Summa cum laude GWA and lowest-grade limits. Confirm residency and load in Honors.";
+    else {
+      const target = effective ? TIERS[TIERS.indexOf(effective) - 1] : TIERS[2];
+      const why = gwa > target.maxGwa
+        ? `Your GWA is ${f3(gwa - target.maxGwa)} above the ${f2(target.maxGwa)} limit.`
+        : `Your lowest grade (${worstText}) is above the ${f2(target.maxLow)} limit.`;
+      nextLine = `Next up: ${target.title}. ${why}`;
+    }
+    const shortName = !hasData ? "NO DATA YET" : !effective ? "NO HONORS YET" : effective.title.toUpperCase();
+    const names = l => l.map(c => c.name).join(", ");
+    const reqs = [
+      { label: "GWA within the limit", detail: hasData ? `Your GWA is ${gwaText}. Limits: 1.25 Summa, 1.50 Magna, 1.75 Cum laude.` : "Add graded courses to compute your GWA.", status: !hasData ? "CONFIRM" : gwa <= 1.75 ? "MET" : "NOT_MET" },
+      { label: "Lowest grade within the limit", detail: hasData ? `Your lowest grade is ${worstText}. Limits: 1.75 Summa, 2.00 Magna, 2.50 Cum laude.` : "No graded courses yet.", status: !hasData ? "CONFIRM" : worst <= 2.5 ? "MET" : "NOT_MET" },
+      { label: "No failing grade", detail: failing.length ? names(failing) : "None of your courses has a 5.00.", status: !hasData ? "CONFIRM" : failing.length ? "NOT_MET" : "MET" },
+      { label: "No incomplete grade", detail: inc.length ? names(inc) : "No course is marked INC.", status: inc.length ? "NOT_MET" : "MET" },
+      { label: "No dropped subject", detail: dropped.length ? names(dropped) : "No course is marked Dropped.", status: dropped.length ? "NOT_MET" : "MET" },
+      { label: "Residency", detail: "Finished the required years or units in your school. Rules differ by school, so confirm yours.", status: residencyOk ? "MET" : "CONFIRM", toggle: "residency" },
+      { label: "Regular load", detail: "Carried the regular load each term, as your school defines it.", status: loadOk ? "MET" : "CONFIRM", toggle: "load" }
+    ];
+    return { gwa, worst, hasData, clean, tier, effective, confirmed, reqs, headline, subline, nextLine, shortName };
+  }
+};
+
+const Terms = {
+  group(courses) {
+    const map = new Map();
+    for (const c of courses) {
+      if (!Term.isValid(c.term)) continue;
+      if (!map.has(c.term)) map.set(c.term, []);
+      map.get(c.term).push(c);
+    }
+    return [...map.keys()].sort((a, b) => a - b).map(t => {
+      const list = map.get(t);
+      return { term: t, label: Term.label(t), courses: list, gwa: Gwa.gwa(list), gradedUnits: Gwa.gradedUnits(list), units: list.reduce((a, c) => a + c.units, 0), hasGwa: Gwa.gradedUnits(list) > 0 };
+    });
+  },
+  unassigned: courses => courses.filter(c => !Term.isValid(c.term)),
+  latest(courses) { let l = 0; for (const c of courses) if (Term.isValid(c.term) && c.term > l) l = c.term; return l || Term.DEFAULT; },
+  STEADY: 0.02,
+  trendOf: change => change > 0.02 ? "IMPROVING" : change < -0.02 ? "DECLINING" : "STEADY"
+};
+
+/** Formulas: base + (raw % x multiplier). RAW shows the raw grade only. */
+function makeFormula(type, base, mult) {
+  const trim = v => { const r = Math.round(v * 10000) / 10000; return String(r); };
+  const linear = (b, m) => ({ transmutes: true, apply: raw => Math.max(0, Math.min(100, b + raw * m)), describe: `${trim(b)} + (raw % × ${trim(m)})` });
+  if (type === "RAW") return { transmutes: false, apply: r => r, describe: "Raw grade only (no transmutation)" };
+  if (type === "CUSTOM") {
+    const b = parseFloat(base), m = parseFloat(mult);
+    if (!isNaN(b) && !isNaN(m)) return linear(b, m);
+  }
+  return linear(37.5, 0.625);
+}
+
+const Project = {
+  usable(r) { const s = parseFloat(r.score), t = parseFloat(r.total), w = parseFloat(r.weight); return !isNaN(s) && !isNaN(t) && !isNaN(w) && t > 0; },
+  rawPercent(rows) {
+    let pts = 0, w = 0;
+    for (const r of rows) if (this.usable(r)) { pts += parseFloat(r.score) / parseFloat(r.total) * parseFloat(r.weight); w += parseFloat(r.weight); }
+    return w > 0 ? pts / w * 100 : null;
+  }
+};
+
+const AVATARS = [
+  { id: "kitty", label: "Kitty", emoji: "🐱", bg: "#FFD1E0" }, { id: "bunny", label: "Bunny", emoji: "🐰", bg: "#D9F5E5" },
+  { id: "froggy", label: "Froggy", emoji: "🐸", bg: "#BFF3D5" }, { id: "bear", label: "Bear", emoji: "🐻", bg: "#FFE3EC" },
+  { id: "berry", label: "Strawberry", emoji: "🍓", bg: "#D9F5E5" }, { id: "avocado", label: "Avocado", emoji: "🥑", bg: "#FFE3EC" },
+  { id: "blossom", label: "Blossom", emoji: "🌸", bg: "#D9F5E5" }, { id: "chick", label: "Chick", emoji: "🐥", bg: "#FFD1E0" }
+];
+const DEFAULT_PREFS = { dark: false, formulaType: "DEFAULT", base: "37.5", mult: "0.625", avatar: "", residency: false, load: false };
+const RESTORE_MS = 30 * 24 * 60 * 60 * 1000;
+
+/* 3. Stores: the same interface for Firebase (signed in) and the browser (guest) */
+class LocalStore {
+  constructor(key) {
+    this.key = key; this.kind = "local";
+    const raw = (() => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; } })();
+    this.data = raw || { courses: [], prefs: {}, next: 1 };
+  }
+  _save() { try { localStorage.setItem(this.key, JSON.stringify(this.data)); } catch { /* storage may be blocked */ } }
+  _emit() { this.onCourses && this.onCourses(this.data.courses.map(c => ({ ...c }))); this.onPrefs && this.onPrefs({ ...this.data.prefs }); }
+  subscribe(onCourses, onPrefs) { this.onCourses = onCourses; this.onPrefs = onPrefs; this._emit(); }
+  async addCourse(c) { this.data.courses.push({ ...c, id: "c" + this.data.next++, createdAt: Date.now() }); this._save(); this._emit(); }
+  async updateCourse(id, patch) { const c = this.data.courses.find(x => x.id === id); if (c) Object.assign(c, patch); this._save(); this._emit(); }
+  async deleteCourse(id) { this.data.courses = this.data.courses.filter(x => x.id !== id); this._save(); this._emit(); }
+  async savePrefs(p) { Object.assign(this.data.prefs, p); this._save(); this._emit(); }
+  close() { this.onCourses = this.onPrefs = null; }
+}
+
+class FirebaseStore {
+  constructor(fb, db, uid) { this.fb = fb; this.db = db; this.uid = uid; this.kind = "firebase"; this.unsubs = []; }
+  _col() { return this.fb.collection(this.db, "users", this.uid, "courses"); }
+  _prefs() { return this.fb.doc(this.db, "users", this.uid, "settings", "prefs"); }
+  subscribe(onCourses, onPrefs, onError) {
+    this.unsubs.push(this.fb.onSnapshot(this._col(), snap => {
+      onCourses(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+    }, onError));
+    this.unsubs.push(this.fb.onSnapshot(this._prefs(), snap => onPrefs(snap.exists() ? snap.data() : {}), onError));
+  }
+  async addCourse(c) { await this.fb.addDoc(this._col(), { ...c, createdAt: Date.now() }); }
+  async updateCourse(id, patch) { await this.fb.updateDoc(this.fb.doc(this.db, "users", this.uid, "courses", id), patch); }
+  async deleteCourse(id) { await this.fb.deleteDoc(this.fb.doc(this.db, "users", this.uid, "courses", id)); }
+  async savePrefs(p) { await this.fb.setDoc(this._prefs(), p, { merge: true }); }
+  close() { this.unsubs.forEach(u => u()); this.unsubs = []; }
+}
+
+/* 4. UI helpers --------------------------------------------------------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const $ = (sel, root = document) => root.querySelector(sel);
+const ICONS = {
+  cap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>',
+  grades: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 11h6M9 15h6"/></svg>',
+  terms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>',
+  honors: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>',
+  calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  google: '<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>'
+};
+const NAV = [
+  { id: "home", label: "Home", icon: "home" }, { id: "grades", label: "Grades", icon: "grades" },
+  { id: "terms", label: "Terms", icon: "terms" }, { id: "honors", label: "Honors", icon: "honors" },
+  { id: "project", label: "Project", icon: "calc" }
+];
+function gradeClass(c) {
+  if (!isGraded(c) || (c.grade > 1.5 && c.grade <= 2.5)) return "g-mid";
+  return c.grade <= 1.5 ? "g-top" : "g-low";
+}
+const gradeText = c => isGraded(c) ? f2(c.grade) : (c.status === "INC" ? "INC" : "DRP");
+const describeCourse = c => isGraded(c) ? GradeScale.describe(c.grade) : (c.status === "INC" ? "Incomplete, not counted" : "Dropped, not counted");
+
+function avatarHtml(user, prefs, big) {
+  const a = AVATARS.find(x => x.id === prefs.avatar);
+  const cls = "avatar" + (big ? " big" : "");
+  if (a) return `<span class="${cls}" style="background:${a.bg}">${a.emoji}</span>`;
+  if (user.photoURL) return `<span class="${cls}"><img src="${esc(user.photoURL)}" alt="" referrerpolicy="no-referrer"></span>`;
+  return `<span class="${cls}">${esc((user.name || "?").trim().charAt(0).toUpperCase() || "?")}</span>`;
+}
+
+/* 5. Views -------------------------------------------------------------- */
+const Views = {
+  home(s) {
+    const active = s.active, h = Honors.evaluate(active, s.prefs.residency, s.prefs.load);
+    const fill = h.gwa === 0 ? 0 : Math.max(0, Math.min(1, (5 - h.gwa) / 4));
+    const C = 2 * Math.PI * 52, recent = active.slice(-3).reverse();
+    return `
+    <div class="row">
+      <div class="logo">${ICONS.cap}</div>
+      <div class="grow"><div class="brandname">Trackademic</div><div class="tag">Know your standing. Plan your success.</div></div>
+      <button class="avatar-btn" data-action="goto" data-tab="settings" aria-label="Open settings" style="background:none;padding:0">${avatarHtml(s.user, s.prefs)}</button>
+    </div>
+    <div class="grid2 mt20">
+      <div>
+        <div class="hero">
+          <div class="row">
+            <div class="grow">
+              <div class="label">Current GWA</div>
+              <div class="big">${h.hasData ? f3(h.gwa) : "—"}</div>
+              <span class="pill mt12" style="background:var(--mintPale);color:var(--onMint);background:#BFF3D5;color:#0F3D2A">${esc(h.shortName)}</span>
+            </div>
+            <div style="position:relative;width:116px;height:116px;flex-shrink:0">
+              <svg viewBox="0 0 120 120" width="116" height="116" style="transform:rotate(-90deg)">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#A81C4E" stroke-width="12"/>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="#6FE3A0" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - fill)}"/>
+              </svg>
+              <div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center">
+                <div class="display" style="font-size:26px;line-height:1">${Gwa.gradedUnits(active)}</div>
+                <div style="font-size:12px;color:#FFE3EC">units</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert mint mt16">${esc(h.nextLine)}</div>
+      </div>
+      <div>
+        <div class="tiles mt16 desk-top0">
+          <button class="tile" data-action="goto" data-tab="grades"><span class="ic p">${ICONS.plus}</span>Add grades</button>
+          <button class="tile" data-action="goto" data-tab="honors"><span class="ic g">${ICONS.honors}</span>Latin honors</button>
+          <button class="tile" data-action="goto" data-tab="project"><span class="ic p">${ICONS.calc}</span>Project grade</button>
+        </div>
+        <h2 class="section mt20">Recent courses</h2>
+        <div class="mt12">
+          ${recent.length ? recent.map(c => courseCard(c, false, null)).join("") : `<div class="alert plain">No grades yet. Add your first course.</div>`}
+        </div>
+      </div>
+    </div>`;
+  },
+
+  grades(s) {
+    const f = s.form, active = s.active, trash = s.trash;
+    const now = Date.now();
+    return `
+    <h1 class="title">${f.editId ? "Update grade" : "Add grades"}</h1>
+    <div class="grid2 mt16">
+      <div>
+        <div class="card">
+          <div class="label">Course name</div>
+          <input class="input mt8" id="fName" data-input="name" placeholder="e.g. MATH 101" value="${esc(f.name)}" autocomplete="off" autocapitalize="characters">
+          <div class="row mt16">
+            <div class="label grow">Units</div>
+            <button class="round" data-action="units" data-d="-1" aria-label="Fewer units">${ICONS.minus}</button>
+            <div class="units" id="fUnits">${f.units}</div>
+            <button class="round green" data-action="units" data-d="1" aria-label="More units">${ICONS.plus}</button>
+          </div>
+          <div class="label mt16">Term</div>
+          <select class="input mt8" data-change="term">
+            <option value="0" ${f.term === 0 ? "selected" : ""}>No term</option>
+            ${Term.all().map(t => `<option value="${t}" ${f.term === t ? "selected" : ""}>${esc(Term.label(t))}</option>`).join("")}
+          </select>
+          <div class="label mt16">Status</div>
+          <div class="seg mt8">
+            ${[["GRADED", "Graded"], ["INC", "Incomplete"], ["DROPPED", "Dropped"]].map(([k, l]) => `<button class="${f.status === k ? "on" : ""}" data-action="status" data-v="${k}">${l}</button>`).join("")}
+          </div>
+          <div class="${f.status === "GRADED" ? "" : "hidden"} mt16" id="gradeBox">
+            <div class="label">Grade</div>
+            <input class="input mt8" id="fGrade" data-input="grade" inputmode="decimal" placeholder="e.g. 1.25" value="${esc(f.grade)}" autocomplete="off">
+            <div class="chips mt8">${VALID_GRADES.map(g => `<button data-action="pickgrade" data-v="${f2(g)}">${f2(g)}</button>`).join("")}</div>
+          </div>
+          <div id="formMsg">${formMsg(s)}</div>
+          <button class="btn mt16" data-action="save">${f.editId ? "Update grade" : "Save grade"}</button>
+          ${f.editId ? `<button class="btn text" data-action="cancel">Cancel editing</button>` : ""}
+        </div>
+        <button class="btn green mt16" data-action="goto" data-tab="terms">${ICONS.terms} Terms and GWA trend</button>
+      </div>
+      <div>
+        <div class="row spread" style="align-items:flex-end"><h2 class="section">Your courses</h2><span class="body">Tap a course to edit</span></div>
+        <div class="mt12">
+          ${active.length ? active.map(c => courseCard(c, true, f.editId)).join("") : `<div class="alert plain">No grades recorded yet.</div>`}
+        </div>
+        <button class="btn mint mt8" data-action="bin">${ICONS.trash} Recently deleted (${trash.length})</button>
+        <div class="${s.binOpen ? "" : "hidden"} mt16">
+          <div class="body">Deleted grades stay here for 30 days. After that they are removed for good.</div>
+          ${s.binMsg ? `<div class="alert mint mt8">${esc(s.binMsg)}</div>` : ""}
+          ${trash.length ? "" : `<div class="alert plain mt8">Nothing deleted recently.</div>`}
+          <div class="mt8">
+            ${trash.map(c => {
+              const days = Math.floor((now - c.deletedAt) / 86400000), left = Math.max(1, 30 - days);
+              return `<div class="course" style="cursor:default">
+                <div class="grow"><div class="name">${esc(c.name)}</div>
+                <div class="meta">${gradeText(c)} · deleted ${days === 0 ? "today" : days + (days === 1 ? " day ago" : " days ago")}</div>
+                <div class="meta" style="color:${left <= 7 ? "var(--pinkText)" : "var(--muted)"};font-weight:700">${left} ${left === 1 ? "day" : "days"} left to restore</div></div>
+                <button class="btn mint auto" style="min-height:40px;padding:0 14px;font-size:14px" data-action="restore" data-id="${esc(c.id)}">Restore</button>
+                <button class="iconbtn" data-action="forever" data-id="${esc(c.id)}" aria-label="Delete forever">${ICONS.close}</button></div>`;
+            }).join("")}
+          </div>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  terms(s) {
+    const terms = Terms.group(s.active), graded = terms.filter(t => t.hasGwa), loose = Terms.unassigned(s.active);
+    const n = graded.length;
+    const change = n >= 2 ? graded[n - 2].gwa - graded[n - 1].gwa : null;
+    const trend = change == null ? "NOT_ENOUGH" : Terms.trendOf(change);
+    let head, headColor = "var(--ink)", note;
+    if (trend === "IMPROVING") { head = "You're improving"; headColor = "var(--green)"; note = `Your latest term is ${f3(change)} better than the one before.`; }
+    else if (trend === "DECLINING") { head = "Your GWA slipped"; headColor = "var(--pinkText)"; note = `Your latest term is ${f3(-change)} worse than the one before. You can bring it back up.`; }
+    else if (trend === "STEADY") { head = "Holding steady"; note = "Your last two terms are about the same."; }
+    else { head = n ? "One term so far" : "No trend yet"; note = "Grade courses in at least two terms to see if you're improving."; }
+    if (n > 2) note += ` Since ${graded[0].label}: ${f3(graded[0].gwa)} to ${f3(graded[n - 1].gwa)}.`;
+    let prev = null;
+    const sections = terms.map(t => {
+      let delta = "";
+      if (t.hasGwa && prev) {
+        const ch = prev.gwa - t.gwa, tr = Terms.trendOf(ch);
+        delta = tr === "IMPROVING" ? `<span style="color:var(--green)">▲ ${f3(ch)} better</span>`
+          : tr === "DECLINING" ? `<span style="color:var(--pinkText)">▼ ${f3(-ch)} worse</span>` : `<span style="color:var(--muted)">● same</span>`;
+      }
+      if (t.hasGwa) prev = t;
+      return `<div class="mt24">
+        <div class="row"><div class="grow"><h2 class="section">${esc(t.label)}</h2><div class="body" style="font-size:12px">${t.courses.length} ${t.courses.length === 1 ? "course" : "courses"} · ${t.units} units</div></div>
+        <div style="text-align:right"><span class="gtag ${t.hasGwa ? (t.gwa <= 1.75 ? "g-top" : "g-mid") : ""}" style="${t.hasGwa ? "" : "background:var(--card);color:var(--muted)"}">${t.hasGwa ? f3(t.gwa) : "No GWA"}</span>
+        <div style="font-size:12px;font-weight:700;margin-top:4px">${delta}</div></div></div>
+        <div class="mt12">${t.courses.map(c => courseCard(c, false, null, "term")).join("")}</div></div>`;
+    }).join("");
+    return `
+    <h1 class="title">Terms</h1>
+    <div class="card mt16">
+      <div class="label">GWA trend</div>
+      <h2 class="section mt8" style="color:${headColor}">${head}</h2>
+      <div class="body mt8">${esc(note)}</div>
+      ${n ? `<div class="mt12">${trendChart(graded)}</div><div class="body" style="font-size:12px">Lower GWA is better, so the line goes up when you improve.</div>` : ""}
+    </div>
+    ${terms.length ? "" : `<div class="alert plain mt16">No terms yet. Pick a term when you add a grade, or tap a course below to give it one.</div>`}
+    ${sections}
+    ${loose.length ? `<div class="mt24"><h2 class="section">No term yet</h2><div class="body">Tap a course to put it in a term. These are not on the chart yet.</div><div class="mt12">${loose.map(c => courseCard(c, false, null, "term")).join("")}</div></div>` : ""}`;
+  },
+
+  honors(s) {
+    const h = Honors.evaluate(s.active, s.prefs.residency, s.prefs.load);
+    const pos = Math.max(0, Math.min(1, (h.gwa - 1) / 2)) * 100;
+    const seg = (a, b, col) => `<div style="width:${(b - a) / 2 * 100}%;background:${col}"></div>`;
+    return `
+    <h1 class="title">Latin honors</h1>
+    <div class="card mt16">
+      <h2 class="section">${esc(h.headline)}</h2>
+      <div class="body mt8">${esc(h.subline)}</div>
+      ${h.hasData ? `<div style="position:relative;margin-top:44px">
+        <span class="marker" style="left:${pos}%">${f3(h.gwa)}</span>
+        <div class="scale" style="margin-top:0">${seg(1, 1.25, "#1E7A4F")}${seg(1.25, 1.5, "#2A8F5E")}${seg(1.5, 1.75, "#6FE3A0")}${seg(1.75, 3, "#FFD1E0")}</div>
+        <div style="position:relative;height:18px;margin-top:6px;color:var(--muted);font-size:11px">
+          ${[[1, 0, "0"], [1.25, 12.5, "-50%"], [1.5, 25, "-50%"], [1.75, 37.5, "-50%"], [3, 100, "-100%"]].map(([v, l, tx]) => `<span style="position:absolute;left:${l}%;transform:translateX(${tx})">${f2(v)}</span>`).join("")}
+        </div></div>` : ""}
+    </div>
+    <div class="grid2 mt20">
+      <div><h2 class="section">Honors levels</h2><div class="mt12">
+        ${TIERS.map((t, i) => {
+          const here = h.clean && h.tier === t;
+          const lower = h.tier && h.clean && TIERS.indexOf(h.tier) < i;
+          const tagCls = here ? "background:var(--green);color:#fff" : "background:var(--pinkSoft);color:var(--onPink)";
+          return `<div class="tier ${here ? "here" : ""}"><div class="grow"><div style="font-weight:700">${t.title}</div><div class="body" style="font-size:13px">GWA ${t.range} · lowest grade ${f2(t.maxLow)}</div></div><span class="pill" style="${tagCls}">${here ? "You are here" : lower ? "Lower tier" : "Aim higher"}</span></div>`;
+        }).join("")}
+      </div></div>
+      <div><h2 class="section">Requirements</h2><div class="card mt12" style="padding:6px 18px">
+        ${h.reqs.map(r => {
+          const tag = r.status === "MET" ? ["Met", "background:var(--green);color:#fff"] : r.status === "NOT_MET" ? ["Not met", "background:var(--pink);color:#fff"] : ["Confirm", "background:var(--pinkSoft);color:var(--onPink)"];
+          return `<div class="req"><div class="row"><div class="grow" style="font-weight:700">${r.label}</div><span class="pill" style="${tag[1]}">${tag[0]}</span></div>
+            <div class="body mt8" style="font-size:13px">${esc(r.detail)}</div>
+            ${r.toggle ? `<div class="row mt12"><div class="grow" style="font-size:14px;font-weight:500">I meet this requirement</div><button class="switch ${s.prefs[r.toggle] ? "on" : ""}" data-action="toggle" data-key="${r.toggle}" role="switch" aria-checked="${!!s.prefs[r.toggle]}" aria-label="I meet the ${r.label} requirement"></button></div>` : ""}</div>`;
+        }).join("")}
+      </div></div>
+    </div>`;
+  },
+
+  project(s) {
+    const p = s.prefs, formula = makeFormula(p.formulaType, p.base, p.mult);
+    const rows = s.project;
+    return `
+    <h1 class="title">Project grade</h1>
+    <div class="grid2 mt16">
+      <div>
+        <div class="card" style="padding:22px">
+          <div class="label">Predicted grade</div>
+          <div class="display mt8" id="pGrade" style="font-size:54px;line-height:1;color:var(--pinkText)">—</div>
+          <span class="pill mt12" id="pLabel" style="background:var(--mintPale);color:#0B3A20;background:#BFF3D5">No score yet</span>
+          <div class="row mt16" style="gap:10px">
+            <div class="grow card" style="background:var(--mint);box-shadow:none;padding:12px"><div class="label">Raw</div><div class="display mt8" id="pRaw" style="font-size:22px;color:var(--onMint)">—</div></div>
+            <div class="grow card ${formula.transmutes ? "" : "hidden"}" id="pTransBox" style="background:var(--pinkSoft);box-shadow:none;padding:12px"><div class="label">Transmuted</div><div class="display mt8" id="pTrans" style="font-size:22px;color:var(--onPink)">—</div></div>
+          </div>
+          <div class="body mt12 ${formula.transmutes ? "" : "hidden"}" id="pNote">${esc(formula.describe)}</div>
+          <button class="btn text auto" style="padding:0;min-height:36px" data-action="goto" data-tab="settings">Change formula</button>
+        </div>
+        <button class="btn mint mt16" data-action="table">${s.tableOpen ? "Hide grading table" : "Show grading table"}</button>
+        <div class="${s.tableOpen ? "" : "hidden"} mt12 card" id="pTable" style="padding:12px"></div>
+      </div>
+      <div>
+        <div class="row spread"><h2 class="section">Scores</h2><button class="btn soft auto" style="min-height:40px;padding:0 14px;font-size:14px" data-action="addrow">${ICONS.plus} Add row</button></div>
+        <div class="card mt12">
+          <div class="comp-head"><span class="label">Name</span><span class="label" style="text-align:center">Score</span><span class="label" style="text-align:center">Total</span><span class="label" style="text-align:center">Weight</span><span></span></div>
+          ${rows.map((r, i) => `<div class="comp">
+            <input class="input" data-row="${i}" data-field="name" placeholder="Quiz" value="${esc(r.name)}">
+            <input class="input" data-row="${i}" data-field="score" inputmode="decimal" placeholder="0" value="${esc(r.score)}">
+            <input class="input" data-row="${i}" data-field="total" inputmode="decimal" placeholder="100" value="${esc(r.total)}">
+            <input class="input" data-row="${i}" data-field="weight" inputmode="decimal" placeholder="%" value="${esc(r.weight)}">
+            <button class="iconbtn" data-action="delrow" data-i="${i}" aria-label="Remove row">${ICONS.close}</button></div>`).join("")}
+          <div class="body" style="font-size:12px">Weights can add up to any number. The grade uses the weights you entered.</div>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  settings(s) {
+    const p = s.prefs;
+    return `
+    <h1 class="title">Settings</h1>
+    <div class="grid2 mt16">
+      <div>
+        <div class="card"><div class="row" style="gap:16px">${avatarHtml(s.user, p, true)}
+          <div class="grow"><div style="font-weight:700;font-size:18px">${esc(s.user.name)}</div><div class="body">${esc(s.user.email || "Guest · saved only in this browser")}</div></div></div>
+          <button class="btn mint mt16" data-action="avatars">${s.avatarOpen ? "Hide avatars" : "Choose a new avatar"}</button>
+          <div class="${s.avatarOpen ? "" : "hidden"} mt16"><div class="avgrid">
+            ${AVATARS.map(a => `<button class="${p.avatar === a.id ? "on" : ""}" style="background:${a.bg}" data-action="avatar" data-id="${a.id}" aria-label="${a.label}">${a.emoji}</button>`).join("")}
+            <button class="none ${p.avatar ? "" : "on"}" data-action="avatar" data-id="">${s.user.photoURL ? "Google photo" : "Initial"}</button>
+          </div></div>
+        </div>
+        <div class="card mt16"><div class="row"><div class="grow"><div style="font-weight:700">Dark mode</div><div class="body">Easier on the eyes at night.</div></div>
+          <button class="switch ${p.dark ? "on" : ""}" data-action="dark" role="switch" aria-checked="${!!p.dark}" aria-label="Dark mode"></button></div></div>
+      </div>
+      <div>
+        <h2 class="section">Transmuted grade formula</h2>
+        <div class="body mt8">Schools use different formulas. Pick yours, or show only the raw grade.</div>
+        <div class="mt12">
+          ${[["DEFAULT", "Default", "37.5 + (raw % × 0.625)"], ["CUSTOM", "My school's formula", "base + (raw % × multiplier)"], ["RAW", "Raw grade only", "No transmutation"]].map(([k, l, d]) =>
+            `<button class="radio ${p.formulaType === k ? "on" : ""}" data-action="formula" data-v="${k}"><span class="dot"></span><span><div style="font-weight:700">${l}</div><div class="body" style="font-size:13px">${d}</div></span></button>`).join("")}
+        </div>
+        <div class="${p.formulaType === "CUSTOM" ? "" : "hidden"} card mt8">
+          <div class="row" style="gap:10px"><div class="grow"><div class="label">Base</div><input class="input mt8" data-pref="base" inputmode="decimal" value="${esc(p.base)}"></div>
+          <div class="grow"><div class="label">Multiplier</div><input class="input mt8" data-pref="mult" inputmode="decimal" value="${esc(p.mult)}"></div></div>
+          <div class="body mt12" id="customPreview">${esc(makeFormula("CUSTOM", p.base, p.mult).describe)}</div>
+        </div>
+        <div class="card mt16"><div class="body">${s.user.email ? "Your grades are saved to your Google account, so they also appear on your phone." : "Guest data stays in this browser only. Sign in with Google to save it online."}</div>
+          <button class="btn soft mt12" data-action="signout">${s.user.email ? "Sign out" : "Leave guest mode"}</button></div>
+      </div>
+    </div>`;
+  }
+};
+
+function courseCard(c, deletable, editId, mode) {
+  return `<div class="course ${editId === c.id ? "editing" : ""}" data-action="${mode === "term" ? "pickterm" : deletable ? "edit" : "noop"}" data-id="${esc(c.id)}" ${deletable || mode ? 'style="cursor:pointer"' : 'style="cursor:default"'}>
+    <div class="grow"><div class="name">${esc(c.name)}</div><div class="meta">${c.units} units · ${esc(describeCourse(c))}</div></div>
+    <span class="gtag ${gradeClass(c)}">${gradeText(c)}</span>
+    ${deletable ? `<button class="iconbtn" data-action="delete" data-id="${esc(c.id)}" aria-label="Delete course">${ICONS.trash}</button>` : `<span style="width:8px"></span>`}</div>`;
+}
+
+function formMsg(s) {
+  const f = s.form;
+  let msg = f.error;
+  if (!msg) {
+    const n = normalizeName(f.name);
+    if (n && s.active.some(c => c.name === n && c.id !== f.editId)) msg = `${n} is already in your list. Tap it below to edit its grade instead.`;
+  }
+  return (msg ? `<div class="alert pink mt16">${esc(msg)}</div>` : "") + (f.ok ? `<div class="alert mint mt16">${esc(f.ok)}</div>` : "");
+}
+
+/** SVG line chart. Lower GWA is better, so the axis is flipped: the line goes up when you improve. */
+function trendChart(graded) {
+  const W = 600, H = 240, L = 46, R = 22, T = 30, B = 36, pw = W - L - R, ph = H - T - B;
+  const vals = graded.map(t => t.gwa);
+  const min = Math.min(...vals), max = Math.max(...vals);
+  let top = Math.max(1, Math.floor((min - 0.1) * 4) / 4), bottom = Math.min(5, Math.ceil((max + 0.1) * 4) / 4);
+  if (bottom - top < 0.5) bottom = Math.min(5, top + 0.5);
+  if (bottom - top < 0.5) top = bottom - 0.5;
+  const n = graded.length, inset = 18;
+  const xs = graded.map((_, i) => n === 1 ? L + pw / 2 : L + inset + (pw - 2 * inset) * i / (n - 1));
+  const ys = vals.map(v => T + ph * (v - top) / (bottom - top));
+  let out = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="GWA by term: ${graded.map(t => Term.short(t.term) + " " + f2(t.gwa)).join(", ")}">`;
+  const step = (bottom - top) / 0.25 > 6 ? 0.5 : 0.25;
+  for (let v = top; v <= bottom + 0.001; v += step) {
+    const y = T + ph * (v - top) / (bottom - top);
+    out += `<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="var(--mint)" stroke-width="1.5"/><text x="2" y="${y + 4}" font-size="11" fill="var(--muted)">${f2(v)}</text>`;
+  }
+  if (n > 1) {
+    const pts = xs.map((x, i) => `${x},${ys[i]}`).join(" ");
+    out += `<polygon points="${xs[0]},${T + ph} ${pts} ${xs[n - 1]},${T + ph}" fill="var(--pinkText)" opacity=".12"/>`;
+    out += `<polyline points="${pts}" fill="none" stroke="var(--pinkText)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  graded.forEach((t, i) => {
+    const last = i === n - 1;
+    out += `<circle cx="${xs[i]}" cy="${ys[i]}" r="${last ? 8 : 7}" fill="${last ? "var(--green)" : "var(--pinkText)"}"/><circle cx="${xs[i]}" cy="${ys[i]}" r="${last ? 4.5 : 3.5}" fill="${last ? "var(--green)" : "var(--card)"}"/>`;
+    if (n <= 7 || last) out += `<text x="${xs[i]}" y="${ys[i] - 13}" font-size="11" font-weight="700" text-anchor="middle" fill="var(--ink)">${f2(t.gwa)}</text>`;
+    out += `<text x="${xs[i]}" y="${H - 10}" font-size="11" text-anchor="middle" fill="var(--muted)">${Term.short(t.term)}</text>`;
+  });
+  return out + "</svg>";
+}
+
+/* 6. App ---------------------------------------------------------------- */
+const state = {
+  user: null, store: null, courses: [], prefs: { ...DEFAULT_PREFS }, tab: "home",
+  form: { editId: null, name: "", units: 3, term: -1, status: "GRADED", grade: "", error: "", ok: "" },
+  project: [{ name: "", score: "", total: "", weight: "" }],
+  binOpen: false, binMsg: "", tableOpen: false, avatarOpen: false, authError: "", firebase: null
+};
+Object.defineProperty(state, "active", { get() { return this.courses.filter(c => !c.deletedAt).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); } });
+Object.defineProperty(state, "trash", { get() { return this.courses.filter(c => c.deletedAt > 0 && Date.now() - c.deletedAt <= RESTORE_MS).sort((a, b) => b.deletedAt - a.deletedAt); } });
+
+const app = $("#app");
+let toastTimer;
+function toast(msg) {
+  document.querySelectorAll(".toast").forEach(t => t.remove());
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 3500);
+}
+function applyTheme() {
+  const dark = state.user ? !!state.prefs.dark : (localStorage.getItem("trackademic_dark") === "1" || window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+}
+
+function renderAuth() {
+  applyTheme();
+  app.innerHTML = `
+  <div class="auth"><div class="authcard">
+    <div class="authhead"><div class="logo">${ICONS.cap}</div><h1>Trackademic</h1><p>Know your standing. Plan your success.</p></div>
+    <div class="authbody">
+      ${state.authError ? `<div class="alert pink" style="margin-bottom:16px;text-align:left">${esc(state.authError)}</div>` : ""}
+      <button class="gbtn" data-action="google">${ICONS.google} Continue with Google</button>
+      <div class="body mt12" style="font-size:13px">Sign in once and your grades follow you to the phone app and this website.</div>
+      <div class="or">or</div>
+      <button class="btn mint" data-action="guest">Continue as guest</button>
+      <div class="body mt12" style="font-size:12px">Guest data is saved only in this browser.</div>
+    </div></div></div>`;
+}
+
+function render() {
+  if (!state.user) return renderAuth();
+  applyTheme();
+  const tab = state.tab;
+  const navBtn = n => `<button class="nav ${tab === n.id ? "on" : ""}" data-action="goto" data-tab="${n.id}" ${tab === n.id ? 'aria-current="page"' : ""}>${ICONS[n.icon]}<span>${n.label}</span></button>`;
+  app.innerHTML = `
+  <div class="shell">
+    <aside class="side">
+      <div class="brand"><div class="logo">${ICONS.cap}</div><div class="brandname" style="font-size:22px">Trackademic</div></div>
+      ${NAV.map(navBtn).join("")}
+      <div style="flex:1"></div>
+      <button class="nav ${tab === "settings" ? "on" : ""}" data-action="goto" data-tab="settings" style="gap:12px">${avatarHtml(state.user, state.prefs).replace('class="avatar"', 'class="avatar" style="width:28px;height:28px;font-size:15px"')}<span>${esc(state.user.name.split(" ")[0] || "Settings")}</span></button>
+    </aside>
+    <main id="view">${Views[tab](state)}</main>
+  </div>
+  <nav class="bottom">${NAV.map(navBtn).join("")}</nav>`;
+  if (tab === "project") updateProject();
+}
+function rerender() {
+  const active = document.activeElement, id = active && active.id, field = active && active.dataset && active.dataset.field, row = active && active.dataset && active.dataset.row;
+  const scroll = window.scrollY;
+  render();
+  window.scrollTo(0, scroll);
+  if (id && $("#" + id)) { const el = $("#" + id); el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch { /* not a text field */ } }
+  else if (field != null && row != null) { const el = $(`[data-row="${row}"][data-field="${field}"]`); if (el) el.focus(); }
+}
+
+function updateProject() {
+  const p = state.prefs, formula = makeFormula(p.formulaType, p.base, p.mult), raw = Project.rawPercent(state.project);
+  let res = null;
+  if (raw != null) res = GradeScale.evaluate(formula.apply(raw));
+  const g = $("#pGrade"); if (!g) return;
+  g.textContent = res ? res.text : "—";
+  g.style.fontSize = res && res.remedial ? "30px" : "54px";
+  $("#pLabel").textContent = res ? res.label : "No score yet";
+  $("#pRaw").textContent = raw != null ? f2(raw) + "%" : "—";
+  $("#pTrans").textContent = raw != null ? f2(formula.apply(raw)) + "%" : "—";
+  const tbl = $("#pTable");
+  if (tbl && state.tableOpen) {
+    const hit = b => res && !res.remedial && res.grade === b.grade;
+    tbl.innerHTML = `<div class="tablerow head"><span>RATING</span><span>GRADE</span><span>PERCENT</span></div>` +
+      BANDS.map(b => `<div class="tablerow ${hit(b) ? "hit" : ""}"><span>${b.label}</span><span>${f2(b.grade)}</span><span>${b.range}</span></div>`).join("") +
+      `<div class="tablerow ${res && res.remedial ? "hit" : ""}"><span>Remedial</span><span>3.00 / 5.00</span><span>70 – 74</span></div>` +
+      `<div class="tablerow ${res && !res.remedial && res.grade === 5 ? "hit" : ""}"><span>Failure</span><span>5.00</span><span>Below 70</span></div>` +
+      `<div class="tablerow"><span>Incomplete</span><span>INC</span><span>—</span></div>` +
+      `<div class="body" style="font-size:12px;padding:10px 12px 0">A computed grade of 70 to 74 gets a remedial activity: the final grade is either passing (3.00) or failure (5.00).</div>`;
+  }
+}
+
+/* data wiring */
+function startStore(store, user) {
+  state.store = store; state.user = user; state.courses = []; state.prefs = { ...DEFAULT_PREFS };
+  state.tab = "home"; resetForm(); state.project = [{ name: "", score: "", total: "", weight: "" }];
+  let first = true;
+  store.subscribe(list => {
+    state.courses = list;
+    if (first) { first = false; purgeExpired(); }
+    if (state.form.term < 0) state.form.term = Terms.latest(state.active);
+    render();
+  }, p => { state.prefs = { ...DEFAULT_PREFS, ...p }; render(); },
+  err => { toast("Could not load your data: " + (err && err.code === "permission-denied" ? "check the Firestore rules." : (err && err.message) || "unknown error")); });
+  render();
+}
+function purgeExpired() {
+  for (const c of state.courses) if (c.deletedAt > 0 && Date.now() - c.deletedAt > RESTORE_MS) state.store.deleteCourse(c.id).catch(() => {});
+}
+function resetForm(ok = "") {
+  state.form = { editId: null, name: "", units: 3, term: Terms.latest(state.active), status: "GRADED", grade: "", error: "", ok };
+}
+
+async function saveCourse() {
+  const f = state.form, name = normalizeName(f.name);
+  const fail = m => { f.error = m; f.ok = ""; $("#formMsg").innerHTML = formMsg(state); };
+  if (!name) return fail("Enter a course name.");
+  if (name.includes("NSTP") || name.includes("PATHFIT")) return fail("NSTP and PATHFIT are not included in your GWA.");
+  if (state.active.some(c => c.name === name && c.id !== f.editId)) return fail(`${name} is already in your list. Tap it below to edit its grade instead.`);
+  let grade = null;
+  if (f.status === "GRADED") {
+    grade = parseFloat(String(f.grade).trim());
+    if (isNaN(grade) || !GradeScale.isValid(grade)) return fail("Use a grade from the grading system: 1.00, 1.25, 1.50, 1.75, 2.00, 2.25, 2.50, 2.75, 3.00 or 5.00.");
+  }
+  const data = { name, units: f.units, grade, status: f.status, term: f.term < 0 ? Term.DEFAULT : f.term, deletedAt: 0 };
+  const updating = !!f.editId;
+  try {
+    if (updating) await state.store.updateCourse(f.editId, data); else await state.store.addCourse(data);
+    resetForm((updating ? "Updated " : "Saved ") + name);
+    rerender();
+  } catch (e) { fail("Could not save: " + (e.message || e)); }
+}
+
+/* events */
+const actions = {
+  noop() {},
+  goto(el) { state.tab = el.dataset.tab; state.avatarOpen = false; render(); window.scrollTo(0, 0); },
+  async google() {
+    if (!state.firebase) { state.authError = "Google sign-in needs an internet connection and could not load. You can continue as a guest."; return render(); }
+    const { fb, auth } = state.firebase;
+    try { await fb.signInWithPopup(auth, new fb.GoogleAuthProvider()); }
+    catch (e) {
+      state.authError = e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request" ? ""
+        : e.code === "auth/unauthorized-domain" ? "This website address is not authorized in Firebase. Add it under Authentication > Settings > Authorized domains."
+        : e.code === "auth/popup-blocked" ? "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
+        : "Sign-in failed: " + (e.message || e.code);
+      render();
+    }
+  },
+  guest() { startStore(new LocalStore("trackademic_guest"), { name: "Guest", email: "", photoURL: "", guest: true }); },
+  async signout() {
+    state.store && state.store.close();
+    if (state.user && !state.user.guest && state.firebase) await state.firebase.fb.signOut(state.firebase.auth);
+    state.user = null; state.store = null; state.courses = []; render();
+  },
+  units(el) { state.form.units = Math.max(1, Math.min(9, state.form.units + Number(el.dataset.d))); $("#fUnits").textContent = state.form.units; },
+  status(el) { state.form.status = el.dataset.v; state.form.error = ""; rerender(); },
+  pickgrade(el) { state.form.grade = el.dataset.v; state.form.error = ""; $("#fGrade").value = el.dataset.v; $("#formMsg").innerHTML = formMsg(state); },
+  save() { saveCourse(); },
+  cancel() { resetForm(); rerender(); },
+  edit(el) {
+    const c = state.courses.find(x => x.id === el.dataset.id); if (!c) return;
+    state.form = { editId: c.id, name: c.name, units: c.units, term: c.term || 0, status: c.status, grade: isGraded(c) ? f2(c.grade) : "", error: "", ok: "" };
+    render(); window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+  async delete(el, ev) {
+    ev.stopPropagation();
+    const c = state.courses.find(x => x.id === el.dataset.id); if (!c) return;
+    await state.store.updateCourse(c.id, { deletedAt: Date.now() });
+    if (state.form.editId === c.id) resetForm();
+    state.form.ok = `Deleted ${c.name}. You can restore it from Recently deleted for 30 days.`;
+    rerender();
+  },
+  bin() { state.binOpen = !state.binOpen; state.binMsg = ""; render(); },
+  async restore(el) {
+    const c = state.courses.find(x => x.id === el.dataset.id); if (!c) return;
+    if (state.active.some(a => a.name === c.name)) { state.binMsg = `A course named ${c.name} is already in your list. Delete or rename it first.`; return render(); }
+    await state.store.updateCourse(c.id, { deletedAt: 0 }); state.binMsg = `Restored ${c.name}.`; render();
+  },
+  async forever(el) {
+    const c = state.courses.find(x => x.id === el.dataset.id); if (!c) return;
+    await state.store.deleteCourse(c.id); state.binMsg = `Deleted ${c.name} for good.`; render();
+  },
+  pickterm(el) {
+    const c = state.courses.find(x => x.id === el.dataset.id); if (!c) return;
+    const sel = document.createElement("div");
+    sel.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:60;padding:20px";
+    sel.innerHTML = `<div class="card" style="width:100%;max-width:360px;max-height:80vh;overflow:auto"><h2 class="section">Choose a term</h2><div class="body mt8">${esc(c.name)}</div><div class="mt12">
+      ${[0, ...Term.all()].map(t => `<button class="radio ${(c.term || 0) === t ? "on" : ""}" data-t="${t}" style="padding:12px"><span class="dot"></span><span style="font-weight:700">${esc(Term.label(t))}</span></button>`).join("")}
+      </div><button class="btn text" data-close>Cancel</button></div>`;
+    sel.addEventListener("click", async e => {
+      if (e.target === sel || e.target.closest("[data-close]")) return sel.remove();
+      const b = e.target.closest("[data-t]"); if (!b) return;
+      sel.remove(); await state.store.updateCourse(c.id, { term: Number(b.dataset.t) });
+    });
+    document.body.appendChild(sel);
+  },
+  toggle(el) { state.store.savePrefs({ [el.dataset.key]: !state.prefs[el.dataset.key] }); },
+  dark() { const v = !state.prefs.dark; state.store.savePrefs({ dark: v }); try { localStorage.setItem("trackademic_dark", v ? "1" : "0"); } catch { /* ignore */ } },
+  avatars() { state.avatarOpen = !state.avatarOpen; render(); },
+  avatar(el) { state.store.savePrefs({ avatar: el.dataset.id }); },
+  formula(el) { state.store.savePrefs({ formulaType: el.dataset.v }); },
+  addrow() { state.project.push({ name: "", score: "", total: "", weight: "" }); render(); },
+  delrow(el) { state.project.splice(Number(el.dataset.i), 1); if (!state.project.length) state.project.push({ name: "", score: "", total: "", weight: "" }); render(); },
+  table() { state.tableOpen = !state.tableOpen; render(); }
+};
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-action]"); if (!el) return;
+  const fn = actions[el.dataset.action]; if (fn) fn(el, e);
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.input === "name") { state.form.name = t.value; state.form.error = ""; state.form.ok = ""; $("#formMsg").innerHTML = formMsg(state); }
+  else if (t.dataset.input === "grade") { state.form.grade = t.value; state.form.error = ""; $("#formMsg").innerHTML = formMsg(state); }
+  else if (t.dataset.row != null) { state.project[Number(t.dataset.row)][t.dataset.field] = t.value; updateProject(); }
+  else if (t.dataset.pref) {
+    state.store.savePrefs({ [t.dataset.pref]: t.value });
+    state.prefs[t.dataset.pref] = t.value;
+    const pv = $("#customPreview"); if (pv) pv.textContent = makeFormula("CUSTOM", state.prefs.base, state.prefs.mult).describe;
+  }
+});
+document.addEventListener("change", e => {
+  if (e.target.dataset.change === "term") state.form.term = Number(e.target.value);
+});
+
+/* start: load Firebase (optional), then show the right screen */
+async function boot() {
+  applyTheme();
+  try {
+    const base = `https://www.gstatic.com/firebasejs/${FB_VERSION}/`;
+    const [appM, authM, fsM] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
+    const fbApp = appM.initializeApp(firebaseConfig);
+    const auth = authM.getAuth(fbApp), db = fsM.getFirestore(fbApp);
+    const fb = { ...authM, ...fsM };
+    state.firebase = { fb, auth, db };
+    authM.onAuthStateChanged(auth, u => {
+      if (u) {
+        if (state.store) state.store.close();
+        startStore(new FirebaseStore(fb, db, u.uid), { uid: u.uid, name: u.displayName || (u.email || "").split("@")[0] || "Student", email: u.email || "", photoURL: u.photoURL || "" });
+      } else if (state.user && !state.user.guest) { state.user = null; render(); }
+      else if (!state.user) render();
+    });
+  } catch (e) {
+    console.warn("Firebase could not load:", e);
+    render();
+  }
+  // the first paint, in case Firebase is slow
+  if (!state.firebase) render();
+}
+boot();
+window.__trackademic = { state, actions }; // handy for debugging in the browser console
+</script>
+</body>
+</html>
