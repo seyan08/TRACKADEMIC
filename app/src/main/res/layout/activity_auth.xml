@@ -235,6 +235,48 @@
                     android:textSize="14sp"
                     android:visibility="gone" />
 
+                <LinearLayout
+                    android:id="@+id/llVerify"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvVerifyMsg"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_alert_mint"
+                        android:padding="12dp"
+                        android:textColor="@color/onMint"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVerified"
+                        style="@style/Widget.Trackademic.Button"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="14dp"
+                        android:text="I verified my email" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnResend"
+                        style="@style/Widget.Trackademic.Button.Mint"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="10dp"
+                        android:text="Resend verification email" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnVerifyBack"
+                        style="@style/Widget.Trackademic.Button.TextMuted"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="6dp"
+                        android:text="Use a different email" />
+                </LinearLayout>
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSubmit"
                     style="@style/Widget.Trackademic.Button"

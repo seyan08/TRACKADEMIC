@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Patterns;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -21,10 +22,17 @@ import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseAuthUserCollisionException;
+import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.auth.UserProfileChangeRequest;
+
+import java.util.Locale;
 
 import com.trackademic.app.R;
 import com.trackademic.app.TrackademicApp;
@@ -34,7 +42,10 @@ import com.trackademic.app.data.PhotoStore;
 import com.trackademic.app.data.PolicyStore;
 import com.trackademic.app.model.User;
 
-/** Sign in with Google, email sign in/up, demo account and guest mode. */
+/**
+ * Sign in with Google, email sign in/up (the email must be verified), demo account and guest mode.
+ * New email accounts are made in Firebase, which sends a verification link to the address.
+ */
 public class AuthActivity extends AppCompatActivity {
     public static final String EXTRA_CARRY = "carry_guest_data";
     private static final String GOOGLE_TEXT = "Continue with Google";
@@ -43,10 +54,10 @@ public class AuthActivity extends AppCompatActivity {
     private boolean signUp;
     private boolean carry;
 
-    private LinearLayout llName, llConfirm;
+    private LinearLayout llName, llConfirm, llVerify;
     private EditText etName, etEmail, etPassword, etConfirm;
-    private TextView tvTitle, tvError, tvCarry;
-    private MaterialButton btnSubmit, btnGoogle, btnDemo, btnGuest;
+    private TextView tvTitle, tvError, tvCarry, tvVerifyMsg;
+    private MaterialButton btnSubmit, btnGoogle, btnDemo, btnGuest, btnVerified, btnResend, btnVerifyBack;
     private MaterialButtonToggleGroup toggle;
     private ActivityResultLauncher<Intent> googleLauncher;
 
@@ -61,7 +72,7 @@ public class AuthActivity extends AppCompatActivity {
 
         boolean signedIn = !carry && app.getSession().isSignedIn();
         if (signedIn && !app.getCourses().cloud().isCloudUser(app.getSession().getCurrentUser().getId())) {
-            openMain(); // guest or email account: nothing to sync
+            openMain(); // guest or demo account: nothing to sync
             return;
         }
 
@@ -71,6 +82,7 @@ public class AuthActivity extends AppCompatActivity {
         toggle = findViewById(R.id.toggleMode);
         llName = findViewById(R.id.llName);
         llConfirm = findViewById(R.id.llConfirm);
+        llVerify = findViewById(R.id.llVerify);
         etName = findViewById(R.id.etName);
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
@@ -78,13 +90,17 @@ public class AuthActivity extends AppCompatActivity {
         tvTitle = findViewById(R.id.tvAuthTitle);
         tvError = findViewById(R.id.tvAuthError);
         tvCarry = findViewById(R.id.tvCarry);
+        tvVerifyMsg = findViewById(R.id.tvVerifyMsg);
         btnSubmit = findViewById(R.id.btnSubmit);
         btnGoogle = findViewById(R.id.btnGoogle);
         btnDemo = findViewById(R.id.btnDemo);
         btnGuest = findViewById(R.id.btnGuest);
+        btnVerified = findViewById(R.id.btnVerified);
+        btnResend = findViewById(R.id.btnResend);
+        btnVerifyBack = findViewById(R.id.btnVerifyBack);
 
         if (signedIn) {
-            // Already signed in with Google: refresh the grades from the cloud, then open the app.
+            // Already signed in with a cloud account: refresh the grades, then open the app.
             setBusy(true, "Syncing your grades…");
             syncThenOpen(app.getSession().getCurrentUser().getId());
             return;
@@ -103,6 +119,12 @@ public class AuthActivity extends AppCompatActivity {
             etPassword.setText(DemoSeeder.PASSWORD);
         });
         btnGuest.setOnClickListener(v -> startGuest());
+        btnVerified.setOnClickListener(v -> checkVerified());
+        btnResend.setOnClickListener(v -> resendVerification());
+        btnVerifyBack.setOnClickListener(v -> {
+            FirebaseAuth.getInstance().signOut();
+            showVerify(false, null);
+        });
     }
 
     private void setMode(boolean up) {
@@ -115,25 +137,130 @@ public class AuthActivity extends AppCompatActivity {
         etPassword.setText("");
         etConfirm.setText("");
         tvError.setVisibility(View.GONE);
+        showVerify(false, null);
     }
 
+    // ---------------------------------------------------------------- email sign in / sign up
+
     private void submit() {
-        try {
-            String email = etEmail.getText().toString();
-            String password = etPassword.getText().toString();
-            User user;
-            if (signUp) {
-                user = app.getUsers().register(etName.getText().toString(), email, password,
-                        etConfirm.getText().toString());
-                if (carry) app.getCourses().moveUser(User.GUEST_ID, user.getId());
-            } else {
-                user = app.getUsers().login(email, password);
+        tvError.setVisibility(View.GONE);
+        String email = etEmail.getText().toString().trim().toLowerCase(Locale.ROOT);
+        String password = etPassword.getText().toString();
+        if (signUp) signUpWithEmail(email, password);
+        else signInWithEmail(email, password);
+    }
+
+    private void signUpWithEmail(String email, String password) {
+        String name = etName.getText().toString().trim();
+        if (name.isEmpty()) { showError("Enter your name."); return; }
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) { showError("Enter a valid email address."); return; }
+        if (password.length() < 6) { showError("Password must be at least 6 characters."); return; }
+        if (!password.equals(etConfirm.getText().toString())) { showError("Passwords do not match."); return; }
+        if (email.equals(DemoSeeder.EMAIL)) { showError("Use a different email address."); return; }
+
+        setBusy(true, null);
+        FirebaseAuth auth = FirebaseAuth.getInstance();
+        auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(this, task -> {
+            FirebaseUser fu = task.isSuccessful() && task.getResult() != null ? task.getResult().getUser() : null;
+            if (fu == null) {
+                setBusy(false, null);
+                showError(signUpError(task.getException()));
+                return;
             }
+            fu.updateProfile(new UserProfileChangeRequest.Builder().setDisplayName(name).build());
+            fu.sendEmailVerification().addOnCompleteListener(this, sent -> {
+                setBusy(false, null);
+                showVerify(true, sent.isSuccessful()
+                        ? "We sent a verification link to " + email + ". Open it from your email, then tap the button below. Check Spam if you cannot find it."
+                        : "Your account was created, but the email could not be sent. Tap Resend verification email.");
+            });
+        });
+    }
+
+    private void signInWithEmail(String email, String password) {
+        if (email.equals(DemoSeeder.EMAIL)) { localSignIn(email, password); return; } // the built-in demo account
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) { showError("Enter a valid email address."); return; }
+        if (password.isEmpty()) { showError("Enter your password."); return; }
+
+        setBusy(true, null);
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(email, password).addOnCompleteListener(this, task -> {
+            FirebaseUser fu = task.isSuccessful() && task.getResult() != null ? task.getResult().getUser() : null;
+            if (fu != null) {
+                if (fu.isEmailVerified()) {
+                    finishCloudSignIn(fu);
+                } else {
+                    setBusy(false, null);
+                    showVerify(true, "Your email is not verified yet. Open the link we sent to " + email
+                            + ", then tap the button below, or ask for a new link.");
+                }
+                return;
+            }
+            setBusy(false, null);
+            if (task.getException() instanceof FirebaseNetworkException) {
+                showError("No internet connection. Please try again.");
+                return;
+            }
+            // Accounts made on this phone before email verification existed still sign in here.
+            localSignIn(email, password);
+        });
+    }
+
+    /** Signs in with an account stored only on this phone (the demo account and older accounts). */
+    private void localSignIn(String email, String password) {
+        try {
+            User user = app.getUsers().login(email, password);
             app.getSession().signIn(user);
             openMain();
         } catch (AuthException e) {
             showError(e.getMessage());
         }
+    }
+
+    private void checkVerified() {
+        FirebaseUser fu = FirebaseAuth.getInstance().getCurrentUser();
+        if (fu == null) {
+            showVerify(false, null);
+            showError("Please sign in again.");
+            return;
+        }
+        setBusy(true, null);
+        fu.reload().addOnCompleteListener(this, task -> {
+            FirebaseUser now = FirebaseAuth.getInstance().getCurrentUser();
+            if (task.isSuccessful() && now != null && now.isEmailVerified()) {
+                // get a fresh sign-in token, so the server also sees the email as verified
+                now.getIdToken(true).addOnCompleteListener(this, t -> finishCloudSignIn(now));
+            } else {
+                setBusy(false, null);
+                Toast.makeText(this, "Not verified yet. Open the link in your email first.", Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void resendVerification() {
+        FirebaseUser fu = FirebaseAuth.getInstance().getCurrentUser();
+        if (fu == null) return;
+        fu.sendEmailVerification().addOnCompleteListener(this, task -> Toast.makeText(this,
+                task.isSuccessful() ? "Verification email sent. Check your inbox and Spam."
+                        : "Please wait a moment before asking for another email.", Toast.LENGTH_LONG).show());
+    }
+
+    private String signUpError(Exception e) {
+        if (e instanceof FirebaseAuthUserCollisionException) return "An account with this email already exists. Try signing in.";
+        if (e instanceof FirebaseAuthWeakPasswordException) return "Choose a stronger password of at least 6 characters.";
+        if (e instanceof FirebaseAuthInvalidCredentialsException) return "Enter a valid email address.";
+        if (e instanceof FirebaseNetworkException) return "No internet connection. Please try again.";
+        return "Could not create the account. Please try again.";
+    }
+
+    /** Shows or hides the "check your email" panel. */
+    private void showVerify(boolean show, String message) {
+        llVerify.setVisibility(show ? View.VISIBLE : View.GONE);
+        if (message != null) tvVerifyMsg.setText(message);
+        int others = show ? View.GONE : View.VISIBLE;
+        btnSubmit.setVisibility(others);
+        btnGoogle.setVisibility(others);
+        btnDemo.setVisibility(others);
+        btnGuest.setVisibility(others);
     }
 
     // ---------------------------------------------------------------- Google sign-in
@@ -173,16 +300,23 @@ public class AuthActivity extends AppCompatActivity {
                 showError("Could not sign in with Google. Check your internet and try again.");
                 return;
             }
-            long localId = app.getCourses().cloud().ensureLocalUser(fu);
-            if (carry) app.getCourses().moveUser(User.GUEST_ID, localId);
-            User user = app.getUsers().findById(localId);
-            app.getSession().signIn(user);
-            setBusy(true, "Syncing your grades…");
-            syncThenOpen(localId);
+            finishCloudSignIn(fu);
         });
     }
 
-    /** Downloads the cloud grades, then opens the app. Opens anyway after 8 seconds. */
+    // ---------------------------------------------------------------- shared
+
+    /** A verified cloud account (Google or email): link it to a local student, then sync and open. */
+    private void finishCloudSignIn(FirebaseUser fu) {
+        long localId = app.getCourses().cloud().ensureLocalUser(fu);
+        if (carry) app.getCourses().moveUser(User.GUEST_ID, localId);
+        User user = app.getUsers().findById(localId);
+        app.getSession().signIn(user);
+        setBusy(true, "Syncing your grades…");
+        syncThenOpen(localId);
+    }
+
+    /** Downloads the cloud grades and rules, then opens the app. Opens anyway after 8 seconds. */
     private void syncThenOpen(long userId) {
         final boolean[] finished = {false};
         final Handler handler = new Handler(Looper.getMainLooper());
@@ -204,13 +338,13 @@ public class AuthActivity extends AppCompatActivity {
                 }));
     }
 
-    // ---------------------------------------------------------------- helpers
-
     private void setBusy(boolean busy, String googleText) {
         btnSubmit.setEnabled(!busy);
         btnGoogle.setEnabled(!busy);
         btnDemo.setEnabled(!busy);
         btnGuest.setEnabled(!busy);
+        btnVerified.setEnabled(!busy);
+        btnResend.setEnabled(!busy);
         btnGoogle.setText(busy && googleText != null ? googleText : GOOGLE_TEXT);
     }
 
