@@ -31,6 +31,7 @@ import com.trackademic.app.TrackademicApp;
 import com.trackademic.app.data.AuthException;
 import com.trackademic.app.data.DemoSeeder;
 import com.trackademic.app.data.PhotoStore;
+import com.trackademic.app.data.PolicyStore;
 import com.trackademic.app.model.User;
 
 /** Sign in with Google, email sign in/up, demo account and guest mode. */
@@ -192,13 +193,15 @@ public class AuthActivity extends AppCompatActivity {
             }
         };
         handler.postDelayed(timeout, 8000);
-        app.getCourses().cloud().pull(userId, (ok, message) -> {
-            if (finished[0]) return;
-            finished[0] = true;
-            handler.removeCallbacks(timeout);
-            if (!ok && message != null) Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-            openMain();
-        });
+        app.getCourses().cloud().pull(userId, (ok, message) ->
+                // then the school's honors rules, so the phone and the website agree
+                new PolicyStore(this, app.getCourses().cloud()).pull(userId, () -> {
+                    if (finished[0]) return;
+                    finished[0] = true;
+                    handler.removeCallbacks(timeout);
+                    if (!ok && message != null) Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                    openMain();
+                }));
     }
 
     // ---------------------------------------------------------------- helpers

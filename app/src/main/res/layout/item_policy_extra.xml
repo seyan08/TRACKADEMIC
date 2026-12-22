@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="14dp">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/mint" />
+
+    <TextView
+        style="@style/Text.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="REQUIREMENT" />
+
+    <EditText
+        android:id="@+id/etExtraLabel"
+        style="@style/Widget.Trackademic.Input"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="6dp"
+        android:hint="Residency"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences" />
+
+    <TextView
+        style="@style/Text.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="DESCRIPTION (OPTIONAL)" />
+
+    <EditText
+        android:id="@+id/etExtraDetail"
+        style="@style/Widget.Trackademic.Input"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="6dp"
+        android:hint="What the student must have done"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnRemoveExtra"
+        style="@style/Widget.Trackademic.Button.Text"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginTop="4dp"
+        android:text="Remove this requirement" />
+</LinearLayout>

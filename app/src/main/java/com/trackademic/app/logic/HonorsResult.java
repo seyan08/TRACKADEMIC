@@ -8,17 +8,19 @@ public class HonorsResult {
     private final double lowestGrade;
     private final boolean hasData;
     private final boolean clean;
-    private final HonorsTier tier; // null = no honors
+    private final HonorsPolicy.Level tier; // null = no honors
     private final boolean confirmed;
     private final List<Requirement> requirements;
     private final String headline;
     private final String subline;
     private final String nextLine;
     private final String shortName;
+    private final HonorsPolicy policy;
 
-    public HonorsResult(double gwa, double lowestGrade, boolean hasData, boolean clean, HonorsTier tier,
+    public HonorsResult(double gwa, double lowestGrade, boolean hasData, boolean clean, HonorsPolicy.Level tier,
                         boolean confirmed, List<Requirement> requirements,
-                        String headline, String subline, String nextLine, String shortName) {
+                        String headline, String subline, String nextLine, String shortName,
+                        HonorsPolicy policy) {
         this.gwa = gwa;
         this.lowestGrade = lowestGrade;
         this.hasData = hasData;
@@ -30,22 +32,25 @@ public class HonorsResult {
         this.subline = subline;
         this.nextLine = nextLine;
         this.shortName = shortName;
+        this.policy = policy;
     }
 
     public double getGwa() { return gwa; }
     public double getLowestGrade() { return lowestGrade; }
     public boolean hasData() { return hasData; }
     public boolean isClean() { return clean; }
-    public HonorsTier getTier() { return tier; }
+    public HonorsPolicy.Level getTier() { return tier; }
     public boolean isConfirmed() { return confirmed; }
     public List<Requirement> getRequirements() { return requirements; }
     public String getHeadline() { return headline; }
     public String getSubline() { return subline; }
     public String getNextLine() { return nextLine; }
     public String getShortName() { return shortName; }
+    public HonorsPolicy getPolicy() { return policy; }
+    public List<HonorsPolicy.Level> getLevels() { return policy.getLevels(); }
 
-    /** True when this tier is the one the student reaches right now. */
-    public boolean reaches(HonorsTier t) {
-        return clean && tier == t;
+    /** True when this level is the one the student reaches right now. */
+    public boolean reaches(HonorsPolicy.Level level) {
+        return clean && tier == level;
     }
 }

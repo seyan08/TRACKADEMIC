@@ -15,9 +15,9 @@ import java.util.List;
 import java.util.Locale;
 
 import com.trackademic.app.R;
+import com.trackademic.app.data.PolicyStore;
 import com.trackademic.app.data.SettingsStore;
 import com.trackademic.app.logic.GwaCalculator;
-import com.trackademic.app.logic.HonorsEvaluator;
 import com.trackademic.app.logic.HonorsResult;
 import com.trackademic.app.model.Course;
 import com.trackademic.app.model.User;
@@ -54,9 +54,8 @@ public class HomeFragment extends BaseFragment {
         User user = user();
         SettingsStore s = app().getSettings();
         List<Course> courses = app().getCourses().getActive(user.getId());
-        HonorsResult h = HonorsEvaluator.evaluate(courses,
-                s.isConfirmed(user.getId(), HonorsEvaluator.KEY_RESIDENCY),
-                s.isConfirmed(user.getId(), HonorsEvaluator.KEY_LOAD));
+        HonorsResult h = new PolicyStore(requireContext(), app().getCourses().cloud())
+                .evaluate(user.getId(), courses, s);
 
         double gwa = h.getGwa();
         tvGwa.setText(String.format(Locale.US, "%.3f", gwa));

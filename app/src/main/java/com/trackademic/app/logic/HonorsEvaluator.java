@@ -3,23 +3,25 @@ package com.trackademic.app.logic;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Predicate;
 
 import com.trackademic.app.model.Course;
 import com.trackademic.app.model.CourseStatus;
 
 /**
- * Latin honors rules:
- * Summa: GWA up to 1.25, no grade below 1.75. Magna: up to 1.50, none below 2.00.
- * Cum laude: up to 1.75, none below 2.50. No failing, incomplete or dropped subject.
- * Residency and regular load are confirmed by the student.
+ * Checks a student's courses against a school's Latin honors rules (a HonorsPolicy).
+ * A level is reached when the GWA is within its limit and no grade is worse than its lowest allowed grade.
+ * Failing, incomplete and dropped subjects block honors when the school's rules say so.
+ * Extra requirements such as residency are confirmed by the student.
  */
 public final class HonorsEvaluator {
-    public static final String KEY_RESIDENCY = "residency";
-    public static final String KEY_LOAD = "load";
-
     private HonorsEvaluator() { }
 
-    public static HonorsResult evaluate(List<Course> courses, boolean residencyOk, boolean loadOk) {
+    /**
+     * @param confirmed tells whether the student confirmed an extra requirement, given its id
+     */
+    public static HonorsResult evaluate(List<Course> courses, HonorsPolicy policy, Predicate<String> confirmed) {
+        List<HonorsPolicy.Level> levels = policy.getLevels();
         double gwa = GwaCalculator.gwa(courses);
         double worst = GwaCalculator.lowestGrade(courses);
         boolean hasData = false;
@@ -27,25 +29,35 @@ public final class HonorsEvaluator {
         for (Course c : courses) {
             if (c.isGraded()) {
                 hasData = true;
-                if (c.getGrade() >= 5.0) failing.add(c);
+                if (c.getGrade() >= policy.getFailAt()) failing.add(c);
             } else if (c.getStatus() == CourseStatus.INC) {
                 inc.add(c);
             } else if (c.getStatus() == CourseStatus.DROPPED) {
                 dropped.add(c);
             }
         }
-        boolean clean = failing.isEmpty() && inc.isEmpty() && dropped.isEmpty();
+        List<Course> blockFailing = policy.isNoFailing() ? failing : new ArrayList<Course>();
+        List<Course> blockInc = policy.isNoIncomplete() ? inc : new ArrayList<Course>();
+        List<Course> blockDropped = policy.isNoDropped() ? dropped : new ArrayList<Course>();
+        boolean clean = blockFailing.isEmpty() && blockInc.isEmpty() && blockDropped.isEmpty();
 
-        HonorsTier tier = null;
+        HonorsPolicy.Level tier = null;
         if (hasData) {
-            for (HonorsTier t : HonorsTier.values()) {
-                if (t.qualifies(gwa, worst)) { tier = t; break; }
+            for (HonorsPolicy.Level l : levels) {
+                if (l.qualifies(gwa, worst)) { tier = l; break; }
             }
         }
-        HonorsTier effective = clean ? tier : null;
-        boolean confirmed = residencyOk && loadOk;
+        HonorsPolicy.Level effective = clean ? tier : null;
+
+        boolean allConfirmed = true;
+        List<Boolean> extraOk = new ArrayList<>();
+        for (HonorsPolicy.Extra x : policy.getExtras()) {
+            boolean ok = confirmed.test(x.getId());
+            extraOk.add(ok);
+            if (!ok) allConfirmed = false;
+        }
         String gwaText = String.format(Locale.US, "%.3f", gwa);
-        String worstText = String.format(Locale.US, "%.2f", worst);
+        String worstText = HonorsPolicy.format(worst);
 
         // headline and subline
         String headline, subline;
@@ -54,69 +66,92 @@ public final class HonorsEvaluator {
             subline = "Add your graded courses to check.";
         } else if (!clean) {
             List<String> reasons = new ArrayList<>();
-            if (!failing.isEmpty()) reasons.add(failing.size() + (failing.size() > 1 ? " failing grades" : " failing grade"));
-            if (!inc.isEmpty()) reasons.add(inc.size() + " incomplete");
-            if (!dropped.isEmpty()) reasons.add(dropped.size() + " dropped");
+            if (!blockFailing.isEmpty()) reasons.add(blockFailing.size() + (blockFailing.size() > 1 ? " failing grades" : " failing grade"));
+            if (!blockInc.isEmpty()) reasons.add(blockInc.size() + " incomplete");
+            if (!blockDropped.isEmpty()) reasons.add(blockDropped.size() + " dropped");
             headline = "Not eligible for Latin honors";
             subline = "You have " + join(reasons) + ".";
         } else if (effective == null) {
             headline = "Not eligible for Latin honors";
             subline = "GWA " + gwaText + ", lowest grade " + worstText + ". The limits are not met yet.";
         } else {
-            headline = (confirmed ? "Eligible for " : "On track for ") + effective.getTitle();
-            subline = confirmed ? "GWA " + gwaText + ", lowest grade " + worstText + "."
-                    : "Confirm residency and load below to finalize.";
+            headline = (allConfirmed ? "Eligible for " : "On track for ") + effective.getTitle();
+            subline = allConfirmed ? "GWA " + gwaText + ", lowest grade " + worstText + "."
+                    : "Confirm your other requirements below to finalize.";
         }
 
         // next-step hint for the Home screen
+        List<String> ruleNames = new ArrayList<>();
+        if (policy.isNoFailing()) ruleNames.add("failing");
+        if (policy.isNoIncomplete()) ruleNames.add("incomplete");
+        if (policy.isNoDropped()) ruleNames.add("dropped");
         String nextLine;
         if (courses.isEmpty()) {
             nextLine = "Add a course to start tracking your standing.";
         } else if (!hasData) {
             nextLine = "Add a graded course to see where you stand.";
         } else if (!clean) {
-            nextLine = "A failing, incomplete or dropped subject makes you ineligible for Latin honors.";
-        } else if (effective == HonorsTier.SUMMA) {
-            nextLine = "You meet the Summa cum laude GWA and lowest-grade limits. Confirm residency and load in Honors.";
+            nextLine = "A " + orList(ruleNames) + " subject makes you ineligible for Latin honors under your school's rules.";
+        } else if (effective != null && effective == levels.get(0)) {
+            nextLine = "You meet the " + effective.getTitle() + " GWA and lowest-grade limits."
+                    + (allConfirmed ? "" : " Confirm your other requirements in Honors.");
         } else {
-            HonorsTier target = effective == null ? HonorsTier.CUM_LAUDE : HonorsTier.values()[effective.ordinal() - 1];
+            HonorsPolicy.Level target = effective == null ? levels.get(levels.size() - 1)
+                    : levels.get(levels.indexOf(effective) - 1);
             String why = gwa > target.getMaxGwa()
                     ? "Your GWA is " + String.format(Locale.US, "%.3f", gwa - target.getMaxGwa())
-                    + " above the " + String.format(Locale.US, "%.2f", target.getMaxGwa()) + " limit."
+                    + " above the " + HonorsPolicy.format(target.getMaxGwa()) + " limit."
                     : "Your lowest grade (" + worstText + ") is above the "
-                    + String.format(Locale.US, "%.2f", target.getMaxLowestGrade()) + " limit.";
+                    + HonorsPolicy.format(target.getMaxLowest()) + " limit.";
             nextLine = "Next up: " + target.getTitle() + ". " + why;
         }
 
         String shortName = !hasData ? "NO DATA YET" : effective == null ? "NO HONORS YET" : effective.getTitle().toUpperCase(Locale.ROOT);
 
         // checklist
+        StringBuilder limits = new StringBuilder(), lows = new StringBuilder();
+        double bestLowLimit = 0;
+        for (int i = 0; i < levels.size(); i++) {
+            HonorsPolicy.Level l = levels.get(i);
+            if (i > 0) { limits.append(", "); lows.append(", "); }
+            limits.append(HonorsPolicy.format(l.getMaxGwa())).append(' ').append(l.getTitle());
+            lows.append(HonorsPolicy.format(l.getMaxLowest())).append(' ').append(l.getTitle());
+            bestLowLimit = Math.max(bestLowLimit, l.getMaxLowest());
+        }
+        double gwaLimit = levels.get(levels.size() - 1).getMaxGwa();
+
         List<Requirement> reqs = new ArrayList<>();
         reqs.add(new Requirement("GWA within the limit",
-                hasData ? "Your GWA is " + gwaText + ". Limits: 1.25 Summa, 1.50 Magna, 1.75 Cum laude."
+                hasData ? "Your GWA is " + gwaText + ". Limits: " + limits + "."
                         : "Add graded courses to compute your GWA.",
-                !hasData ? Requirement.Status.CONFIRM : (gwa <= 1.75 ? Requirement.Status.MET : Requirement.Status.NOT_MET), null));
+                !hasData ? Requirement.Status.CONFIRM : (gwa <= gwaLimit ? Requirement.Status.MET : Requirement.Status.NOT_MET), null));
         reqs.add(new Requirement("Lowest grade within the limit",
-                hasData ? "Your lowest grade is " + worstText + ". Limits: 1.75 Summa, 2.00 Magna, 2.50 Cum laude."
+                hasData ? "Your lowest grade is " + worstText + ". Limits: " + lows + "."
                         : "No graded courses yet.",
-                !hasData ? Requirement.Status.CONFIRM : (worst <= 2.5 ? Requirement.Status.MET : Requirement.Status.NOT_MET), null));
-        reqs.add(new Requirement("No failing grade",
-                failing.isEmpty() ? "None of your courses has a 5.00." : names(failing),
-                !hasData ? Requirement.Status.CONFIRM : (failing.isEmpty() ? Requirement.Status.MET : Requirement.Status.NOT_MET), null));
-        reqs.add(new Requirement("No incomplete grade",
-                inc.isEmpty() ? "No course is marked INC." : names(inc),
-                inc.isEmpty() ? Requirement.Status.MET : Requirement.Status.NOT_MET, null));
-        reqs.add(new Requirement("No dropped subject",
-                dropped.isEmpty() ? "No course is marked Dropped." : names(dropped),
-                dropped.isEmpty() ? Requirement.Status.MET : Requirement.Status.NOT_MET, null));
-        reqs.add(new Requirement("Residency",
-                "Finished the required years or units in your school. Rules differ by school, so confirm yours.",
-                residencyOk ? Requirement.Status.MET : Requirement.Status.CONFIRM, KEY_RESIDENCY));
-        reqs.add(new Requirement("Regular load",
-                "Carried the regular load each term, as your school defines it.",
-                loadOk ? Requirement.Status.MET : Requirement.Status.CONFIRM, KEY_LOAD));
+                !hasData ? Requirement.Status.CONFIRM : (worst <= bestLowLimit ? Requirement.Status.MET : Requirement.Status.NOT_MET), null));
+        if (policy.isNoFailing()) {
+            reqs.add(new Requirement("No failing grade",
+                    failing.isEmpty() ? "None of your courses is " + HonorsPolicy.format(policy.getFailAt()) + " or worse." : names(failing),
+                    !hasData ? Requirement.Status.CONFIRM : (failing.isEmpty() ? Requirement.Status.MET : Requirement.Status.NOT_MET), null));
+        }
+        if (policy.isNoIncomplete()) {
+            reqs.add(new Requirement("No incomplete grade",
+                    inc.isEmpty() ? "No course is marked INC." : names(inc),
+                    inc.isEmpty() ? Requirement.Status.MET : Requirement.Status.NOT_MET, null));
+        }
+        if (policy.isNoDropped()) {
+            reqs.add(new Requirement("No dropped subject",
+                    dropped.isEmpty() ? "No course is marked Dropped." : names(dropped),
+                    dropped.isEmpty() ? Requirement.Status.MET : Requirement.Status.NOT_MET, null));
+        }
+        for (int i = 0; i < policy.getExtras().size(); i++) {
+            HonorsPolicy.Extra x = policy.getExtras().get(i);
+            reqs.add(new Requirement(x.getLabel(), x.getDetail(),
+                    extraOk.get(i) ? Requirement.Status.MET : Requirement.Status.CONFIRM, x.getId()));
+        }
 
-        return new HonorsResult(gwa, worst, hasData, clean, effective, confirmed, reqs, headline, subline, nextLine, shortName);
+        return new HonorsResult(gwa, worst, hasData, clean, effective, allConfirmed,
+                reqs, headline, subline, nextLine, shortName, policy);
     }
 
     private static String names(List<Course> list) {
@@ -132,5 +167,10 @@ public final class HonorsEvaluator {
             sb.append(parts.get(i));
         }
         return sb.toString();
+    }
+
+    private static String orList(List<String> parts) {
+        if (parts.size() <= 1) return join(parts);
+        return join(parts.subList(0, parts.size() - 1)) + " or " + parts.get(parts.size() - 1);
     }
 }
