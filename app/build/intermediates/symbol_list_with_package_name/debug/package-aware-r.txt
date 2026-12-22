@@ -3302,7 +3302,9 @@ id btnBack
 id btnBin
 id btnCancelEdit
 id btnChangeFormula
+id btnChangePassword
 id btnCourseDelete
+id btnDeleteAccount
 id btnDemo
 id btnEditRules
 id btnForever

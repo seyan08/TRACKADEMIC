@@ -753,8 +753,9 @@
               <div class="grow"><div class="label">Multiplier</div><input class="input mt8" data-pref="mult" inputmode="decimal" value="${esc(p.mult)}"></div></div>
               <div class="body mt12" id="customPreview">${esc(makeFormula("CUSTOM", p.base, p.mult).describe)}</div>
             </div>
-            <div class="card mt16"><div class="body">${s.user.email ? "Your grades are saved to your Google account, so they also appear on your phone." : "Guest data stays in this browser only. Sign in with Google to save it online."}</div>
+            <div class="card mt16"><div class="body">${s.user.email ? "Your grades are saved to your account, so they also appear on your phone." : "Guest data stays in this browser only. Sign in with Google to save it online."}</div>
               <button class="btn soft mt12" data-action="signout">${s.user.email ? "Sign out" : "Leave guest mode"}</button></div>
+            ${s.user.email ? passwordCard(s) + deleteCard(s) : ""}
           </div>
         </div>`;
       }
@@ -859,7 +860,7 @@
       user: null, store: null, courses: [], prefs: { ...DEFAULT_PREFS }, tab: "home",
       form: { editId: null, name: "", units: 3, term: -1, status: "GRADED", grade: "", error: "", ok: "" },
       project: [{ name: "", score: "", total: "", weight: "" }],
-      binOpen: false, binMsg: "", tableOpen: false, avatarOpen: false, authError: "", authMode: "in", authForm: { name: "", email: "" }, pendingUser: null, firebase: null, polDraft: null, polError: ""
+      binOpen: false, binMsg: "", tableOpen: false, avatarOpen: false, authError: "", authMode: "in", authForm: { name: "", email: "" }, pendingUser: null, firebase: null, polDraft: null, polError: "", delOpen: false, delError: "", delBusy: false, pwOpen: false, pwError: "", pwBusy: false, pwDone: false
     };
     Object.defineProperty(state, "active", { get() { return this.courses.filter(c => !c.deletedAt).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); } });
     Object.defineProperty(state, "trash", { get() { return this.courses.filter(c => c.deletedAt > 0 && Date.now() - c.deletedAt <= RESTORE_MS).sort((a, b) => b.deletedAt - a.deletedAt); } });
@@ -900,6 +901,34 @@
         <div class="body mt12" style="font-size:13px">Sign in once and your grades follow you to the phone app and this website.</div>
         <div class="or">or</div>
         <button class="btn mint" data-action="guest">Continue as guest</button>`;
+    }
+    function passwordCard(s) {
+      const u = state.firebase && state.firebase.auth.currentUser;
+      if (!u || !u.providerData.some(p => p.providerId === "password")) return ""; // Google accounts have no password here
+      if (!s.pwOpen) return `<div class="card mt16"><h2 class="section">Password</h2>
+        ${s.pwDone ? `<div class="alert mint mt8">Password updated.</div>` : ""}
+        <button class="btn soft mt12" data-action="pwopen">Change password</button></div>`;
+      return `<div class="card mt16"><h2 class="section">Change password</h2>
+        ${s.pwError ? `<div class="alert pink mt12">${esc(s.pwError)}</div>` : ""}
+        <input class="input mt12" id="pwOld" type="password" autocomplete="current-password" placeholder="Current password">
+        <input class="input mt12" id="pwNew" type="password" autocomplete="new-password" placeholder="New password (at least 6 characters)">
+        <input class="input mt12" id="pwNew2" type="password" autocomplete="new-password" placeholder="Confirm new password">
+        <button class="btn mt12" data-action="pwgo" ${s.pwBusy ? "disabled" : ""}>${s.pwBusy ? "Saving…" : "Save new password"}</button>
+        <button class="btn soft mt12" data-action="pwcancel">Cancel</button></div>`;
+    }
+    function deleteCard(s) {
+      const fbUser = state.firebase && state.firebase.auth.currentUser;
+      const usesPassword = !!(fbUser && fbUser.providerData.some(p => p.providerId === "password"));
+      if (!s.delOpen) return `<div class="card mt16"><h2 class="section">Delete account</h2>
+        <div class="body mt8" style="font-size:13px">Permanently deletes your account and all your grades from the cloud, the phone app and this website.</div>
+        <button class="btn mt12" style="background:#B3261E" data-action="delopen">Delete my account</button></div>`;
+      return `<div class="card mt16" style="border:2px solid #B3261E"><h2 class="section">Delete account?</h2>
+        <div class="body mt8" style="font-size:13px">This cannot be undone. Your grades, honors rules and settings will be erased for good. ${usesPassword ? "Enter your password to confirm." : "You will be asked to confirm with Google."}</div>
+        ${s.delError ? `<div class="alert pink mt12">${esc(s.delError)}</div>` : ""}
+        ${usesPassword ? `<input class="input mt12" id="delPass" type="password" autocomplete="current-password" placeholder="Your password">` : ""}
+        <input class="input mt12" id="delWord" autocomplete="off" placeholder="Type DELETE to confirm">
+        <button class="btn mt12" style="background:#B3261E" data-action="delgo" ${s.delBusy ? "disabled" : ""}>${s.delBusy ? "Deleting…" : "Permanently delete"}</button>
+        <button class="btn soft mt12" data-action="delcancel">Cancel</button></div>`;
     }
     function renderAuth() {
       applyTheme();
@@ -1061,6 +1090,61 @@
             : e.code === "auth/unauthorized-domain" ? "This website address is not authorized in Firebase. Add it under Authentication > Settings > Authorized domains."
             : e.code === "auth/popup-blocked" ? "Your browser blocked the sign-in window. Allow pop-ups for this site and try again."
             : "Sign-in failed: " + (e.message || e.code);
+          render();
+        }
+      },
+      pwopen() { state.pwOpen = true; state.pwError = ""; state.pwDone = false; render(); },
+      pwcancel() { state.pwOpen = false; state.pwError = ""; render(); },
+      async pwgo() {
+        const old = ($("#pwOld") || {}).value || "", nw = ($("#pwNew") || {}).value || "", nw2 = ($("#pwNew2") || {}).value || "";
+        const { fb, auth } = state.firebase, u = auth.currentUser;
+        const fail = m => { state.pwError = m; state.pwBusy = false; render(); };
+        if (!u) return fail("Please sign in again.");
+        if (!old) return fail("Enter your current password.");
+        if (nw.length < 6) return fail("New password must be at least 6 characters.");
+        if (nw !== nw2) return fail("Passwords do not match.");
+        if (nw === old) return fail("Choose a password different from the current one.");
+        state.pwBusy = true; state.pwError = ""; render();
+        try {
+          await fb.reauthenticateWithCredential(u, fb.EmailAuthProvider.credential(u.email, old));
+          await fb.updatePassword(u, nw);
+          state.pwBusy = false; state.pwOpen = false; state.pwDone = true; render(); toast("Password updated.");
+        } catch (e) {
+          fail(e.code === "auth/wrong-password" || e.code === "auth/invalid-credential" ? "Current password is incorrect."
+            : e.code === "auth/weak-password" ? "Choose a stronger password."
+            : e.code === "auth/too-many-requests" ? "Too many tries. Please wait a few minutes."
+            : e.code === "auth/network-request-failed" ? "No internet connection. Please try again."
+            : "Could not update: " + (e.message || e.code));
+        }
+      },
+      delopen() { state.delOpen = true; state.delError = ""; render(); },
+      delcancel() { state.delOpen = false; state.delError = ""; render(); },
+      async delgo() {
+        const word = ($("#delWord") || {}).value || "", pass = ($("#delPass") || {}).value;
+        const { fb, auth, db } = state.firebase, u = auth.currentUser;
+        const fail = m => { state.delError = m; state.delBusy = false; render(); };
+        if (word.trim().toUpperCase() !== "DELETE") return fail("Type DELETE in the box to confirm.");
+        if (!u) return fail("Please sign in again.");
+        const usesPassword = u.providerData.some(p => p.providerId === "password");
+        if (usesPassword && !pass) return fail("Enter your password.");
+        state.delBusy = true; state.delError = ""; render();
+        try {
+          if (usesPassword) await fb.reauthenticateWithCredential(u, fb.EmailAuthProvider.credential(u.email, pass));
+          else await fb.reauthenticateWithPopup(u, new fb.GoogleAuthProvider());
+          if (state.store) state.store.close();
+          const col = fb.collection(db, "users", u.uid, "courses");
+          const snap = await fb.getDocs(col);
+          await Promise.all(snap.docs.map(d => fb.deleteDoc(d.ref)));
+          await fb.deleteDoc(fb.doc(db, "users", u.uid, "settings", "prefs"));
+          await fb.deleteUser(u);
+          state.delOpen = false; state.delBusy = false; state.user = null; state.store = null; state.courses = [];
+          state.authMode = "in"; state.authError = ""; render(); toast("Your account was deleted.");
+        } catch (e) {
+          state.delBusy = false;
+          if (auth.currentUser) startUser(auth.currentUser); // the data listeners were closed, so reconnect them
+          state.delError = e.code === "auth/wrong-password" || e.code === "auth/invalid-credential" ? "Wrong password."
+            : e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request" ? "Confirmation was cancelled."
+            : "Could not delete: " + (e.message || e.code);
           render();
         }
       },

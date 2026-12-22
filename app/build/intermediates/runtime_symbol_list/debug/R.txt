@@ -3301,7 +3301,9 @@ int id btnBack 0x7f09006b
 int id btnBin 0x7f09006c
 int id btnCancelEdit 0x7f09006d
 int id btnChangeFormula 0x7f09006e
+int id btnChangePassword 0x7f09029b
 int id btnCourseDelete 0x7f09006f
+int id btnDeleteAccount 0x7f09029c
 int id btnDemo 0x7f090070
 int id btnEditRules 0x7f090283
 int id btnForever 0x7f090071

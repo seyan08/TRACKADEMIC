@@ -43,6 +43,8 @@ public class SettingsFragment extends BaseFragment {
     private MaterialSwitch swDark;
     private View btnPick;
     private boolean binding = false;
+    private View btnChangePassword, btnDeleteAccount;
+    private final AccountActions account = new AccountActions(this);
 
     private final ActivityResultLauncher<String> picker =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
@@ -121,6 +123,10 @@ public class SettingsFragment extends BaseFragment {
             startActivity(i);
         });
         root.findViewById(R.id.btnSignOut).setOnClickListener(v -> signOut());
+        btnChangePassword = root.findViewById(R.id.btnChangePassword);
+        btnDeleteAccount = root.findViewById(R.id.btnDeleteAccount);
+        btnChangePassword.setOnClickListener(v -> account.changePassword());
+        btnDeleteAccount.setOnClickListener(v -> account.deleteAccount());
     }
 
     @Override
@@ -133,6 +139,8 @@ public class SettingsFragment extends BaseFragment {
         boolean hasPicture = PhotoStore.exists(ctx, u.getId()) || !u.getAvatarId().isEmpty();
         btnRemovePhoto.setVisibility(hasPicture ? View.VISIBLE : View.GONE);
         cardGuest.setVisibility(u.isGuest() ? View.VISIBLE : View.GONE);
+        btnChangePassword.setVisibility(account.canChangePassword() ? View.VISIBLE : View.GONE);
+        btnDeleteAccount.setVisibility(account.canDelete() ? View.VISIBLE : View.GONE);
         updatePickLabel();
         buildAvatarGrid();
 

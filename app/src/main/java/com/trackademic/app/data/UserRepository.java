@@ -66,6 +66,27 @@ public class UserRepository {
         helper.getWritableDatabase().update("users", v, "id = ?", new String[]{String.valueOf(userId)});
     }
 
+    /** Checks a password for a student stored on this phone. */
+    public void verifyPassword(long userId, String password) throws AuthException {
+        User u = findById(userId);
+        if (u == null) throw new AuthException("Account not found.");
+        login(u.getEmail(), password);
+    }
+
+    /** Sets a new password for a student stored on this phone. */
+    public void setPassword(long userId, String password) {
+        String salt = newSalt();
+        ContentValues v = new ContentValues();
+        v.put("salt", salt);
+        v.put("pass_hash", hash(salt, password));
+        helper.getWritableDatabase().update("users", v, "id = ?", new String[]{String.valueOf(userId)});
+    }
+
+    /** Removes the student row from this phone. */
+    public void deleteUser(long userId) {
+        helper.getWritableDatabase().delete("users", "id = ?", new String[]{String.valueOf(userId)});
+    }
+
     public boolean emailTaken(String email) {
         try (Cursor c = helper.getReadableDatabase().rawQuery(
                 "SELECT 1 FROM users WHERE email = ?", new String[]{email.trim().toLowerCase(Locale.ROOT)})) {
