@@ -3315,6 +3315,7 @@ id btnPickAvatar
 id btnRemoveExtra
 id btnRemoveLevel
 id btnRemovePhoto
+id btnResend
 id btnResetPolicy
 id btnRestore
 id btnRowRemove
@@ -3331,6 +3332,8 @@ id btnTileHonors
 id btnTileProject
 id btnUnitsMinus
 id btnUnitsPlus
+id btnVerified
+id btnVerifyBack
 id buttonPanel
 id cache_measures
 id callMeasure
@@ -3521,6 +3524,7 @@ id llTrans
 id llTrash
 id llUnassigned
 id llUnassignedCourses
+id llVerify
 id m3_side_sheet
 id marquee
 id masked
@@ -3827,6 +3831,7 @@ id tvTrashName
 id tvTrendHeadline
 id tvTrendNote
 id tvUnits
+id tvVerifyMsg
 id unchecked
 id uniform
 id unlabeled

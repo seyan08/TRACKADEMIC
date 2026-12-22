@@ -98,6 +98,7 @@ id btnPickAvatar
 id btnRemoveExtra
 id btnRemoveLevel
 id btnRemovePhoto
+id btnResend
 id btnResetPolicy
 id btnRestore
 id btnRowRemove
@@ -114,6 +115,8 @@ id btnTileHonors
 id btnTileProject
 id btnUnitsMinus
 id btnUnitsPlus
+id btnVerified
+id btnVerifyBack
 id cardCourse
 id cardGuest
 id chipDropped
@@ -162,6 +165,7 @@ id llTrans
 id llTrash
 id llUnassigned
 id llUnassignedCourses
+id llVerify
 id nav_grades
 id nav_home
 id nav_honors
@@ -235,6 +239,7 @@ id tvTrashName
 id tvTrendHeadline
 id tvTrendNote
 id tvUnits
+id tvVerifyMsg
 layout activity_auth
 layout activity_main
 layout fragment_grades

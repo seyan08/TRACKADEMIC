@@ -3314,6 +3314,7 @@ int id btnPickAvatar 0x7f090077
 int id btnRemoveExtra 0x7f090284
 int id btnRemoveLevel 0x7f090285
 int id btnRemovePhoto 0x7f090078
+int id btnResend 0x7f090296
 int id btnResetPolicy 0x7f090286
 int id btnRestore 0x7f090079
 int id btnRowRemove 0x7f09007a
@@ -3330,6 +3331,8 @@ int id btnTileHonors 0x7f090083
 int id btnTileProject 0x7f090084
 int id btnUnitsMinus 0x7f090085
 int id btnUnitsPlus 0x7f090086
+int id btnVerified 0x7f090297
+int id btnVerifyBack 0x7f090298
 int id buttonPanel 0x7f090087
 int id cache_measures 0x7f090088
 int id callMeasure 0x7f090089
@@ -3520,6 +3523,7 @@ int id llTrans 0x7f090139
 int id llTrash 0x7f09013a
 int id llUnassigned 0x7f09013b
 int id llUnassignedCourses 0x7f09013c
+int id llVerify 0x7f090299
 int id m3_side_sheet 0x7f09013d
 int id marquee 0x7f09013e
 int id masked 0x7f09013f
@@ -3826,6 +3830,7 @@ int id tvTrashName 0x7f090265
 int id tvTrendHeadline 0x7f090266
 int id tvTrendNote 0x7f090267
 int id tvUnits 0x7f090268
+int id tvVerifyMsg 0x7f09029a
 int id unchecked 0x7f090269
 int id uniform 0x7f09026a
 int id unlabeled 0x7f09026b
