@@ -1,5 +1,7 @@
 package com.trackademic.app.data;
 
+import com.google.firebase.auth.FirebaseAuth;
+
 import com.trackademic.app.model.User;
 
 /** Knows who is signed in (a student, the guest, or nobody). */
@@ -29,6 +31,7 @@ public class SessionManager {
 
     public void signIn(User user) { settings.setSessionUserId(user.getId()); }
     public void signInAsGuest() { settings.setSessionUserId(User.GUEST_ID); }
+
     /** Saves the chosen avatar for a student, or for the guest. */
     public void saveAvatar(User user, String avatarId) {
         user.setAvatarId(avatarId);
@@ -36,5 +39,8 @@ public class SessionManager {
         else users.updateAvatar(user.getId(), avatarId);
     }
 
-    public void signOut() { settings.setSessionUserId(SettingsStore.NO_SESSION); }
+    public void signOut() {
+        FirebaseAuth.getInstance().signOut(); // also ends a Google session
+        settings.setSessionUserId(SettingsStore.NO_SESSION);
+    }
 }

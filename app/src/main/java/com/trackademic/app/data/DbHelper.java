@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Creates the SQLite database: one table for students, one for courses. */
 public class DbHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "trackademic.db";
-    private static final int DB_VERSION = 2;
+    private static final int DB_VERSION = 3;
 
     public DbHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
@@ -30,7 +30,8 @@ public class DbHelper extends SQLiteOpenHelper {
                 + "grade REAL,"
                 + "status TEXT NOT NULL,"
                 + "deleted_at INTEGER NOT NULL DEFAULT 0,"
-                + "term INTEGER NOT NULL DEFAULT 0)");
+                + "term INTEGER NOT NULL DEFAULT 0,"
+                + "cloud_id TEXT NOT NULL DEFAULT '')");
         db.execSQL("CREATE INDEX idx_courses_user ON courses(user_id)");
     }
 
@@ -39,6 +40,10 @@ public class DbHelper extends SQLiteOpenHelper {
         // Version 2 added the term of each course. Existing courses start with no term (0).
         if (oldVersion < 2) {
             db.execSQL("ALTER TABLE courses ADD COLUMN term INTEGER NOT NULL DEFAULT 0");
+        }
+        // Version 3 added the cloud id used to match a course with its Firestore document.
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE courses ADD COLUMN cloud_id TEXT NOT NULL DEFAULT ''");
         }
     }
 }

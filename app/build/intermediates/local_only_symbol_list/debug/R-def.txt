@@ -87,6 +87,7 @@ id btnCourseDelete
 id btnDemo
 id btnForever
 id btnGallery
+id btnGoogle
 id btnGuest
 id btnModeIn
 id btnModeUp

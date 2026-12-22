@@ -244,6 +244,17 @@
                     android:text="Sign in" />
 
                 <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGoogle"
+                    style="@style/Widget.Trackademic.Button.Mint"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="14dp"
+                    android:minHeight="48dp"
+                    android:text="Continue with Google"
+                    android:textSize="14sp"
+                    app:cornerRadius="14dp" />
+
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnDemo"
                     style="@style/Widget.Trackademic.Button.Mint"
                     android:layout_width="match_parent"
