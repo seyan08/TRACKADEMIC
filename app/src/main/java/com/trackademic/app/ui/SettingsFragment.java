@@ -136,8 +136,13 @@ public class SettingsFragment extends BaseFragment {
         });
         buildAvatarGrid();
         root.findViewById(R.id.btnGallery).setOnClickListener(v -> {
-            if (hasPhotoAccess()) picker.launch("image/*");
-            else permissionLauncher.launch(photoPermissions());
+            tvPhotoError.setVisibility(View.GONE);
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                    .setTitle("Choose a profile picture")
+                    .setMessage("Trackademic will open your photos. Tap the one you want and it becomes your profile picture. Only that photo is shared with the app.")
+                    .setPositiveButton("Open photos", (d, w) -> picker.launch("image/*"))
+                    .setNegativeButton("Cancel", null)
+                    .show();
         });
         btnRemovePhoto.setOnClickListener(v -> {
             User u = user();
