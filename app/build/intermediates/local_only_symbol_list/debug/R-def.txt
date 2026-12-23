@@ -82,6 +82,7 @@ font dm_sans_regular
 id bottomNav
 id btnAddExtra
 id btnAddLevel
+id btnAddPassword
 id btnAddRow
 id btnBack
 id btnBin
@@ -110,6 +111,8 @@ id btnSaveGuest
 id btnSavePolicy
 id btnSignOut
 id btnSubmit
+id btnTabAccount
+id btnTabGeneral
 id btnTable
 id btnTerm
 id btnTerms
@@ -148,11 +151,13 @@ id glAvatars
 id glGrades
 id ivAvatar
 id ivProfileAvatar
+id llAccount
 id llBin
 id llConfirm
 id llCourses
 id llCustom
 id llExtras
+id llGeneral
 id llGradeSection
 id llLevels
 id llName
@@ -187,7 +192,9 @@ id swFailing
 id swInc
 id switchReq
 id toggleMode
+id toggleSettings
 id trendChart
+id tvAccountInfo
 id tvAuthError
 id tvAuthTitle
 id tvBinEmpty
@@ -211,6 +218,7 @@ id tvHonorsSub
 id tvHonorsTitle
 id tvNext
 id tvOk
+id tvPasswordNote
 id tvPhotoError
 id tvPolicyError
 id tvPolicyNote

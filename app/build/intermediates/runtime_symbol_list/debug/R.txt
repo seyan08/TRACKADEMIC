@@ -3298,6 +3298,7 @@ int id browser_actions_menu_items 0x7f090068
 int id browser_actions_menu_view 0x7f090069
 int id btnAddExtra 0x7f090281
 int id btnAddLevel 0x7f090282
+int id btnAddPassword 0x7f09029f
 int id btnAddRow 0x7f09006a
 int id btnBack 0x7f09006b
 int id btnBin 0x7f09006c
@@ -3326,6 +3327,8 @@ int id btnSaveGuest 0x7f09007c
 int id btnSavePolicy 0x7f090287
 int id btnSignOut 0x7f09007d
 int id btnSubmit 0x7f09007e
+int id btnTabAccount 0x7f0902a0
+int id btnTabGeneral 0x7f0902a1
 int id btnTable 0x7f09007f
 int id btnTerm 0x7f090080
 int id btnTerms 0x7f090081
@@ -3506,11 +3509,13 @@ int id line3 0x7f090127
 int id linear 0x7f090128
 int id listMode 0x7f090129
 int id list_item 0x7f09012a
+int id llAccount 0x7f0902a2
 int id llBin 0x7f09012b
 int id llConfirm 0x7f09012c
 int id llCourses 0x7f09012d
 int id llCustom 0x7f09012e
 int id llExtras 0x7f09028e
+int id llGeneral 0x7f0902a3
 int id llGradeSection 0x7f09012f
 int id llLevels 0x7f09028f
 int id llName 0x7f090130
@@ -3767,6 +3772,7 @@ int id titleDividerNoCustom 0x7f090226
 int id title_template 0x7f090227
 int id toggle 0x7f090228
 int id toggleMode 0x7f090229
+int id toggleSettings 0x7f0902a4
 int id top 0x7f09022a
 int id topPanel 0x7f09022b
 int id touch_outside 0x7f09022c
@@ -3779,6 +3785,7 @@ int id transition_scene_layoutid_cache 0x7f090232
 int id transition_transform 0x7f090233
 int id trendChart 0x7f090234
 int id triangle 0x7f090235
+int id tvAccountInfo 0x7f0902a5
 int id tvAuthError 0x7f090236
 int id tvAuthTitle 0x7f090237
 int id tvBinEmpty 0x7f090238
@@ -3802,6 +3809,7 @@ int id tvHonorsSub 0x7f090248
 int id tvHonorsTitle 0x7f090249
 int id tvNext 0x7f09024a
 int id tvOk 0x7f09024b
+int id tvPasswordNote 0x7f0902a6
 int id tvPhotoError 0x7f09024c
 int id tvPolicyError 0x7f090293
 int id tvPolicyNote 0x7f090294

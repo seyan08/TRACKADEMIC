@@ -3299,6 +3299,7 @@ id browser_actions_menu_items
 id browser_actions_menu_view
 id btnAddExtra
 id btnAddLevel
+id btnAddPassword
 id btnAddRow
 id btnBack
 id btnBin
@@ -3327,6 +3328,8 @@ id btnSaveGuest
 id btnSavePolicy
 id btnSignOut
 id btnSubmit
+id btnTabAccount
+id btnTabGeneral
 id btnTable
 id btnTerm
 id btnTerms
@@ -3507,11 +3510,13 @@ id line3
 id linear
 id listMode
 id list_item
+id llAccount
 id llBin
 id llConfirm
 id llCourses
 id llCustom
 id llExtras
+id llGeneral
 id llGradeSection
 id llLevels
 id llName
@@ -3768,6 +3773,7 @@ id titleDividerNoCustom
 id title_template
 id toggle
 id toggleMode
+id toggleSettings
 id top
 id topPanel
 id touch_outside
@@ -3780,6 +3786,7 @@ id transition_scene_layoutid_cache
 id transition_transform
 id trendChart
 id triangle
+id tvAccountInfo
 id tvAuthError
 id tvAuthTitle
 id tvBinEmpty
@@ -3803,6 +3810,7 @@ id tvHonorsSub
 id tvHonorsTitle
 id tvNext
 id tvOk
+id tvPasswordNote
 id tvPhotoError
 id tvPolicyError
 id tvPolicyNote
