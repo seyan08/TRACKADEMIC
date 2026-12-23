@@ -103,6 +103,7 @@ public class SettingsFragment extends BaseFragment {
                         android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, c.getLong(0)));
             }
         } catch (Exception ignored) { }
+        android.widget.Toast.makeText(requireContext(), uris.size() + " photo(s) available", android.widget.Toast.LENGTH_SHORT).show();
         if (uris.isEmpty()) {
             // Nothing listed (or the list could not be read): fall back to the system picker so the person can always choose.
             picker.launch("image/*");
@@ -140,7 +141,10 @@ public class SettingsFragment extends BaseFragment {
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
                 if (hasPhotoAccess()) {
                     tvPhotoError.setVisibility(View.GONE);
-                    openPhotos();
+                    // Wait a moment: the permission screen is still closing, and a screen opened right now can be dropped.
+                    new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                        if (isAdded()) openPhotos();
+                    }, 400);
                 } else {
                     tvPhotoError.setText("Photo access was not allowed. To pick a picture, allow Photos for Trackademic in your phone's Settings.");
                     tvPhotoError.setVisibility(View.VISIBLE);
