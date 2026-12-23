@@ -62,6 +62,34 @@ public class SettingsFragment extends BaseFragment {
                 }
             });
 
+    /** Asks for access to photos first, then opens the gallery. */
+    private final ActivityResultLauncher<String[]> permissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
+                if (hasPhotoAccess()) {
+                    tvPhotoError.setVisibility(View.GONE);
+                    picker.launch("image/*");
+                } else {
+                    tvPhotoError.setText("Photo access was not allowed. To pick a picture, allow Photos for Trackademic in your phone's Settings.");
+                    tvPhotoError.setVisibility(View.VISIBLE);
+                }
+            });
+
+    private String[] photoPermissions() {
+        if (android.os.Build.VERSION.SDK_INT >= 34) {
+            return new String[]{android.Manifest.permission.READ_MEDIA_IMAGES, android.Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED};
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 33) return new String[]{android.Manifest.permission.READ_MEDIA_IMAGES};
+        return new String[]{android.Manifest.permission.READ_EXTERNAL_STORAGE};
+    }
+
+    private boolean hasPhotoAccess() {
+        for (String p : photoPermissions()) {
+            if (androidx.core.content.ContextCompat.checkSelfPermission(requireContext(), p)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED) return true;
+        }
+        return false;
+    }
+
     @Override
     protected int layoutRes() { return R.layout.fragment_settings; }
 
@@ -94,7 +122,10 @@ public class SettingsFragment extends BaseFragment {
             updatePickLabel();
         });
         buildAvatarGrid();
-        root.findViewById(R.id.btnGallery).setOnClickListener(v -> picker.launch("image/*"));
+        root.findViewById(R.id.btnGallery).setOnClickListener(v -> {
+            if (hasPhotoAccess()) picker.launch("image/*");
+            else permissionLauncher.launch(photoPermissions());
+        });
         btnRemovePhoto.setOnClickListener(v -> {
             User u = user();
             PhotoStore.delete(requireContext(), u.getId());
@@ -127,6 +158,7 @@ public class SettingsFragment extends BaseFragment {
         btnDeleteAccount = root.findViewById(R.id.btnDeleteAccount);
         btnChangePassword.setOnClickListener(v -> account.changePassword());
         btnDeleteAccount.setOnClickListener(v -> account.deleteAccount());
+        PrivacyLink.attach(root.findViewById(R.id.tvPrivacy));
     }
 
     @Override

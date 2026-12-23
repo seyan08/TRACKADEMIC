@@ -89,9 +89,11 @@ public class AccountActions {
         LinearLayout box = box();
         EditText cur = field("Current password");
         EditText pw = field("New password (at least 6 characters)");
+        PasswordEye.attach(pw);
         EditText pw2 = field("Confirm new password");
         TextView err = error();
         box.addView(cur); box.addView(pw); box.addView(pw2); box.addView(err);
+        if (isCloud(u)) box.addView(forgotLink());
 
         AlertDialog d = new MaterialAlertDialogBuilder(ctx())
                 .setTitle("Change password")
@@ -161,6 +163,13 @@ public class AccountActions {
         if (!google) {
             pw = field("Enter your password to confirm");
             box.addView(pw);
+            if (isCloud(u)) box.addView(forgotLink());
+        } else {
+            TextView note = new TextView(ctx());
+            note.setText("You sign in with Google, so there is no password. Tap the button to confirm with your Google account.");
+            note.setTextSize(13);
+            note.setPadding(0, UiUtils.dp(ctx(), 10), 0, 0);
+            box.addView(note);
         }
         TextView err = error();
         box.addView(err);
@@ -306,6 +315,21 @@ public class AccountActions {
         e.setHint(hint);
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         return e;
+    }
+
+    private TextView forgotLink() {
+        TextView t = new TextView(ctx());
+        t.setText("Forgot password?");
+        t.setTextColor(UiUtils.color(ctx(), R.color.brandGreen));
+        t.setTextSize(14);
+        t.setPadding(0, UiUtils.dp(ctx(), 12), 0, UiUtils.dp(ctx(), 4));
+        t.setOnClickListener(v -> {
+            FirebaseUser fu = FirebaseAuth.getInstance().getCurrentUser();
+            if (fu == null || fu.getEmail() == null) return;
+            FirebaseAuth.getInstance().sendPasswordResetEmail(fu.getEmail()).addOnCompleteListener(task ->
+                    toast("A reset link was sent to " + fu.getEmail() + ". Check Spam too."));
+        });
+        return t;
     }
 
     private TextView error() {

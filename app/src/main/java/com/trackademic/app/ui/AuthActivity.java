@@ -56,8 +56,9 @@ public class AuthActivity extends AppCompatActivity {
 
     private LinearLayout llName, llConfirm, llVerify;
     private EditText etName, etEmail, etPassword, etConfirm;
+    private TextView tvForgot;
     private TextView tvTitle, tvError, tvCarry, tvVerifyMsg;
-    private MaterialButton btnSubmit, btnGoogle, btnDemo, btnGuest, btnVerified, btnResend, btnVerifyBack;
+    private MaterialButton btnSubmit, btnGoogle, btnGuest, btnVerified, btnResend, btnVerifyBack;
     private MaterialButtonToggleGroup toggle;
     private ActivityResultLauncher<Intent> googleLauncher;
 
@@ -91,9 +92,13 @@ public class AuthActivity extends AppCompatActivity {
         tvError = findViewById(R.id.tvAuthError);
         tvCarry = findViewById(R.id.tvCarry);
         tvVerifyMsg = findViewById(R.id.tvVerifyMsg);
+        if (android.os.Build.VERSION.SDK_INT >= 26) tvVerifyMsg.setJustificationMode(android.text.Layout.JUSTIFICATION_MODE_INTER_WORD);
+        PasswordEye.attach(etPassword); // the eye is only on the first password box, not on Confirm
+        tvForgot = findViewById(R.id.tvForgot);
+        PrivacyLink.attach(findViewById(R.id.tvPrivacy));
+        tvForgot.setOnClickListener(v -> forgotPassword());
         btnSubmit = findViewById(R.id.btnSubmit);
         btnGoogle = findViewById(R.id.btnGoogle);
-        btnDemo = findViewById(R.id.btnDemo);
         btnGuest = findViewById(R.id.btnGuest);
         btnVerified = findViewById(R.id.btnVerified);
         btnResend = findViewById(R.id.btnResend);
@@ -113,11 +118,6 @@ public class AuthActivity extends AppCompatActivity {
 
         btnSubmit.setOnClickListener(v -> submit());
         btnGoogle.setOnClickListener(v -> startGoogle());
-        btnDemo.setOnClickListener(v -> {
-            toggle.check(R.id.btnModeIn);
-            etEmail.setText(DemoSeeder.EMAIL);
-            etPassword.setText(DemoSeeder.PASSWORD);
-        });
         btnGuest.setOnClickListener(v -> startGuest());
         btnVerified.setOnClickListener(v -> checkVerified());
         btnResend.setOnClickListener(v -> resendVerification());
@@ -132,6 +132,7 @@ public class AuthActivity extends AppCompatActivity {
         llName.setVisibility(up ? View.VISIBLE : View.GONE);
         llConfirm.setVisibility(up ? View.VISIBLE : View.GONE);
         tvCarry.setVisibility(up && carry ? View.VISIBLE : View.GONE);
+        tvForgot.setVisibility(up ? View.GONE : View.VISIBLE);
         tvTitle.setText(up ? "Create your account" : "Welcome back");
         btnSubmit.setText(up ? "Create account" : "Sign in");
         etPassword.setText("");
@@ -163,6 +164,10 @@ public class AuthActivity extends AppCompatActivity {
         auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(this, task -> {
             FirebaseUser fu = task.isSuccessful() && task.getResult() != null ? task.getResult().getUser() : null;
             if (fu == null) {
+                if (task.getException() instanceof FirebaseAuthUserCollisionException) {
+                    resumeUnverified(email, password); // maybe an earlier sign-up that was never verified
+                    return;
+                }
                 setBusy(false, null);
                 showError(signUpError(task.getException()));
                 return;
@@ -171,9 +176,26 @@ public class AuthActivity extends AppCompatActivity {
             fu.sendEmailVerification().addOnCompleteListener(this, sent -> {
                 setBusy(false, null);
                 showVerify(true, sent.isSuccessful()
-                        ? "We sent a verification link to " + email + ". Open it from your email, then tap the button below. Check Spam if you cannot find it."
-                        : "Your account was created, but the email could not be sent. Tap Resend verification email.");
+                        ? "We sent a link to " + email + ". Open it, then tap the button below."
+                        : "Account created, but the email was not sent. Tap Resend below.");
             });
+        });
+    }
+
+    /** The email is already registered: if it was never verified and the password matches, send a new link. */
+    private void resumeUnverified(String email, String password) {
+        FirebaseAuth.getInstance().signInWithEmailAndPassword(email, password).addOnCompleteListener(this, task -> {
+            FirebaseUser fu = task.isSuccessful() && task.getResult() != null ? task.getResult().getUser() : null;
+            if (fu != null && !fu.isEmailVerified()) {
+                fu.sendEmailVerification().addOnCompleteListener(this, sent -> {
+                    setBusy(false, null);
+                    showVerify(true, "We sent a new link to " + email + ". Open it, then tap the button below.");
+                });
+                return;
+            }
+            setBusy(false, null);
+            if (fu != null) FirebaseAuth.getInstance().signOut();
+            showError("An account with this email already exists. Try signing in.");
         });
     }
 
@@ -190,8 +212,7 @@ public class AuthActivity extends AppCompatActivity {
                     finishCloudSignIn(fu);
                 } else {
                     setBusy(false, null);
-                    showVerify(true, "Your email is not verified yet. Open the link we sent to " + email
-                            + ", then tap the button below, or ask for a new link.");
+                    showVerify(true, "Not verified yet. Open the link we sent to " + email + ", then tap the button below.");
                 }
                 return;
             }
@@ -214,6 +235,15 @@ public class AuthActivity extends AppCompatActivity {
         } catch (AuthException e) {
             showError(e.getMessage());
         }
+    }
+
+    private void forgotPassword() {
+        String email = etEmail.getText().toString().trim().toLowerCase(Locale.ROOT);
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) { showError("Type your email above first, then tap Forgot password."); return; }
+        tvError.setVisibility(View.GONE);
+        FirebaseAuth.getInstance().sendPasswordResetEmail(email).addOnCompleteListener(this, task -> Toast.makeText(this,
+                task.getException() instanceof FirebaseNetworkException ? "No internet connection."
+                        : "If that email has an account, a reset link was sent. Check Spam too.", Toast.LENGTH_LONG).show());
     }
 
     private void checkVerified() {
@@ -259,8 +289,8 @@ public class AuthActivity extends AppCompatActivity {
         int others = show ? View.GONE : View.VISIBLE;
         btnSubmit.setVisibility(others);
         btnGoogle.setVisibility(others);
-        btnDemo.setVisibility(others);
         btnGuest.setVisibility(others);
+        tvForgot.setVisibility(show || signUp ? View.GONE : View.VISIBLE);
     }
 
     // ---------------------------------------------------------------- Google sign-in
@@ -341,7 +371,6 @@ public class AuthActivity extends AppCompatActivity {
     private void setBusy(boolean busy, String googleText) {
         btnSubmit.setEnabled(!busy);
         btnGoogle.setEnabled(!busy);
-        btnDemo.setEnabled(!busy);
         btnGuest.setEnabled(!busy);
         btnVerified.setEnabled(!busy);
         btnResend.setEnabled(!busy);

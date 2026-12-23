@@ -61,6 +61,8 @@ drawable ic_cap
 drawable ic_chart
 drawable ic_chevron_down
 drawable ic_close
+drawable ic_eye
+drawable ic_eye_off
 drawable ic_grades
 drawable ic_home
 drawable ic_honors
@@ -88,7 +90,6 @@ id btnChangeFormula
 id btnChangePassword
 id btnCourseDelete
 id btnDeleteAccount
-id btnDemo
 id btnEditRules
 id btnForever
 id btnGallery
@@ -199,6 +200,7 @@ id tvCourseMeta
 id tvCourseName
 id tvCoursesEmpty
 id tvError
+id tvForgot
 id tvFormTitle
 id tvFormulaError
 id tvFormulaNote
@@ -215,6 +217,7 @@ id tvPolicyNote
 id tvPolicyTitle
 id tvPredGrade
 id tvPredLabel
+id tvPrivacy
 id tvProfileEmail
 id tvProfileName
 id tvRawValue
