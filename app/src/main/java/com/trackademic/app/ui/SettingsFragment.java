@@ -103,7 +103,6 @@ public class SettingsFragment extends BaseFragment {
                         android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, c.getLong(0)));
             }
         } catch (Exception ignored) { }
-        android.widget.Toast.makeText(requireContext(), uris.size() + " photo(s) available", android.widget.Toast.LENGTH_SHORT).show();
         if (uris.isEmpty()) {
             // Nothing listed (or the list could not be read): fall back to the system picker so the person can always choose.
             picker.launch("image/*");
@@ -131,6 +130,8 @@ public class SettingsFragment extends BaseFragment {
         dlg[0] = new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Choose a photo")
                 .setView(sv)
+                .setPositiveButton("Allow more photos", (d, w) -> permissionLauncher.launch(photoPermissions()))
+                .setNeutralButton("Browse all", (d, w) -> picker.launch("image/*"))
                 .setNegativeButton("Cancel", null)
                 .create();
         dlg[0].show();
