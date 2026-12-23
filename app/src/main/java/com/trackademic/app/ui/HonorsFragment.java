@@ -122,6 +122,7 @@ public class HonorsFragment extends BaseFragment {
                 sw.setChecked(s.isConfirmed(user.getId(), r.getToggleKey()));
                 sw.setOnCheckedChangeListener((b, checked) -> {
                     s.setConfirmed(user.getId(), r.getToggleKey(), checked);
+                    new com.trackademic.app.data.PrefsSync(app()).push();
                     refresh();
                 });
             } else {

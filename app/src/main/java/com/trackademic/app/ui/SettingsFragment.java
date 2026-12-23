@@ -25,6 +25,7 @@ import java.util.Locale;
 
 import com.trackademic.app.R;
 import com.trackademic.app.data.PhotoStore;
+import com.trackademic.app.data.PrefsSync;
 import com.trackademic.app.data.SettingsStore;
 import com.trackademic.app.logic.DefaultFormula;
 import com.trackademic.app.logic.FormulaFactory;
@@ -47,6 +48,15 @@ public class SettingsFragment extends BaseFragment {
     private TextView tvAccountInfo, tvPasswordNote;
     private boolean accountTab = false;
     private final AccountActions account = new AccountActions(this);
+    private final android.os.Handler syncHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private PrefsSync prefsSync;
+    private final Runnable syncTask = () -> { if (prefsSync != null) prefsSync.push(); };
+
+    /** Uploads the settings to the cloud shortly after the last change. */
+    private void syncSoon() {
+        syncHandler.removeCallbacks(syncTask);
+        syncHandler.postDelayed(syncTask, 700);
+    }
 
     private final ActivityResultLauncher<String> picker =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
@@ -55,6 +65,7 @@ public class SettingsFragment extends BaseFragment {
                     User u = user();
                     PhotoStore.save(requireContext(), u.getId(), uri);
                     app().getSession().saveAvatar(u, "");
+                    syncSoon();
                     tvPhotoError.setVisibility(View.GONE);
                     glAvatars.setVisibility(View.GONE);
                     refresh();
@@ -132,6 +143,7 @@ public class SettingsFragment extends BaseFragment {
             User u = user();
             PhotoStore.delete(requireContext(), u.getId());
             app().getSession().saveAvatar(u, "");
+            syncSoon();
             refresh();
         });
 
@@ -139,13 +151,14 @@ public class SettingsFragment extends BaseFragment {
             if (binding) return;
             FormulaType t = id == R.id.rbCustom ? FormulaType.CUSTOM : id == R.id.rbRaw ? FormulaType.RAW : FormulaType.DEFAULT;
             app().getSettings().setFormulaType(t);
+            syncSoon();
             updateFormulaUi();
         });
         etBase.addTextChangedListener(new Watcher(s -> {
-            if (!binding) { app().getSettings().setCustomBase(s); updateFormulaUi(); }
+            if (!binding) { app().getSettings().setCustomBase(s); syncSoon(); updateFormulaUi(); }
         }));
         etMult.addTextChangedListener(new Watcher(s -> {
-            if (!binding) { app().getSettings().setCustomMultiplier(s); updateFormulaUi(); }
+            if (!binding) { app().getSettings().setCustomMultiplier(s); syncSoon(); updateFormulaUi(); }
         }));
 
         root.findViewById(R.id.btnSaveGuest).setOnClickListener(v -> {
@@ -156,6 +169,7 @@ public class SettingsFragment extends BaseFragment {
             startActivity(i);
         });
         root.findViewById(R.id.btnSignOut).setOnClickListener(v -> signOut());
+        prefsSync = new PrefsSync(app());
         llGeneral = root.findViewById(R.id.llGeneral);
         llAccount = root.findViewById(R.id.llAccount);
         tvAccountInfo = root.findViewById(R.id.tvAccountInfo);
@@ -209,6 +223,7 @@ public class SettingsFragment extends BaseFragment {
         swDark.setChecked(s.isDarkMode());
         swDark.setOnCheckedChangeListener((b, on) -> {
             s.setDarkMode(on);
+            syncSoon();
             AppCompatDelegate.setDefaultNightMode(on ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
         });
         binding = false;
@@ -267,6 +282,7 @@ public class SettingsFragment extends BaseFragment {
                 User cur = user();
                 PhotoStore.delete(requireContext(), cur.getId());
                 app().getSession().saveAvatar(cur, type.id);
+                syncSoon();
                 glAvatars.setVisibility(View.GONE);
                 refresh();
             });

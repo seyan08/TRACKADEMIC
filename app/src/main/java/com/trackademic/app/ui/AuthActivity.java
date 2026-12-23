@@ -40,6 +40,7 @@ import com.trackademic.app.data.AuthException;
 import com.trackademic.app.data.DemoSeeder;
 import com.trackademic.app.data.PhotoStore;
 import com.trackademic.app.data.PolicyStore;
+import com.trackademic.app.data.PrefsSync;
 import com.trackademic.app.model.User;
 
 /**
@@ -359,13 +360,15 @@ public class AuthActivity extends AppCompatActivity {
         handler.postDelayed(timeout, 8000);
         app.getCourses().cloud().pull(userId, (ok, message) ->
                 // then the school's honors rules, so the phone and the website agree
-                new PolicyStore(this, app.getCourses().cloud()).pull(userId, () -> {
-                    if (finished[0]) return;
-                    finished[0] = true;
-                    handler.removeCallbacks(timeout);
-                    if (!ok && message != null) Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-                    openMain();
-                }));
+                new PolicyStore(this, app.getCourses().cloud()).pull(userId, () ->
+                        // and the settings and profile picture
+                        new PrefsSync(app).pull(app.getUsers().findById(userId), () -> {
+                            if (finished[0]) return;
+                            finished[0] = true;
+                            handler.removeCallbacks(timeout);
+                            if (!ok && message != null) Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+                            openMain();
+                        })));
     }
 
     private void setBusy(boolean busy, String googleText) {
