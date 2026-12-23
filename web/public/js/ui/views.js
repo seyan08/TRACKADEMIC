@@ -236,9 +236,14 @@ const Views = {
 
   settings(s) {
     const p = s.prefs;
+    const tab = s.setTab === "account" ? "account" : "general";
     return `
     <h1 class="title">Settings</h1>
-    <div class="grid2 mt16">
+    <div style="display:flex;gap:6px;margin-top:16px;max-width:420px">
+      <button class="btn ${tab === "general" ? "" : "soft"}" style="flex:1" data-action="settab" data-v="general">General</button>
+      <button class="btn ${tab === "account" ? "" : "soft"}" style="flex:1" data-action="settab" data-v="account">Account</button>
+    </div>
+    ${tab === "account" ? accountPanel(s) : `<div class="grid2 mt16">
       <div>
         <div class="card"><div class="row" style="gap:16px">${avatarHtml(s.user, p, true)}
           <div class="grow"><div style="font-weight:700;font-size:18px">${esc(s.user.name)}</div><div class="body">${esc(s.user.email || "Guest · saved only in this browser")}</div></div></div>
@@ -263,11 +268,7 @@ const Views = {
           <div class="grow"><div class="label">Multiplier</div><input class="input mt8" data-pref="mult" inputmode="decimal" value="${esc(p.mult)}"></div></div>
           <div class="body mt12" id="customPreview">${esc(makeFormula("CUSTOM", p.base, p.mult).describe)}</div>
         </div>
-        <div class="card mt16"><div class="body">${s.user.email ? "Your grades are saved to your account, so they also appear on your phone." : "Guest data stays in this browser only. Sign in with Google to save it online."}</div>
-          <button class="btn soft mt12" data-action="signout">${s.user.email ? "Sign out" : "Leave guest mode"}</button></div>
-        <div class="body mt16" style="font-size:13px;text-align:center"><a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></div>
-        ${s.user.email ? passwordCard(s) + deleteCard(s) : ""}
       </div>
-    </div>`;
+    </div>`}`;
   }
 };

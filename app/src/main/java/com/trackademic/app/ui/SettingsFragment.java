@@ -43,7 +43,9 @@ public class SettingsFragment extends BaseFragment {
     private MaterialSwitch swDark;
     private View btnPick;
     private boolean binding = false;
-    private View btnChangePassword, btnDeleteAccount;
+    private View btnChangePassword, btnDeleteAccount, btnAddPassword, llGeneral, llAccount;
+    private TextView tvAccountInfo, tvPasswordNote;
+    private boolean accountTab = false;
     private final AccountActions account = new AccountActions(this);
 
     private final ActivityResultLauncher<String> picker =
@@ -154,6 +156,18 @@ public class SettingsFragment extends BaseFragment {
             startActivity(i);
         });
         root.findViewById(R.id.btnSignOut).setOnClickListener(v -> signOut());
+        llGeneral = root.findViewById(R.id.llGeneral);
+        llAccount = root.findViewById(R.id.llAccount);
+        tvAccountInfo = root.findViewById(R.id.tvAccountInfo);
+        tvPasswordNote = root.findViewById(R.id.tvPasswordNote);
+        btnAddPassword = root.findViewById(R.id.btnAddPassword);
+        if (android.os.Build.VERSION.SDK_INT >= 26) tvPasswordNote.setJustificationMode(android.text.Layout.JUSTIFICATION_MODE_INTER_WORD);
+        com.google.android.material.button.MaterialButtonToggleGroup tabs = root.findViewById(R.id.toggleSettings);
+        tabs.check(accountTab ? R.id.btnTabAccount : R.id.btnTabGeneral);
+        showTab(accountTab);
+        tabs.addOnButtonCheckedListener((g, id, checked) -> { if (checked) showTab(id == R.id.btnTabAccount); });
+        account.setOnChanged(() -> { if (isAdded()) refresh(); });
+        btnAddPassword.setOnClickListener(v -> account.addPassword());
         btnChangePassword = root.findViewById(R.id.btnChangePassword);
         btnDeleteAccount = root.findViewById(R.id.btnDeleteAccount);
         btnChangePassword.setOnClickListener(v -> account.changePassword());
@@ -173,6 +187,10 @@ public class SettingsFragment extends BaseFragment {
         cardGuest.setVisibility(u.isGuest() ? View.VISIBLE : View.GONE);
         btnChangePassword.setVisibility(account.canChangePassword() ? View.VISIBLE : View.GONE);
         btnDeleteAccount.setVisibility(account.canDelete() ? View.VISIBLE : View.GONE);
+        boolean add = account.canAddPassword();
+        btnAddPassword.setVisibility(add ? View.VISIBLE : View.GONE);
+        tvPasswordNote.setVisibility(add ? View.VISIBLE : View.GONE);
+        tvAccountInfo.setText(account.signInMethod());
         updatePickLabel();
         buildAvatarGrid();
 
@@ -195,6 +213,12 @@ public class SettingsFragment extends BaseFragment {
         });
         binding = false;
         updateFormulaUi();
+    }
+
+    private void showTab(boolean account) {
+        accountTab = account;
+        llGeneral.setVisibility(account ? View.GONE : View.VISIBLE);
+        llAccount.setVisibility(account ? View.VISIBLE : View.GONE);
     }
 
     /** Styles "Title\nSubtitle" radio text: bold title, small muted subtitle. */

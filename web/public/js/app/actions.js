@@ -30,6 +30,29 @@ const actions = {
     input.type = show ? "text" : "password";
     el.innerHTML = show ? ICONS.eyeOff : ICONS.eye;
   },
+  settab(el) { state.setTab = el.dataset.v; state.avatarOpen = false; render(); },
+  lnkopen() { state.lnkOpen = true; state.lnkError = ""; render(); },
+  lnkcancel() { state.lnkOpen = false; state.lnkError = ""; render(); },
+  async lnkgo() {
+    const nw = ($("#lnkNew") || {}).value || "", nw2 = ($("#lnkNew2") || {}).value || "";
+    const { fb, auth } = state.firebase, u = auth.currentUser;
+    const fail = m => { state.lnkError = m; state.lnkBusy = false; render(); };
+    if (!u) return fail("Please sign in again.");
+    if (nw.length < 6) return fail("Password must be at least 6 characters.");
+    if (nw !== nw2) return fail("Passwords do not match.");
+    state.lnkBusy = true; state.lnkError = ""; render();
+    try {
+      await fb.reauthenticateWithPopup(u, new fb.GoogleAuthProvider()); // Google confirms it is you
+      await fb.linkWithCredential(u, fb.EmailAuthProvider.credential(u.email, nw));
+      state.lnkBusy = false; state.lnkOpen = false; render(); toast("Password added. You can now sign in with your email too.");
+    } catch (e) {
+      fail(e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request" ? "Confirmation was cancelled."
+        : e.code === "auth/popup-blocked" ? "Your browser blocked the Google window. Allow pop-ups and try again."
+        : e.code === "auth/weak-password" ? "Choose a stronger password."
+        : e.code === "auth/provider-already-linked" ? "This account already has a password."
+        : "Could not add the password: " + (e.message || e.code));
+    }
+  },
   pwopen() { state.pwOpen = true; state.pwError = ""; state.pwDone = false; render(); },
   pwcancel() { state.pwOpen = false; state.pwError = ""; render(); },
   async pwgo() {

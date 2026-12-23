@@ -42,6 +42,14 @@ public class AccountActions {
     private final Fragment fragment;
     private final ActivityResultLauncher<Intent> googleLauncher;
     private boolean googleBusy;
+    private Runnable onChanged;
+    /** What to do once Google has confirmed it is the same person. */
+    private enum Pending { NONE, DELETE, LINK }
+    private Pending pending = Pending.NONE;
+    private String pendingPassword;
+
+    /** Called after the account changes (for example a password was added), so the screen can refresh. */
+    public void setOnChanged(Runnable r) { onChanged = r; }
 
     public AccountActions(Fragment fragment) {
         this.fragment = fragment;
@@ -74,6 +82,23 @@ public class AccountActions {
         User u = user();
         if (u == null || u.isGuest() || isDemo(u)) return false;
         return !isCloud(u) || hasProvider("password");
+    }
+
+    /** A Google-only account can add a password to be more secure. */
+    public boolean canAddPassword() {
+        User u = user();
+        return u != null && !u.isGuest() && !isDemo(u) && isCloud(u) && !hasProvider("password");
+    }
+
+    /** "Signed in with Google", "Signed in with email" and so on, for the Account tab. */
+    public String signInMethod() {
+        User u = user();
+        if (u == null || u.isGuest()) return "Guest mode. Your grades are saved only on this phone.";
+        String email = u.getEmail();
+        if (!isCloud(u)) return email + " · account stored on this phone";
+        boolean google = hasProvider("google.com"), pw = hasProvider("password");
+        String how = google && pw ? "Google and password" : google ? "Google" : "email and password";
+        return email + " · signed in with " + how;
     }
 
     public boolean canDelete() {
@@ -146,6 +171,34 @@ public class AccountActions {
         d.show();
     }
 
+    // ------------------------------------------------------------------ add a password (Google accounts)
+
+    public void addPassword() {
+        if (!canAddPassword()) return;
+        LinearLayout box = box();
+        EditText pw = field("New password (at least 6 characters)");
+        PasswordEye.attach(pw);
+        EditText pw2 = field("Re-enter password");
+        TextView err = error();
+        box.addView(pw); box.addView(pw2); box.addView(err);
+        AlertDialog d = new MaterialAlertDialogBuilder(ctx())
+                .setTitle("Add a password")
+                .setView(box)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Continue with Google", null)
+                .create();
+        d.setOnShowListener(x -> d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String p1 = pw.getText().toString();
+            if (p1.length() < 6) { show(err, "Password must be at least 6 characters."); return; }
+            if (!p1.equals(pw2.getText().toString())) { show(err, "Passwords do not match."); return; }
+            d.dismiss();
+            pendingPassword = p1;
+            pending = Pending.LINK;
+            startGoogleReauth(); // Google confirms it is you, then the password is added
+        }));
+        d.show();
+    }
+
     // ------------------------------------------------------------------ delete account
 
     public void deleteAccount() {
@@ -184,6 +237,7 @@ public class AccountActions {
         d.setOnShowListener(x -> d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (google) {
                 d.dismiss();
+                pending = Pending.DELETE;
                 startGoogleReauth();
                 return;
             }
@@ -233,15 +287,38 @@ public class AccountActions {
         googleBusy = false;
         User u = user();
         FirebaseUser fu = FirebaseAuth.getInstance().getCurrentUser();
-        if (u == null || fu == null) return;
+        if (u == null || fu == null) { pending = Pending.NONE; return; }
         try {
             GoogleSignInAccount account = GoogleSignIn.getSignedInAccountFromIntent(data).getResult(ApiException.class);
             AuthCredential cred = GoogleAuthProvider.getCredential(account.getIdToken(), null);
             fu.reauthenticate(cred).addOnCompleteListener(t -> {
-                if (t.isSuccessful()) wipeCloudThenLocal(u, fu);
-                else toast("Could not confirm it is you. Use the same Google account you signed in with.");
+                if (!t.isSuccessful()) {
+                    pending = Pending.NONE;
+                    toast("Could not confirm it is you. Use the same Google account you signed in with.");
+                    return;
+                }
+                if (pending == Pending.LINK && pendingPassword != null && fu.getEmail() != null) {
+                    String pw = pendingPassword;
+                    pendingPassword = null;
+                    pending = Pending.NONE;
+                    fu.linkWithCredential(EmailAuthProvider.getCredential(fu.getEmail(), pw)).addOnCompleteListener(t2 -> {
+                        if (t2.isSuccessful()) {
+                            app().getUsers().setPassword(u.getId(), pw);
+                            toast("Password added. You can now sign in with your email too.");
+                            if (onChanged != null) onChanged.run();
+                        } else {
+                            toast(t2.getException() instanceof FirebaseNetworkException
+                                    ? "No internet connection. Please try again." : "Could not add the password. Please try again.");
+                        }
+                    });
+                } else if (pending == Pending.DELETE) {
+                    pending = Pending.NONE;
+                    wipeCloudThenLocal(u, fu);
+                }
             });
         } catch (ApiException e) {
+            pending = Pending.NONE;
+            pendingPassword = null;
             if (e.getStatusCode() != 12501) toast("Google sign-in failed (code " + e.getStatusCode() + ").");
         }
     }

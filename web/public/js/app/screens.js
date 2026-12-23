@@ -30,9 +30,44 @@ function authForm() {
     <div class="or">or</div>
     <button class="btn mint" data-action="guest">Continue as guest</button>`;
 }
+function hasProvider(u, id) { return !!(u && u.providerData.some(p => p.providerId === id)); }
+
+/** The Account tab in Settings: sign-in method, password, sign out, delete account, privacy. */
+function accountPanel(s) {
+  const u = state.firebase && state.firebase.auth.currentUser;
+  const guest = !s.user.email;
+  const google = hasProvider(u, "google.com"), pw = hasProvider(u, "password");
+  const how = guest ? "Guest mode. Your grades are saved only in this browser."
+    : `${esc(s.user.email)} · signed in with ${google && pw ? "Google and password" : google ? "Google" : "email and password"}`;
+  return `<div class="grid2 mt16"><div>
+      <div class="card"><div class="body">${how}</div>
+        <div class="body mt8" style="font-size:13px">${guest ? "Sign in to save your grades online." : "Your grades are saved to your account, so they also appear on your phone."}</div>
+        <button class="btn soft mt12" data-action="signout">${guest ? "Leave guest mode" : "Sign out"}</button></div>
+      ${guest ? "" : passwordCard(s)}
+    </div><div>
+      ${guest ? "" : deleteCard(s)}
+      <div class="body mt16" style="font-size:13px;text-align:center"><a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></div>
+    </div></div>`;
+}
+
+/** Google-only accounts have no password. This card lets them add one. */
+function addPasswordCard(s) {
+  if (!s.lnkOpen) return `<div class="card mt16"><h2 class="section">Password</h2>
+    <div class="body mt8" style="font-size:14px;text-align:justify">You sign in with Google. Add a password to make your account more secure. You can then also sign in with your email.</div>
+    <button class="btn soft mt12" data-action="lnkopen">Add a password</button></div>`;
+  return `<div class="card mt16"><h2 class="section">Add a password</h2>
+    ${s.lnkError ? `<div class="alert pink mt12">${esc(s.lnkError)}</div>` : ""}
+    ${pwField("lnkNew", "New password (at least 6 characters)", "new-password", "mt12")}
+    <input class="input mt12" id="lnkNew2" type="password" autocomplete="new-password" placeholder="Re-enter password">
+    <div class="body mt12" style="font-size:13px;text-align:justify">Google will ask you to confirm it is you.</div>
+    <button class="btn mt12" data-action="lnkgo" ${s.lnkBusy ? "disabled" : ""}>${s.lnkBusy ? "Saving…" : "Add password"}</button>
+    <button class="btn soft mt12" data-action="lnkcancel">Cancel</button></div>`;
+}
+
 function passwordCard(s) {
   const u = state.firebase && state.firebase.auth.currentUser;
-  if (!u || !u.providerData.some(p => p.providerId === "password")) return ""; // Google accounts have no password here
+  if (u && !hasProvider(u, "password") && hasProvider(u, "google.com")) return addPasswordCard(s);
+  if (!u || !hasProvider(u, "password")) return "";
   if (!s.pwOpen) return `<div class="card mt16"><h2 class="section">Password</h2>
     ${s.pwDone ? `<div class="alert mint mt8">Password updated.</div>` : ""}
     <button class="btn soft mt12" data-action="pwopen">Change password</button></div>`;
