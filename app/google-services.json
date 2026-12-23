@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "910324985318-b3blf1aqfo024pgocrj0jai7pdaujv40.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.trackademic.app",
+            "certificate_hash": "937fa13bf813c79a1aead61c52c82b00f73db093"
+          }
+        },
+        {
           "client_id": "910324985318-c07nr040o5j094854ful9s3ri59hdngo.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
