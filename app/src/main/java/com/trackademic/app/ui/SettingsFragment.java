@@ -59,28 +59,88 @@ public class SettingsFragment extends BaseFragment {
     }
 
     private final ActivityResultLauncher<String> picker =
-            registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
-                if (uri == null || user() == null) return;
-                try {
-                    User u = user();
-                    PhotoStore.save(requireContext(), u.getId(), uri);
-                    app().getSession().saveAvatar(u, "");
-                    syncSoon();
-                    tvPhotoError.setVisibility(View.GONE);
-                    glAvatars.setVisibility(View.GONE);
-                    refresh();
-                } catch (IOException e) {
-                    tvPhotoError.setText("Could not use that photo. Try another one.");
-                    tvPhotoError.setVisibility(View.VISIBLE);
-                }
-            });
+            registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> usePhoto(uri));
+
+    private void usePhoto(android.net.Uri uri) {
+        if (uri == null || user() == null) return;
+        try {
+            User u = user();
+            PhotoStore.save(requireContext(), u.getId(), uri);
+            app().getSession().saveAvatar(u, "");
+            syncSoon();
+            tvPhotoError.setVisibility(View.GONE);
+            glAvatars.setVisibility(View.GONE);
+            refresh();
+        } catch (IOException e) {
+            tvPhotoError.setText("Could not use that photo. Try another one.");
+            tvPhotoError.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private boolean hasFullPhotoAccess() {
+        String p = android.os.Build.VERSION.SDK_INT >= 33
+                ? android.Manifest.permission.READ_MEDIA_IMAGES
+                : android.Manifest.permission.READ_EXTERNAL_STORAGE;
+        return androidx.core.content.ContextCompat.checkSelfPermission(requireContext(), p)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** Opens the gallery: the system picker for full access, or only the photos the person allowed. */
+    private void openPhotos() {
+        if (hasFullPhotoAccess() || android.os.Build.VERSION.SDK_INT < 34) picker.launch("image/*");
+        else showAllowedPhotos();
+    }
+
+    /** With limited access, lists only the photos the person chose to share. */
+    private void showAllowedPhotos() {
+        final java.util.List<android.net.Uri> uris = new java.util.ArrayList<>();
+        String[] proj = {android.provider.MediaStore.Images.Media._ID};
+        try (android.database.Cursor c = requireContext().getContentResolver().query(
+                android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, proj, null, null,
+                android.provider.MediaStore.Images.Media.DATE_ADDED + " DESC")) {
+            while (c != null && c.moveToNext() && uris.size() < 120) {
+                uris.add(android.content.ContentUris.withAppendedId(
+                        android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, c.getLong(0)));
+            }
+        } catch (Exception ignored) { }
+        if (uris.isEmpty()) {
+            tvPhotoError.setText("No photos were shared with Trackademic. Tap Choose from gallery and allow at least one photo.");
+            tvPhotoError.setVisibility(View.VISIBLE);
+            return;
+        }
+        final androidx.appcompat.app.AlertDialog[] dlg = new androidx.appcompat.app.AlertDialog[1];
+        android.widget.GridLayout grid = new android.widget.GridLayout(requireContext());
+        grid.setColumnCount(3);
+        int size = (int) (getResources().getDisplayMetrics().widthPixels * 0.26f);
+        int pad = (int) (getResources().getDisplayMetrics().density * 3);
+        for (android.net.Uri u : uris) {
+            android.widget.ImageView iv = new android.widget.ImageView(requireContext());
+            android.widget.GridLayout.LayoutParams lp = new android.widget.GridLayout.LayoutParams();
+            lp.width = size; lp.height = size; lp.setMargins(pad, pad, pad, pad);
+            iv.setLayoutParams(lp);
+            iv.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+            try {
+                iv.setImageBitmap(requireContext().getContentResolver().loadThumbnail(u, new android.util.Size(200, 200), null));
+            } catch (Exception e) { iv.setBackgroundColor(0xFFCCCCCC); }
+            iv.setOnClickListener(v -> { if (dlg[0] != null) dlg[0].dismiss(); usePhoto(u); });
+            grid.addView(iv);
+        }
+        android.widget.ScrollView sv = new android.widget.ScrollView(requireContext());
+        sv.addView(grid);
+        dlg[0] = new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Choose a photo")
+                .setView(sv)
+                .setNegativeButton("Cancel", null)
+                .create();
+        dlg[0].show();
+    }
 
     /** Asks for access to photos first, then opens the gallery. */
     private final ActivityResultLauncher<String[]> permissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
                 if (hasPhotoAccess()) {
                     tvPhotoError.setVisibility(View.GONE);
-                    picker.launch("image/*");
+                    openPhotos();
                 } else {
                     tvPhotoError.setText("Photo access was not allowed. To pick a picture, allow Photos for Trackademic in your phone's Settings.");
                     tvPhotoError.setVisibility(View.VISIBLE);
@@ -136,13 +196,8 @@ public class SettingsFragment extends BaseFragment {
         });
         buildAvatarGrid();
         root.findViewById(R.id.btnGallery).setOnClickListener(v -> {
-            tvPhotoError.setVisibility(View.GONE);
-            new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
-                    .setTitle("Choose a profile picture")
-                    .setMessage("Trackademic will open your photos. Tap the one you want and it becomes your profile picture. Only that photo is shared with the app.")
-                    .setPositiveButton("Open photos", (d, w) -> picker.launch("image/*"))
-                    .setNegativeButton("Cancel", null)
-                    .show();
+            if (hasPhotoAccess()) openPhotos();
+            else permissionLauncher.launch(photoPermissions());
         });
         btnRemovePhoto.setOnClickListener(v -> {
             User u = user();
