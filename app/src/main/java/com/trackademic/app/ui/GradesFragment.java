@@ -137,7 +137,8 @@ public class GradesFragment extends BaseFragment implements CourseListRenderer.L
         CourseRepository repo = app().getCourses();
         String name = Course.normalizeName(etCourse.getText().toString());
         if (name.isEmpty()) { fail("Enter a course name."); return; }
-        if (name.contains("NSTP") || name.contains("PATHFIT")) { fail("NSTP and PATHFIT are not included in your GWA."); return; }
+        String skipped = app().getSettings().findExcluded(name);
+        if (skipped != null) { fail(skipped + " courses are not included in your GWA. You can change this list in Settings."); return; }
         if (repo.nameExists(uid, name, editId)) { fail(duplicateMessage(name)); return; }
 
         Double grade = null;

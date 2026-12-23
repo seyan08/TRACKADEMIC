@@ -56,6 +56,8 @@ public class PrefsSync {
         m.put("formulaType", settings.getFormulaType().name());
         m.put("base", settings.getCustomBase());
         m.put("mult", settings.getCustomMultiplier());
+        m.put("excluded", settings.getExcluded());
+        m.put("rulesAsked", settings.isRulesAsked(u.getId()));
         m.put("avatar", u.getAvatarId());
         m.put("photo", PhotoStore.toDataUrl(ctx, u.getId()));
         Map<String, Object> ok = new HashMap<>();
@@ -98,6 +100,10 @@ public class PrefsSync {
         if (base != null) settings.setCustomBase(String.valueOf(base));
         Object mult = d.get("mult");
         if (mult != null) settings.setCustomMultiplier(String.valueOf(mult));
+        Object excl = d.get("excluded");
+        if (excl != null) settings.setExcluded(String.valueOf(excl));
+        Boolean asked = d.getBoolean("rulesAsked");
+        if (asked != null && asked) settings.setRulesAsked(u.getId());
 
         String photo = d.getString("photo");
         String avatar = d.getString("avatar");

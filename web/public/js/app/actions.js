@@ -177,19 +177,22 @@ const actions = {
     document.body.appendChild(sel);
   },
   okx(el) { const ok = { ...(state.prefs.ok || {}) }; const id = el.dataset.id; ok[id] = !Policy.isOk(state.prefs, id); state.store.savePrefs({ ok }); },
-  poledit() { state.polDraft = Policy.clone(Policy.get(state.prefs)); state.polError = ""; render(); window.scrollTo(0, 0); },
+  poledit() { state.polDraft = { ...Policy.clone(Policy.get(state.prefs)), excl: state.prefs.excluded != null ? state.prefs.excluded : DEFAULT_PREFS.excluded }; state.polError = ""; render(); window.scrollTo(0, 0); },
+  rulesdefault() { state.prefs.rulesAsked = true; state.store.savePrefs({ rulesAsked: true }); render(); },
+  rulescustom() { state.prefs.rulesAsked = true; state.store.savePrefs({ rulesAsked: true }); state.tab = "honors"; actions.poledit(); },
   polcancel() { state.polDraft = null; state.polError = ""; render(); },
   polrule(el) { state.polDraft[el.dataset.key] = !state.polDraft[el.dataset.key]; render(); },
   poladdtier() { state.polDraft.tiers.push({ id: "t" + Date.now().toString(36), title: "", maxGwa: "", maxLow: "" }); render(); },
   poldeltier(el) { state.polDraft.tiers.splice(Number(el.dataset.i), 1); render(); },
   poladdextra() { state.polDraft.extras.push({ id: "x" + Date.now().toString(36), label: "", detail: "" }); render(); },
   poldelextra(el) { state.polDraft.extras.splice(Number(el.dataset.i), 1); render(); },
-  polreset() { state.polDraft = Policy.clone(DEFAULT_POLICY); state.polError = ""; render(); toast("Default rules loaded. Tap Save to keep them."); },
+  polreset() { state.polDraft = { ...Policy.clone(DEFAULT_POLICY), excl: DEFAULT_PREFS.excluded }; state.polError = ""; render(); toast("Default rules loaded. Tap Save to keep them."); },
   async polsave() {
     const r = Policy.validate(state.polDraft);
     if (r.error) { state.polError = r.error; render(); window.scrollTo(0, document.body.scrollHeight); return; }
     try {
-      await state.store.savePrefs({ policy: JSON.stringify(r.policy) });
+      await state.store.savePrefs({ policy: JSON.stringify(r.policy), excluded: String(state.polDraft.excl || "").trim(), rulesAsked: true });
+      state.prefs.rulesAsked = true;
       state.polDraft = null; state.polError = ""; render(); window.scrollTo(0, 0); toast("School rules saved.");
     } catch (e) { state.polError = "Could not save: " + (e.message || e); render(); }
   },

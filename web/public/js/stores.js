@@ -25,7 +25,7 @@ class FirebaseStore {
     this.unsubs.push(this.fb.onSnapshot(this._col(), snap => {
       onCourses(snap.docs.map(d => ({ id: d.id, ...d.data() })));
     }, onError));
-    this.unsubs.push(this.fb.onSnapshot(this._prefs(), snap => onPrefs(snap.exists() ? snap.data() : {}), onError));
+    this.unsubs.push(this.fb.onSnapshot(this._prefs(), snap => onPrefs(snap.exists() ? snap.data() : {}, !snap.exists() && snap.metadata.fromCache), onError));
   }
   async addCourse(c) { await this.fb.addDoc(this._col(), { ...c, createdAt: Date.now() }); }
   async updateCourse(id, patch) { await this.fb.updateDoc(this.fb.doc(this.db, "users", this.uid, "courses", id), patch); }

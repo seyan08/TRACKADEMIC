@@ -244,6 +244,45 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- courses left out of the GWA -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Trackademic.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    style="@style/Text.Section"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Courses not counted in GWA" />
+
+                <TextView
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Any course whose name has one of these words is left out of your GWA. Separate words with commas." />
+
+                <EditText
+                    android:id="@+id/etExcluded"
+                    style="@style/Widget.Trackademic.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp"
+                    android:hint="NSTP, PATHFIT"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapCharacters" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- other requirements -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.Trackademic.Card"

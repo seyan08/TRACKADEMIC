@@ -288,6 +288,10 @@
         "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-40:\\drawable\\bg_round_green.xml"
     },
     {
+        "merged": "com.trackademic.app-merged_res-38:/layout_fragment_policy_editor.xml.flat",
+        "source": "com.trackademic.app-main-40:/layout/fragment_policy_editor.xml"
+    },
+    {
         "merged": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-merged_res-38:\\drawable_circ_green_light.xml.flat",
         "source": "C:\\Users\\Sean Jersey Albo\\.gradle\\daemon\\8.2\\com.trackademic.app-main-40:\\drawable\\circ_green_light.xml"
     },

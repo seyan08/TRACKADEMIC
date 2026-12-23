@@ -32,6 +32,23 @@ public class SettingsStore {
     public String getCustomMultiplier() { return prefs.getString(MULT, "0.625"); }
     public void setCustomMultiplier(String v) { prefs.edit().putString(MULT, v).apply(); }
 
+    /** Words in a course name that keep it out of the GWA, written as a comma list (NSTP, PATHFIT by default). */
+    public String getExcluded() { return prefs.getString("excluded_words", "NSTP, PATHFIT"); }
+    public void setExcluded(String v) { prefs.edit().putString("excluded_words", v == null ? "" : v).apply(); }
+    /** The listed word found in this course name, or null when the course counts. */
+    public String findExcluded(String courseName) {
+        String name = courseName == null ? "" : courseName.toUpperCase(java.util.Locale.ROOT);
+        for (String w : getExcluded().split(",")) {
+            String k = w.trim().toUpperCase(java.util.Locale.ROOT);
+            if (!k.isEmpty() && name.contains(k)) return k;
+        }
+        return null;
+    }
+
+    /** Whether this student has already been asked to set up their school rules. */
+    public boolean isRulesAsked(long userId) { return prefs.getBoolean("rules_asked_" + userId, false); }
+    public void setRulesAsked(long userId) { prefs.edit().putBoolean("rules_asked_" + userId, true).apply(); }
+
     public long getSessionUserId() { return prefs.getLong(SESSION, NO_SESSION); }
     public void setSessionUserId(long id) { prefs.edit().putLong(SESSION, id).apply(); }
 

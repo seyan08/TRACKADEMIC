@@ -31,9 +31,33 @@ public class MainActivity extends AppCompatActivity {
         }
         if (savedInstanceState == null) {
             select(R.id.nav_home);
+            askSchoolRules(app);
         } else {
             highlight(savedInstanceState.getInt(KEY_TAB, R.id.nav_home));
         }
+    }
+
+    /** The first time after an account is made: use the default school rules, or enter the school's own. */
+    private void askSchoolRules(TrackademicApp app) {
+        com.trackademic.app.model.User u = app.getSession().getCurrentUser();
+        if (u == null || app.getSettings().isRulesAsked(u.getId())) return;
+        boolean custom = !new com.trackademic.app.data.PolicyStore(this, app.getCourses().cloud()).get(u.getId()).isDefault();
+        if (custom) { app.getSettings().setRulesAsked(u.getId()); return; }
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Set up your school rules")
+                .setMessage("Latin honors, grade requirements and which courses count in your GWA differ by school. Use the common defaults, or enter your school's rules now. You can change them anytime under Honors.")
+                .setCancelable(false)
+                .setPositiveButton("Use default rules", (d, w) -> {
+                    app.getSettings().setRulesAsked(u.getId());
+                    new com.trackademic.app.data.PrefsSync(app).push();
+                })
+                .setNegativeButton("Enter my school's rules", (d, w) -> {
+                    app.getSettings().setRulesAsked(u.getId());
+                    new com.trackademic.app.data.PrefsSync(app).push();
+                    highlight(R.id.nav_honors);
+                    getSupportFragmentManager().beginTransaction().replace(R.id.container, new PolicyEditorFragment()).commit();
+                })
+                .show();
     }
 
     @Override

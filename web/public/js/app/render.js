@@ -2,6 +2,7 @@
 
 function render() {
   if (!state.user) return renderAuth();
+  if (state.prefsReady && !state.prefs.rulesAsked && !Policy.isCustom(state.prefs) && !state.polDraft) return renderRulesPrompt();
   applyTheme();
   const tab = state.tab;
   const navBtn = n => `<button class="nav ${tab === n.id ? "on" : ""}" data-action="goto" data-tab="${n.id}" ${tab === n.id ? 'aria-current="page"' : ""}>${ICONS[n.icon]}<span>${n.label}</span></button>`;

@@ -6,5 +6,13 @@ const AVATARS = [
   { id: "berry", label: "Strawberry", emoji: "🍓", bg: "#D9F5E5" }, { id: "avocado", label: "Avocado", emoji: "🥑", bg: "#FFE3EC" },
   { id: "blossom", label: "Blossom", emoji: "🌸", bg: "#D9F5E5" }, { id: "chick", label: "Chick", emoji: "🐥", bg: "#FFD1E0" }
 ];
-const DEFAULT_PREFS = { dark: false, formulaType: "DEFAULT", base: "37.5", mult: "0.625", avatar: "", residency: false, load: false };
+const DEFAULT_PREFS = { dark: false, formulaType: "DEFAULT", base: "37.5", mult: "0.625", excluded: "NSTP, PATHFIT", avatar: "", residency: false, load: false };
 const RESTORE_MS = 30 * 24 * 60 * 60 * 1000;
+
+/* Courses whose name has one of the listed words are not counted in the GWA. */
+function excludedMatch(name, prefs) {
+  const list = String((prefs && prefs.excluded != null) ? prefs.excluded : DEFAULT_PREFS.excluded).split(",");
+  const n = String(name || "").toUpperCase();
+  for (const w of list) { const k = w.trim().toUpperCase(); if (k && n.includes(k)) return k; }
+  return "";
+}

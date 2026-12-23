@@ -3429,6 +3429,7 @@ int id etBase 0x7f0900dd
 int id etConfirm 0x7f0900de
 int id etCourse 0x7f0900df
 int id etEmail 0x7f0900e0
+int id etExcluded 0x7f0902a7
 int id etExtraDetail 0x7f090288
 int id etExtraLabel 0x7f090289
 int id etFailAt 0x7f09028a

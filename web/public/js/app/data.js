@@ -2,15 +2,23 @@
 
 /* data wiring */
 function startStore(store, user) {
-  state.store = store; state.user = user; state.courses = []; state.prefs = { ...DEFAULT_PREFS };
+  state.store = store; state.user = user; state.courses = []; state.prefs = { ...DEFAULT_PREFS }; state.prefsReady = false;
   state.tab = "home"; resetForm(); state.project = [{ name: "", score: "", total: "", weight: "" }];
   let first = true;
   store.subscribe(list => {
     state.courses = list;
     if (first) { first = false; purgeExpired(); }
     if (state.form.term < 0) state.form.term = Terms.latest(state.active);
+    if (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.pref) return; /* do not redraw while typing in a setting */
     render();
-  }, p => { state.prefs = { ...DEFAULT_PREFS, ...p }; render(); },
+  }, (p, pending) => {
+    if (!pending) state.prefsReady = true;
+    const typing = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.pref;
+    const mine = typing ? state.prefs[document.activeElement.dataset.pref] : null;
+    state.prefs = { ...DEFAULT_PREFS, ...p };
+    if (typing) { state.prefs[typing] = mine; return; } /* do not redraw while the person is typing in a setting */
+    render();
+  },
   err => { toast("Could not load your data: " + (err && err.code === "permission-denied" ? "check the Firestore rules." : (err && err.message) || "unknown error")); });
   render();
 }
@@ -25,7 +33,8 @@ async function saveCourse() {
   const f = state.form, name = normalizeName(f.name);
   const fail = m => { f.error = m; f.ok = ""; $("#formMsg").innerHTML = formMsg(state); };
   if (!name) return fail("Enter a course name.");
-  if (name.includes("NSTP") || name.includes("PATHFIT")) return fail("NSTP and PATHFIT are not included in your GWA.");
+  const skipped = excludedMatch(name, state.prefs);
+  if (skipped) return fail(`${skipped} courses are not included in your GWA. You can change this list in Settings.`);
   if (state.active.some(c => c.name === name && c.id !== f.editId)) return fail(`${name} is already in your list. Tap it below to edit its grade instead.`);
   let grade = null;
   if (f.status === "GRADED") {

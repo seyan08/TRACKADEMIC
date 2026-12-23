@@ -26,7 +26,7 @@ import com.trackademic.app.logic.HonorsPolicy;
 public class PolicyEditorFragment extends BaseFragment {
     private LinearLayout llLevels, llExtras;
     private MaterialSwitch swFailing, swInc, swDropped;
-    private EditText etFailAt;
+    private EditText etFailAt, etExcluded;
     private TextView tvError;
     private boolean loaded;
     private int newRowCounter;
@@ -42,6 +42,7 @@ public class PolicyEditorFragment extends BaseFragment {
         swInc = root.findViewById(R.id.swInc);
         swDropped = root.findViewById(R.id.swDropped);
         etFailAt = root.findViewById(R.id.etFailAt);
+        etExcluded = root.findViewById(R.id.etExcluded);
         tvError = root.findViewById(R.id.tvPolicyError);
 
         MaterialButton back = root.findViewById(R.id.btnBack);
@@ -61,6 +62,7 @@ public class PolicyEditorFragment extends BaseFragment {
         root.findViewById(R.id.btnSavePolicy).setOnClickListener(v -> save());
         root.findViewById(R.id.btnResetPolicy).setOnClickListener(v -> {
             fill(HonorsPolicy.defaults());
+            etExcluded.setText("NSTP, PATHFIT");
             hideError();
             Toast.makeText(requireContext(), "Default rules loaded. Tap Save to keep them.", Toast.LENGTH_SHORT).show();
         });
@@ -72,6 +74,7 @@ public class PolicyEditorFragment extends BaseFragment {
         if (loaded) return;
         loaded = true;
         fill(store().get(user().getId()));
+        etExcluded.setText(app().getSettings().getExcluded());
     }
 
     private PolicyStore store() {
@@ -178,6 +181,8 @@ public class PolicyEditorFragment extends BaseFragment {
         HonorsPolicy policy = new HonorsPolicy(failAt, swFailing.isChecked(), swInc.isChecked(),
                 swDropped.isChecked(), levels, extras);
         store().save(user().getId(), policy);
+        app().getSettings().setExcluded(etExcluded.getText().toString().trim());
+        new com.trackademic.app.data.PrefsSync(app()).push();
         Toast.makeText(requireContext(), "School rules saved.", Toast.LENGTH_SHORT).show();
         goBack();
     }

@@ -28,6 +28,10 @@ function polEditor(s) {
         ${rule("noInc", "No incomplete grade", "A course marked INC makes a student ineligible.")}
         ${rule("noDropped", "No dropped subject", "A dropped course makes a student ineligible.")}
       </div>
+      <div class="card mt16"><h2 class="section">Courses not counted in GWA</h2>
+        <div class="body mt8" style="font-size:13px">Any course whose name has one of these words is left out of your GWA. Separate words with commas.</div>
+        <input class="input mt12" data-pol="excl" placeholder="NSTP, PATHFIT" autocomplete="off" value="${esc(d.excl)}">
+      </div>
       <div class="card mt16"><h2 class="section">Other requirements</h2>
         <div class="body mt8" style="font-size:13px">Things the app cannot check by itself, such as residency or load. The student confirms each one on the Honors page.</div>
         ${d.extras.map((x, i) => `<div class="req">
@@ -108,4 +112,18 @@ function importPhoto(file) {
   };
   img.onerror = () => { URL.revokeObjectURL(url); toast("Could not use that photo. Try another one."); };
   img.src = url;
+}
+
+/** Shown once after an account is made: use the default school rules or enter your own. */
+function renderRulesPrompt() {
+  applyTheme();
+  app.innerHTML = `
+  <div class="auth"><div class="authcard">
+    <div class="authhead"><div class="logo">${ICONS.cap}</div><h1>Set up your school rules</h1><p>Takes a minute, and you can change it anytime.</p></div>
+    <div class="authbody">
+      <div class="body" style="text-align:justify">Latin honors, grade requirements and which courses count in your GWA are different in every school. Use the common defaults, or enter the rules from your student handbook.</div>
+      <button class="btn mt16" data-action="rulesdefault">Use default rules</button>
+      <button class="btn mint mt12" data-action="rulescustom">Enter my school's rules</button>
+      <div class="body mt12" style="font-size:12px">You can find this later under Honors, in Edit school rules.</div>
+    </div></div></div>`;
 }
