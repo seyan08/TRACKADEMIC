@@ -34,6 +34,7 @@ function avatarHtml(user, prefs, big) {
   const a = AVATARS.find(x => x.id === prefs.avatar);
   const cls = "avatar" + (big ? " big" : "");
   if (a) return `<span class="${cls}" style="background:${a.bg}">${a.emoji}</span>`;
+  if (prefs.photo) return `<span class="${cls}"><img src="${esc(prefs.photo)}" alt=""></span>`; // the photo picked on the phone or here
   if (user.photoURL) return `<span class="${cls}"><img src="${esc(user.photoURL)}" alt="" referrerpolicy="no-referrer"></span>`;
   return `<span class="${cls}">${esc((user.name || "?").trim().charAt(0).toUpperCase() || "?")}</span>`;
 }

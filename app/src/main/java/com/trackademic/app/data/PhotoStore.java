@@ -5,6 +5,8 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 
+import android.util.Base64;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -57,6 +59,29 @@ public final class PhotoStore {
         }
         try (FileOutputStream out = new FileOutputStream(fileFor(ctx, userId))) {
             bmp.compress(Bitmap.CompressFormat.JPEG, 90, out);
+        }
+    }
+
+    /** A small copy (192 px JPEG) of the photo as a text "data URL", so the website can show it too. */
+    public static String toDataUrl(Context ctx, long userId) {
+        Bitmap bmp = load(ctx, userId);
+        if (bmp == null) return "";
+        float scale = Math.min(1f, 192f / Math.max(bmp.getWidth(), bmp.getHeight()));
+        if (scale < 1f) {
+            bmp = Bitmap.createScaledBitmap(bmp, Math.round(bmp.getWidth() * scale), Math.round(bmp.getHeight() * scale), true);
+        }
+        java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+        bmp.compress(Bitmap.CompressFormat.JPEG, 80, out);
+        return "data:image/jpeg;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+    }
+
+    /** Saves a photo that came from the cloud as a "data URL". */
+    public static void saveDataUrl(Context ctx, long userId, String dataUrl) throws IOException {
+        int comma = dataUrl.indexOf(',');
+        if (comma < 0) throw new IOException("Not a data URL");
+        byte[] bytes = Base64.decode(dataUrl.substring(comma + 1), Base64.DEFAULT);
+        try (FileOutputStream out = new FileOutputStream(fileFor(ctx, userId))) {
+            out.write(bytes);
         }
     }
 }

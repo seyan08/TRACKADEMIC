@@ -24,4 +24,5 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   if (e.target.dataset.change === "term") state.form.term = Number(e.target.value);
+  else if (e.target.dataset.change === "photo") importPhoto(e.target.files && e.target.files[0]);
 });

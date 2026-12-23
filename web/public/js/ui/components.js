@@ -93,3 +93,19 @@ function trendChart(graded) {
   });
   return out + "</svg>";
 }
+
+/** Shrinks a picked photo to a small square JPEG and saves it with the other settings (it also shows on the phone). */
+function importPhoto(file) {
+  if (!file) return;
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const size = 192, canvas = document.createElement("canvas");
+    canvas.width = canvas.height = size;
+    const side = Math.min(img.width, img.height);
+    canvas.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+    URL.revokeObjectURL(url);
+    state.store.savePrefs({ photo: canvas.toDataURL("image/jpeg", 0.8), avatar: "" });
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast("Could not use that photo. Try another one."); };
+  img.src = url;
+}

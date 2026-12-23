@@ -196,7 +196,9 @@ const actions = {
   toggle(el) { state.store.savePrefs({ [el.dataset.key]: !state.prefs[el.dataset.key] }); },
   dark() { const v = !state.prefs.dark; state.store.savePrefs({ dark: v }); try { localStorage.setItem("trackademic_dark", v ? "1" : "0"); } catch { /* ignore */ } },
   avatars() { state.avatarOpen = !state.avatarOpen; render(); },
-  avatar(el) { state.store.savePrefs({ avatar: el.dataset.id }); },
+  avatar(el) { state.store.savePrefs({ avatar: el.dataset.id, photo: "" }); }, // picking an avatar replaces the photo
+  photopick() { const input = $("#photoInput"); if (input) { input.value = ""; input.click(); } },
+  photoremove() { state.store.savePrefs({ photo: "" }); },
   formula(el) { state.store.savePrefs({ formulaType: el.dataset.v }); },
   addrow() { state.project.push({ name: "", score: "", total: "", weight: "" }); render(); },
   delrow(el) { state.project.splice(Number(el.dataset.i), 1); if (!state.project.length) state.project.push({ name: "", score: "", total: "", weight: "" }); render(); },
