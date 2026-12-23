@@ -15,6 +15,16 @@ android {
         versionName "1.0"
     }
 
+    // One fixed debug key, so every build (this PC and GitHub) has the same SHA-1 for Google sign-in.
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
