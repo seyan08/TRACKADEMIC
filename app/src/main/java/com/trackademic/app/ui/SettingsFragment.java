@@ -104,8 +104,8 @@ public class SettingsFragment extends BaseFragment {
             }
         } catch (Exception ignored) { }
         if (uris.isEmpty()) {
-            tvPhotoError.setText("No photos were shared with Trackademic. Tap Choose from gallery and allow at least one photo.");
-            tvPhotoError.setVisibility(View.VISIBLE);
+            // Nothing listed (or the list could not be read): fall back to the system picker so the person can always choose.
+            picker.launch("image/*");
             return;
         }
         final androidx.appcompat.app.AlertDialog[] dlg = new androidx.appcompat.app.AlertDialog[1];
