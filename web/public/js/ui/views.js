@@ -248,7 +248,7 @@ const Views = {
         <div class="card"><div class="row" style="gap:16px">${avatarHtml(s.user, p, true)}
           <div class="grow"><div style="font-weight:700;font-size:18px">${esc(s.user.name)}</div><div class="body">${esc(s.user.email || "Guest · saved only in this browser")}</div></div></div>
           <button class="btn mint mt16" data-action="avatars">${s.avatarOpen ? "Hide avatars" : "Choose a new avatar"}</button>
-          <div class="row mt12" style="gap:8px"><button class="btn soft grow" data-action="photopick">Upload a photo</button>${p.photo ? `<button class="btn soft" data-action="photoremove">Remove photo</button>` : ""}</div>
+          <div class="mt12" style="display:flex;flex-direction:column;gap:12px"><button class="btn soft" data-action="photopick">Upload a photo</button>${p.photo ? `<button class="btn soft" data-action="photoremove">Remove photo</button>` : ""}</div>
           <input type="file" id="photoInput" accept="image/*" class="hidden" data-change="photo">
           <div class="${s.avatarOpen ? "" : "hidden"} mt16"><div class="avgrid">
             ${AVATARS.map(a => `<button class="${p.avatar === a.id ? "on" : ""}" style="background:${a.bg}" data-action="avatar" data-id="${a.id}" aria-label="${a.label}">${a.emoji}</button>`).join("")}
