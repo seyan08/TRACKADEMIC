@@ -32,17 +32,10 @@ A GWA tracker built for Filipino students. Log your grades, watch your GWA updat
 | 🌙 **Dark mode** | Easy on the eyes at night. |
 | 🧑‍🎨 **Profile** | Pick a cute avatar or use your own photo. |
 
-## 🖼️ Screenshots
+## 🎬 Demo
 
-> Add your screenshots to a `docs/` folder and they will show up here.
-
-<div align="center">
-
-| Home | Grades | Honors |
-|:---:|:---:|:---:|
-| `docs/home.png` | `docs/grades.png` | `docs/honors.png` |
-
-</div>
+<!-- After uploading the video on GitHub, replace the line below with the link GitHub gives you (https://github.com/user-attachments/assets/...) -->
+PASTE_VIDEO_LINK_HERE
 
 ## 🚀 First time using it
 
