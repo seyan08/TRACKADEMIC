@@ -35,7 +35,7 @@ A GWA tracker built for Filipino students. Log your grades, watch your GWA updat
 ## 🎬 Demo
 
 <!-- After uploading the video on GitHub, replace the line below with the link GitHub gives you (https://github.com/user-attachments/assets/...) -->
-PASTE_VIDEO_LINK_HERE
+https://github.com/user-attachments/assets/b01948c2-a825-437b-85f0-d060ff3d8e11
 
 ## 🚀 First time using it
 
